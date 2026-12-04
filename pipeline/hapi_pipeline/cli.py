@@ -355,6 +355,13 @@ def _cmd_findings(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_its_demo(_args: argparse.Namespace) -> int:
+    """Synthetic ITS example: execution + refusal (no DB, no network)."""
+    from .analytics import synthetic
+    print(synthetic.render_markdown(synthetic.demo()))
+    return 0
+
+
 def _cmd_paper_tables(_args: argparse.Namespace) -> int:
     """Emit ready-to-paste Markdown tables for the Paper 1 [TODO] slots."""
     from .db import connect
@@ -715,6 +722,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="also print Tier-1 trend findings (not just ITS)")
     p_find.set_defaults(func=_cmd_findings)
 
+    sub.add_parser("its-demo", help="synthetic ITS example: execution + refusal (no DB)"
+                   ).set_defaults(func=_cmd_its_demo)
     sub.add_parser("paper-tables",
                    help="emit paper-ready Markdown tables (HAPI scores, weights, ITS, counts)"
                    ).set_defaults(func=_cmd_paper_tables)
