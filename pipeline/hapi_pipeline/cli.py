@@ -355,6 +355,42 @@ def _cmd_findings(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_snapshot_export(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .db import connect
+    from .snapshot import export
+
+    with connect() as conn:
+        m = export(conn, Path(args.out))
+    for e in m["payloads"]:
+        if e.get("missing"):
+            print(f"✗ {e['connector']}: {e['note']}")
+        else:
+            print(f"✓ {e['connector']}: {e['file']} [{e['kind']}] {e['bytes']:,} B "
+                  f"sha256 {e['sha256'][:12]}… parser {e['parser_version']}")
+    return 1 if any(e.get("missing") for e in m["payloads"]) else 0
+
+
+def _cmd_reproduce(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .snapshot import ReproduceError, reproduce
+
+    try:
+        r = reproduce(Path(args.snapshot), Path(args.out),
+                      allow_parser_drift=args.allow_parser_drift)
+    except ReproduceError as e:
+        print(f"✗ reproduce refused: {e}", file=sys.stderr)
+        return 1
+    for load in r["loads"]:
+        print(f"✓ {load['connector']}: {load['observations']} observation(s)"
+              + (f" · {len(load['issues'])} issue(s)" if load["issues"] else ""))
+    print(f"\npaper-tables.md sha256 {r['paper_tables_sha256']}")
+    print(f"snapshot manifest sha256 {r['snapshot_manifest_sha256']} · code {r['code_commit']}")
+    return 0
+
+
 def _cmd_its_demo(_args: argparse.Namespace) -> int:
     """Synthetic ITS example: execution + refusal (no DB, no network)."""
     from .analytics import synthetic
@@ -722,6 +758,18 @@ def main(argv: list[str] | None = None) -> int:
                         help="also print Tier-1 trend findings (not just ITS)")
     p_find.set_defaults(func=_cmd_findings)
 
+    p_snap = sub.add_parser("snapshot", help="frozen data snapshots (Paper 1 reproduction)")
+    snap_sub = p_snap.add_subparsers(dest="snapshot_cmd", required=True)
+    p_se = snap_sub.add_parser("export", help="write each source's authoritative payload + manifest")
+    p_se.add_argument("--out", required=True, help="output directory")
+    p_se.set_defaults(func=_cmd_snapshot_export)
+    p_rep = sub.add_parser("reproduce",
+                           help="rebuild Paper 1's tables from a snapshot into an empty DB")
+    p_rep.add_argument("--snapshot", required=True, help="snapshot directory (with manifest.json)")
+    p_rep.add_argument("--out", required=True, help="where to write paper-tables.md + reproduce.json")
+    p_rep.add_argument("--allow-parser-drift", action="store_true",
+                       help="load even if a connector's parser changed since the snapshot")
+    p_rep.set_defaults(func=_cmd_reproduce)
     sub.add_parser("its-demo", help="synthetic ITS example: execution + refusal (no DB)"
                    ).set_defaults(func=_cmd_its_demo)
     sub.add_parser("paper-tables",

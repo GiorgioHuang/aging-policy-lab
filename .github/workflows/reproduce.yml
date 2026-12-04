@@ -1,0 +1,65 @@
+name: Reproduce Paper 1
+
+# Rebuild Paper 1's tables from the committed snapshot alone (clean Postgres, no
+# network, no secrets) and require them to match the committed expected output
+# byte for byte. A failure means a code change would alter the paper's numbers:
+# either fix the change, or re-freeze (paper-snapshot.yml) and update the paper.
+
+on:
+  push:
+    paths: ["pipeline/**", "db/migrations/**", "papers/paper-1-observatory-design/snapshot/**",
+            ".github/workflows/reproduce.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hapi
+          POSTGRES_PASSWORD: hapi
+          POSTGRES_DB: hapi
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U hapi" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      SNAP: papers/paper-1-observatory-design/snapshot
+      DATABASE_URL: postgresql://hapi:hapi@localhost:5432/hapi
+    steps:
+      - uses: actions/checkout@v5
+      - name: Skip until a snapshot is committed
+        id: has
+        run: |
+          if [ -f "$SNAP/manifest.json" ]; then echo "yes=true" >> "$GITHUB_OUTPUT";
+          else echo "::notice::No snapshot committed yet (run paper-snapshot.yml)."; fi
+      - uses: actions/setup-python@v6
+        if: steps.has.outputs.yes == 'true'
+        with:
+          python-version: "3.11"
+      - name: Install
+        if: steps.has.outputs.yes == 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+          pip install -r pipeline/requirements.txt
+      - name: Reproduce
+        if: steps.has.outputs.yes == 'true'
+        run: |
+          bash db/migrate.sh --seed
+          (cd pipeline && python -m hapi_pipeline.cli reproduce \
+            --snapshot "../$SNAP" --out "$RUNNER_TEMP/out")
+      - name: Compare with the committed expected tables
+        if: steps.has.outputs.yes == 'true'
+        run: |
+          if diff -u "$SNAP/expected/paper-tables.md" "$RUNNER_TEMP/out/paper-tables.md"; then
+            echo "✓ Paper 1 tables reproduce byte for byte."
+          else
+            echo "::error::Reproduced tables differ from $SNAP/expected/paper-tables.md"
+            exit 1
+          fi

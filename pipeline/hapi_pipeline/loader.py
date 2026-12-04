@@ -156,7 +156,8 @@ def _insert_observations(
     return loaded, issues
 
 
-def ingest(connector: Connector, *, live: bool = False) -> IngestResult:
+def ingest(connector: Connector, *, live: bool = False,
+           payload: RawPayload | None = None) -> IngestResult:
     """Run one connector end-to-end: extract -> validate -> load (idempotent).
 
     A connector with no live path (e.g. CIHI, a manual portal download) falls
@@ -172,13 +173,16 @@ def ingest(connector: Connector, *, live: bool = False) -> IngestResult:
     slowdown into "the connection is closed" write errors.
     """
     fallback_issue: str | None = None
-    try:
-        payload = connector.extract(live=live)
-    except NotImplementedError:
-        payload = connector.extract(live=False)
-    except OSError as e:  # URLError/HTTPError/timeout all subclass OSError
-        payload = connector.extract(live=False)
-        fallback_issue = f"live fetch failed ({e}); fell back to vendored fixture"
+    if payload is not None:
+        pass  # a given payload (e.g. from a frozen snapshot): no fetch, no fixture
+    else:
+        try:
+            payload = connector.extract(live=live)
+        except NotImplementedError:
+            payload = connector.extract(live=False)
+        except OSError as e:  # URLError/HTTPError/timeout all subclass OSError
+            payload = connector.extract(live=False)
+            fallback_issue = f"live fetch failed ({e}); fell back to vendored fixture"
     records = connector.parse(payload)
     kept, issues = run_quality_checks(connector.indicators, records)
     if fallback_issue:

@@ -1,0 +1,92 @@
+name: Paper snapshot
+
+# Freeze the data behind Paper 1: export each source's authoritative payload
+# (exact bytes + manifest) from the production DB, reproduce the paper's tables
+# from that snapshot alone in a clean Postgres, and open a PR adding both under
+# papers/paper-1-observatory-design/snapshot/. Review the data in the PR; once
+# merged, reproduce.yml checks every later change against it.
+# Reads the production DB only (DATABASE_URL); writes nothing there.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hapi
+          POSTGRES_PASSWORD: hapi
+          POSTGRES_DB: hapi
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U hapi" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      SNAP: papers/paper-1-observatory-design/snapshot
+      CLEAN_DB: postgresql://hapi:hapi@localhost:5432/hapi
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+          pip install -r pipeline/requirements.txt
+
+      - name: Export snapshot from production
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          rm -rf "$SNAP" && mkdir -p "$SNAP"
+          (cd pipeline && python -m hapi_pipeline.cli snapshot export --out "../$SNAP") \
+            | tee "$RUNNER_TEMP/export.txt"
+
+      - name: Reproduce from the snapshot alone (clean DB, no network)
+        env:
+          DATABASE_URL: ${{ env.CLEAN_DB }}
+        run: |
+          bash db/migrate.sh --seed
+          (cd pipeline && python -m hapi_pipeline.cli reproduce \
+            --snapshot "../$SNAP" --out "../$SNAP/expected") | tee "$RUNNER_TEMP/reproduce.txt"
+
+      - name: Open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="paper-snapshot/${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add "$SNAP"
+          git commit -m "Paper 1: frozen data snapshot $(date -u +%F)"
+          git push -u origin "$BRANCH"
+          BODY="Frozen data snapshot for Paper 1, exported from production and reproduced
+          from the snapshot alone in a clean database.
+
+          Review before merging: every payload is listed in \`manifest.json\` with its
+          source, licence, retrieval time, SHA-256, parser version and kind
+          (live / fixture). \`expected/paper-tables.md\` is what \`hapi reproduce\`
+          regenerates; \`reproduce.yml\` will check later changes against it.
+
+          Export:
+          \`\`\`
+          $(cat "$RUNNER_TEMP/export.txt")
+          \`\`\`
+          Reproduce:
+          \`\`\`
+          $(cat "$RUNNER_TEMP/reproduce.txt")
+          \`\`\`"
+          if ! gh pr create --base "${{ github.event.repository.default_branch }}" \
+                --head "$BRANCH" --title "Paper 1: frozen data snapshot" --body "$BODY"; then
+            URL="${{ github.server_url }}/${{ github.repository }}/compare/${BRANCH}?expand=1"
+            echo "::warning::Could not open the PR. Open it here: $URL"
+          fi
