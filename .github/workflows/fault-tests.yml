@@ -1,0 +1,60 @@
+name: Failure-behaviour tests
+
+# Paper 1 design evaluation: inject faults (duplicate import, upstream revision,
+# parser change, source outage, malformed payload, invalid values, missing
+# denominator, reproduction refusals, thin ITS data, invalid / missing citations,
+# empty evidence, model refusal) and check the specified behaviour, on a clean
+# Postgres. Then a mutation check: breaking a behaviour must make its scenario fail.
+
+on:
+  push:
+    paths: ["pipeline/**", "db/migrations/**", ".github/workflows/fault-tests.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  faults:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hapi
+          POSTGRES_PASSWORD: hapi
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U hapi" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: hapi
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+          pip install -r pipeline/requirements.txt
+      - name: Scenarios
+        run: |
+          fresh() { psql -h localhost -U hapi -d postgres -qc "DROP DATABASE IF EXISTS t" -c "CREATE DATABASE t";
+                    DATABASE_URL=postgresql://hapi:hapi@localhost:5432/t bash db/migrate.sh --seed >/dev/null; }
+          fresh
+          (cd pipeline && DATABASE_URL=postgresql://hapi:hapi@localhost:5432/t \
+            python -m hapi_pipeline.cli fault-tests --out "$RUNNER_TEMP/faults")
+          cat "$RUNNER_TEMP/faults/fault-tests.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Mutation check
+        run: |
+          fresh() { psql -h localhost -U hapi -d postgres -qc "DROP DATABASE IF EXISTS t" -c "CREATE DATABASE t";
+                    DATABASE_URL=postgresql://hapi:hapi@localhost:5432/t bash db/migrate.sh --seed >/dev/null; }
+          for m in validator percapita parser dedup; do
+            fresh
+            (cd pipeline && DATABASE_URL=postgresql://hapi:hapi@localhost:5432/t \
+              PYTHONPATH=. python tests/fault_mutations.py "$m") | tee -a "$GITHUB_STEP_SUMMARY"
+          done

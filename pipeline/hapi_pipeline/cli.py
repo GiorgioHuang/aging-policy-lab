@@ -404,6 +404,25 @@ def _cmd_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_fault_tests(args: argparse.Namespace) -> int:
+    import json
+    from dataclasses import asdict
+    from pathlib import Path
+
+    from .db import connect
+    from .faults import render, run_all
+
+    with connect() as conn:
+        results = run_all(conn)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "fault-tests.json").write_text(json.dumps([asdict(r) for r in results], indent=2) + "\n")
+    md = render(results)
+    (out / "fault-tests.md").write_text(md)
+    print(md)
+    return 0 if all(r.passed for r in results) else 1
+
+
 def _cmd_its_demo(_args: argparse.Namespace) -> int:
     """Synthetic ITS example: execution + refusal (no DB, no network)."""
     from .analytics import synthetic
@@ -449,6 +468,9 @@ def _cmd_assistant(args: argparse.Namespace) -> int:
         print(f"  [{f['cite']}] {f['title']} · {f['evidence_label']}")
     print()
     v = out.get("validation")
+    if out["status"] == "empty_pack":
+        print("(no draft — the evidence pack is empty, so there is nothing to cite)")
+        return 0
     if v and v["verdict"] == "blocked":
         print("✗ draft withheld — citation tags not in the evidence pack: "
               + ", ".join(v["unresolved"]))
@@ -788,6 +810,10 @@ def main(argv: list[str] | None = None) -> int:
     p_aud.add_argument("--offline", action="store_true",
                        help="skip re-fetching StatCan tables (layers A, C and NS only)")
     p_aud.set_defaults(func=_cmd_audit)
+    p_ft = sub.add_parser("fault-tests",
+                          help="failure-behaviour scenarios on a migrated, seeded test DB")
+    p_ft.add_argument("--out", required=True, help="where to write fault-tests.{md,json}")
+    p_ft.set_defaults(func=_cmd_fault_tests)
     sub.add_parser("its-demo", help="synthetic ITS example: execution + refusal (no DB)"
                    ).set_defaults(func=_cmd_its_demo)
     sub.add_parser("paper-tables",

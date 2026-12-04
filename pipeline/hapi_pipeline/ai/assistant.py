@@ -141,20 +141,34 @@ def draft_review(client, model: str, pack: dict) -> str | None:
     return "".join(b.text for b in resp.content if b.type == "text").strip()
 
 
-def research(conn, topic: str, model: str | None = None) -> dict:
-    """Return {pack, draft, validation}. draft is None when no API key / SDK is
-    available, or when validation blocked it (an unresolved citation tag)."""
+def _pack_is_empty(pack: dict) -> bool:
+    return not any(pack.get(k) for k in ("policies", "literature", "findings", "indicators"))
+
+
+def research(conn, topic: str, model: str | None = None, client=None) -> dict:
+    """Return {pack, draft, validation, status}.
+
+    status: 'ok' | 'flagged' (uncited sentences) | 'blocked' (a tag outside the
+    pack; draft withheld) | 'empty_pack' (nothing to cite; the model is not
+    called) | 'refusal' | 'no_model' (no API key / SDK and no client given).
+    `client` lets tests stand in for the Anthropic client."""
     pack = build_evidence_pack(conn, topic)
-    draft = validation = None
-    if os.getenv("ANTHROPIC_API_KEY"):
+    out = {"pack": pack, "draft": None, "validation": None}
+    if _pack_is_empty(pack):
+        return {**out, "status": "empty_pack"}
+    if client is None and os.getenv("ANTHROPIC_API_KEY"):
         try:
             from anthropic import Anthropic
-
-            draft = draft_review(Anthropic(), model or DEFAULT_MODEL, pack)
+            client = Anthropic()
         except ImportError:
-            pass
-    if draft:
-        validation = validate(draft, pack)
-        if validation["verdict"] == "blocked":
-            draft = None  # withheld: it cites something outside the pack
-    return {"pack": pack, "draft": draft, "validation": validation}
+            client = None
+    if client is None:
+        return {**out, "status": "no_model"}
+    draft = draft_review(client, model or DEFAULT_MODEL, pack)
+    if draft is None:
+        return {**out, "status": "refusal"}
+    validation = validate(draft, pack)
+    if validation["verdict"] == "blocked":
+        return {**out, "validation": validation, "status": "blocked"}  # withheld
+    return {**out, "draft": draft, "validation": validation,
+            "status": "flagged" if validation["verdict"] == "flagged" else "ok"}
