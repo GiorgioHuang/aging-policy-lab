@@ -320,7 +320,8 @@ class _FakeModel:
         self.messages = SimpleNamespace(create=self._create)
         self._text = text
 
-    def _create(self, **_kw):
+    def _create(self, **kw):
+        self.last_request = kw
         self.calls += 1
         if self._text is None:
             return SimpleNamespace(stop_reason="refusal", content=[])

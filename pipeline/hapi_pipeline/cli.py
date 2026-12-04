@@ -423,6 +423,36 @@ def _cmd_fault_tests(args: argparse.Namespace) -> int:
     return 0 if all(r.passed for r in results) else 1
 
 
+def _cmd_assistant_eval_run(args: argparse.Namespace) -> int:
+    import json
+    from pathlib import Path
+
+    from anthropic import Anthropic
+
+    from . import assistant_eval as ev
+    from .ai.assistant import build_evidence_pack
+    from .db import connect
+
+    topics = json.loads(Path(args.topics).read_text())["topics"]
+    with connect() as conn:
+        packs = {t["id"]: build_evidence_pack(conn, t["topic"]) for t in topics}
+    r = ev.run(topics, packs, Anthropic(), Path(args.out),
+               draft_model=args.draft_model, judge_model=args.judge_model)
+    print(ev.render(r))
+    return 0
+
+
+def _cmd_assistant_eval_agreement(args: argparse.Namespace) -> int:
+    import json
+    from pathlib import Path
+
+    from .assistant_eval import agreement
+    a = agreement(Path(args.out) / "results.json", Path(args.human))
+    (Path(args.out) / "agreement.json").write_text(json.dumps(a, indent=2) + "\n")
+    print(json.dumps(a, indent=2))
+    return 0
+
+
 def _cmd_its_demo(_args: argparse.Namespace) -> int:
     """Synthetic ITS example: execution + refusal (no DB, no network)."""
     from .analytics import synthetic
@@ -814,6 +844,18 @@ def main(argv: list[str] | None = None) -> int:
                           help="failure-behaviour scenarios on a migrated, seeded test DB")
     p_ft.add_argument("--out", required=True, help="where to write fault-tests.{md,json}")
     p_ft.set_defaults(func=_cmd_fault_tests)
+    p_ae = sub.add_parser("assistant-eval", help="Paper 1 assistant evaluation")
+    ae_sub = p_ae.add_subparsers(dest="ae_cmd", required=True)
+    p_aer = ae_sub.add_parser("run", help="generate + validate + judge (needs ANTHROPIC_API_KEY)")
+    p_aer.add_argument("--topics", required=True)
+    p_aer.add_argument("--out", required=True)
+    p_aer.add_argument("--draft-model", default="claude-opus-5-5")
+    p_aer.add_argument("--judge-model", default="claude-opus-5-5")
+    p_aer.set_defaults(func=_cmd_assistant_eval_run)
+    p_aea = ae_sub.add_parser("agreement", help="human vs judge agreement (Cohen's kappa)")
+    p_aea.add_argument("--out", required=True, help="the run's output directory")
+    p_aea.add_argument("--human", required=True, help="human_sample.csv with human_support filled")
+    p_aea.set_defaults(func=_cmd_assistant_eval_agreement)
     sub.add_parser("its-demo", help="synthetic ITS example: execution + refusal (no DB)"
                    ).set_defaults(func=_cmd_its_demo)
     sub.add_parser("paper-tables",

@@ -1,0 +1,72 @@
+name: Assistant evaluation
+
+# Paper 1: on the frozen snapshot instance, generate one cited draft per topic
+# with the production request, check citations mechanically, and have an LLM
+# judge label whether each cited sentence is supported by the items it cites.
+# Calls the Claude API (ANTHROPIC_API_KEY) through Message Batches (half price;
+# about US$3 for the 38-topic set). Outputs are printed as a base64 tarball
+# between markers so they can be retrieved from the log.
+
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_ref:
+        description: "git ref holding papers/paper-1-observatory-design/snapshot"
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hapi
+          POSTGRES_PASSWORD: hapi
+          POSTGRES_DB: hapi
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U hapi" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      SNAP: papers/paper-1-observatory-design/snapshot
+      EVAL: papers/paper-1-observatory-design/assistant-eval
+      DATABASE_URL: postgresql://hapi:hapi@localhost:5432/hapi
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - name: Take the snapshot from ${{ inputs.snapshot_ref }}
+        env:
+          REF: ${{ inputs.snapshot_ref }}
+        run: |
+          if [ "$REF" != "main" ]; then
+            git fetch --depth 1 origin "$REF"
+            git checkout FETCH_HEAD -- "$SNAP"
+          fi
+          test -f "$SNAP/manifest.json"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+          pip install -r pipeline/requirements.txt
+      - name: Rebuild the snapshot instance
+        run: |
+          bash db/migrate.sh --seed
+          (cd pipeline && python -m hapi_pipeline.cli reproduce --snapshot "../$SNAP" --out "$RUNNER_TEMP/rep")
+      - name: Evaluate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          (cd pipeline && python -m hapi_pipeline.cli assistant-eval run \
+            --topics "../$EVAL/topics.json" --out "$RUNNER_TEMP/eval")
+          cat "$RUNNER_TEMP/eval/report.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "=====BEGIN EVAL TARBALL====="
+          tar -C "$RUNNER_TEMP/eval" -czf - . | base64 -w 0
+          echo
+          echo "=====END EVAL TARBALL====="

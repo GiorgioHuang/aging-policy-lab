@@ -71,7 +71,11 @@ def build_evidence_pack(conn, topic: str) -> dict:
                 policies.append({
                     "cite": f"P{pid}", "title": title, "jurisdiction": jur,
                     "department": dept, "released_at": rel, "lifecycle": life,
-                    "theme": theme or [], "summary": summ,
+                    "theme": theme or [],
+                    # The curated description the item was matched on: without it
+                    # the model sees a title and is asked to cite it for content.
+                    "text": full,
+                    "summary": summ,  # AI summary (production only; may be null)
                 })
 
         # literature
@@ -126,19 +130,37 @@ def build_evidence_pack(conn, topic: str) -> dict:
             "findings": findings, "indicators": indicators}
 
 
-def draft_review(client, model: str, pack: dict) -> str | None:
-    resp = client.messages.create(
-        model=model,
-        max_tokens=1400,
-        system=DRAFT_SYSTEM,
-        messages=[{
+DRAFT_EFFORT = "medium"
+DRAFT_MAX_TOKENS = 16000  # adaptive thinking shares this budget on current models
+
+
+def draft_request(model: str, pack: dict) -> dict:
+    """The exact Messages API request for a draft (used live and by the evaluation's
+    batch run, so the evaluation measures the production request)."""
+    return {
+        "model": model,
+        "max_tokens": DRAFT_MAX_TOKENS,
+        "output_config": {"effort": DRAFT_EFFORT},
+        "system": DRAFT_SYSTEM,
+        "messages": [{
             "role": "user",
-            "content": f"Topic: {pack['topic']}\n\nEVIDENCE PACK (JSON):\n{json.dumps(pack, ensure_ascii=False)}",
+            "content": f"Topic: {pack['topic']}\n\nEVIDENCE PACK (JSON):\n"
+                       f"{json.dumps(pack, ensure_ascii=False)}",
         }],
-    )
+    }
+
+
+def draft_text(resp) -> tuple[str | None, str]:
+    """(draft or None, status) from a Messages API response."""
     if resp.stop_reason == "refusal":
-        return None
-    return "".join(b.text for b in resp.content if b.type == "text").strip()
+        return None, "refusal"
+    if resp.stop_reason == "max_tokens":
+        return None, "truncated"
+    return "".join(b.text for b in resp.content if b.type == "text").strip() or None, "ok"
+
+
+def draft_review(client, model: str, pack: dict) -> tuple[str | None, str]:
+    return draft_text(client.messages.create(**draft_request(model, pack)))
 
 
 def _pack_is_empty(pack: dict) -> bool:
@@ -164,9 +186,9 @@ def research(conn, topic: str, model: str | None = None, client=None) -> dict:
             client = None
     if client is None:
         return {**out, "status": "no_model"}
-    draft = draft_review(client, model or DEFAULT_MODEL, pack)
+    draft, status = draft_review(client, model or DEFAULT_MODEL, pack)
     if draft is None:
-        return {**out, "status": "refusal"}
+        return {**out, "status": status}  # refusal | truncated
     validation = validate(draft, pack)
     if validation["verdict"] == "blocked":
         return {**out, "validation": validation, "status": "blocked"}  # withheld

@@ -16,7 +16,7 @@ const matches = (text: string | null, ts: string[]) =>
 
 export type EvidencePolicy = {
   cite: string; title: string; jurisdiction: string; department: string | null;
-  releasedAt: string | null; lifecycle: string | null; summary: string | null;
+  releasedAt: string | null; lifecycle: string | null; text: string | null; summary: string | null;
 };
 export type EvidenceLit = {
   cite: string; title: string; authors: string | null; year: number | null;
@@ -50,7 +50,10 @@ export async function getEvidencePack(topic: string): Promise<EvidencePack> {
       matches([r.title, (r.theme ?? []).join(" "), r.ai_summary, r.full_text].join(" "), ts))
     .map((r) => ({
       cite: `P${r.id}`, title: r.title, jurisdiction: r.jur, department: r.department,
-      releasedAt: r.released_at, lifecycle: r.lifecycle_status, summary: r.ai_summary,
+      releasedAt: r.released_at, lifecycle: r.lifecycle_status,
+      // The curated description the item was matched on, so a cited policy's
+      // content is in the pack (not only its title); the AI summary is extra.
+      text: r.full_text, summary: r.ai_summary,
     }));
 
   const literature: EvidenceLit[] = lit.rows
