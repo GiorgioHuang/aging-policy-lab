@@ -38,6 +38,11 @@ class FakeBatches:
             p = r["params"]
             if p["system"] == DRAFT_SYSTEM:
                 text = DRAFT
+            elif p["system"] == ev.UNCITED_SYSTEM:
+                ids = re.findall(r'"sentence_id": "([^"]+)"', p["messages"][0]["content"])
+                text = json.dumps({"sentences": [
+                    {"sentence_id": i, "kind": "factual_claim", "support": "not_supported",
+                     "unsupported_part": "x"} for i in ids]})
             else:  # judge: label every sentence id it was given
                 ids = re.findall(r'"sentence_id": "([^"]+)"', p["messages"][0]["content"])
                 text = json.dumps({"states_evidence_limits": False, "sentences": [
@@ -88,3 +93,16 @@ def test_kappa_known_value():
     a = ["y"] * 5 + ["n"] * 5
     b = ["y", "y", "y", "y", "n", "n", "n", "n", "y", "n"]
     assert ev._kappa(a, b, ["y", "n"]) == 0.6
+
+
+def test_judge_uncited_second_pass(tmp_path):
+    draft_with_gap = DRAFT + " Waitlists for long-term care doubled in every region after 2020."
+    client = _client()
+    ev.run(TOPICS, {"c02": PACK, "e02": EMPTY}, client, tmp_path, poll=0, log=lambda *_: None)
+    r = json.loads((tmp_path / "results.json").read_text())
+    r["drafts"]["c02"]["validation"]["uncited"] = [draft_with_gap.split(". ")[-1]]
+    (tmp_path / "results.json").write_text(json.dumps(r))
+    out = ev.judge_uncited(tmp_path, client, poll=0, log=lambda *_: None)
+    assert out["metrics"]["uncited"] == {"factual_claim:not_supported": 1}
+    assert "Uncited substantive sentences" in (tmp_path / "report.md").read_text()
+

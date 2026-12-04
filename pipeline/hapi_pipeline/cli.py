@@ -442,6 +442,17 @@ def _cmd_assistant_eval_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_assistant_eval_uncited(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from anthropic import Anthropic
+
+    from . import assistant_eval as ev
+    r = ev.judge_uncited(Path(args.out), Anthropic(), model=args.judge_model)
+    print(ev.render(r))
+    return 0
+
+
 def _cmd_assistant_eval_agreement(args: argparse.Namespace) -> int:
     import json
     from pathlib import Path
@@ -852,6 +863,11 @@ def main(argv: list[str] | None = None) -> int:
     p_aer.add_argument("--draft-model", default="claude-opus-5-5")
     p_aer.add_argument("--judge-model", default="claude-opus-5-5")
     p_aer.set_defaults(func=_cmd_assistant_eval_run)
+    p_aeu = ae_sub.add_parser("judge-uncited",
+                              help="second pass: classify uncited sentences, check claims vs pack")
+    p_aeu.add_argument("--out", required=True, help="an existing run directory")
+    p_aeu.add_argument("--judge-model", default="claude-opus-5-5")
+    p_aeu.set_defaults(func=_cmd_assistant_eval_uncited)
     p_aea = ae_sub.add_parser("agreement", help="human vs judge agreement (Cohen's kappa)")
     p_aea.add_argument("--out", required=True, help="the run's output directory")
     p_aea.add_argument("--human", required=True, help="human_sample.csv with human_support filled")

@@ -80,6 +80,41 @@ JUDGE_SCHEMA = {
 }
 
 
+UNCITED_KINDS = ["factual_claim", "evidence_gap_statement", "recommendation_or_question",
+                 "structural_or_label"]
+
+UNCITED_SYSTEM = (
+    "You audit AI-drafted literature-review text for a health-policy research platform. "
+    "These sentences carry NO citation. You see the complete evidence pack the draft was "
+    "written from. For each sentence:\n"
+    "- kind: 'factual_claim' if it asserts something about policies, programs, data, "
+    "findings or the world; 'evidence_gap_statement' if it only says what the pack or the "
+    "evidence does not contain or cannot show; 'recommendation_or_question' if it proposes "
+    "next steps, designs or questions; 'structural_or_label' if it is a heading, label, "
+    "transition or framing line with no assertion.\n"
+    "- support (only meaningful for factual_claim; give 'supported' otherwise): judge "
+    "against the WHOLE pack — 'supported' if some item states or directly implies all of "
+    "it, 'partially_supported' if a specific part (number, date, scope, effect) is not in "
+    "the pack, 'not_supported' if the pack does not contain its main assertion. Judge only "
+    "against the pack, not general knowledge.\n"
+    "- unsupported_part: quote the unsupported part ('' if none)."
+)
+
+UNCITED_SCHEMA = {
+    "type": "object",
+    "properties": {"sentences": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"sentence_id": {"type": "string"},
+                       "kind": {"type": "string", "enum": UNCITED_KINDS},
+                       "support": {"type": "string", "enum": SUPPORT},
+                       "unsupported_part": {"type": "string"}},
+        "required": ["sentence_id", "kind", "support", "unsupported_part"],
+        "additionalProperties": False}}},
+    "required": ["sentences"],
+    "additionalProperties": False,
+}
+
+
 # ── helpers ──────────────────────────────────────────────────────────────────
 
 def _items(pack: dict) -> dict[str, dict]:
@@ -197,6 +232,46 @@ def run(topics: list[dict], packs: dict[str, dict], client, out_dir: Path,
     return result
 
 
+def uncited_request(topic: str, sents: list[dict], pack: dict, model: str = JUDGE_MODEL) -> dict:
+    content = (f"Topic: {topic}\n\nEVIDENCE PACK (JSON):\n{json.dumps(pack, ensure_ascii=False)}"
+               f"\n\nUNCITED SENTENCES (JSON):\n"
+               f"{json.dumps([{k: x[k] for k in ('sentence_id', 'sentence')} for x in sents], ensure_ascii=False)}")
+    return {"model": model, "max_tokens": 16000,
+            "output_config": {"effort": "high",
+                              "format": {"type": "json_schema", "schema": UNCITED_SCHEMA}},
+            "system": UNCITED_SYSTEM,
+            "messages": [{"role": "user", "content": content}]}
+
+
+def judge_uncited(out_dir: Path, client, model: str = JUDGE_MODEL, poll: float = 30.0,
+                  log=print) -> dict:
+    """Second pass on an existing run: classify every uncited substantive sentence and
+    check factual ones against the whole pack. Drafts are not regenerated."""
+    r = json.loads((out_dir / "results.json").read_text())
+    packs = json.loads((out_dir / "packs.json").read_text())
+    topic = {t["id"]: t["topic"] for t in r["topics"]}
+    unc = {}
+    for tid, d in sorted(r["drafts"].items()):
+        if d.get("validation") and d["validation"]["uncited"]:
+            unc[tid] = [{"sentence_id": f"{tid}-u{n:02d}", "topic_id": tid, "sentence": x}
+                        for n, x in enumerate(d["validation"]["uncited"])]
+    res = run_batch(client, {tid: uncited_request(topic[tid], xs, packs[tid], model)
+                             for tid, xs in unc.items()}, poll, log)
+    labels = {}
+    for tid, m in res.items():
+        if isinstance(m, dict) or m.stop_reason != "end_turn":
+            continue
+        for lab in json.loads("".join(b.text for b in m.content if b.type == "text"))["sentences"]:
+            labels[lab["sentence_id"]] = lab
+    r["uncited_sentences"] = [dict(x, judge=labels.get(x["sentence_id"]))
+                              for xs in unc.values() for x in xs]
+    r["usage"]["judge_uncited"] = _usage(res.values())
+    r["metrics"] = metrics(r)
+    (out_dir / "results.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n")
+    (out_dir / "report.md").write_text(render(r))
+    return r
+
+
 def metrics(r: dict) -> dict:
     cat = {t["id"]: t["category"] for t in r["topics"]}
     m: dict = {"drafts": dict(Counter(d["status"] for d in r["drafts"].values()))}
@@ -225,6 +300,17 @@ def metrics(r: dict) -> dict:
         if "states_evidence_limits" in d:
             lim[(cat[tid], d["states_evidence_limits"])] += 1
     m["states_evidence_limits"] = {f"{k[0]}:{k[1]}": v for k, v in sorted(lim.items())}
+    if "uncited_sentences" in r:
+        u = Counter()
+        for x in r["uncited_sentences"]:
+            j = x["judge"]
+            if not j:
+                u["unjudged"] += 1
+            elif j["kind"] == "factual_claim":
+                u[f"factual_claim:{j['support']}"] += 1
+            else:
+                u[j["kind"]] += 1
+        m["uncited"] = dict(sorted(u.items()))
     return m
 
 
@@ -291,7 +377,14 @@ def render(r: dict) -> str:
               f"{m['states_evidence_limits']}", "",
               f"Tokens — generation {r['usage']['generation']}, judge {r['usage']['judge']} "
               "(Message Batches, 50% price)."]
+    if "uncited" in m:
+        lines += ["", "## Uncited substantive sentences (second pass, whole pack)", "",
+                  "| Kind | Count |", "|---|---:|"]
+        lines += [f"| {k} | {v} |" for k, v in m["uncited"].items()]
+        lines += ["", f"Tokens — uncited pass {r['usage'].get('judge_uncited')}."]
     bad = [s for s in r["sentences"] if s["judge"] and s["judge"]["support"] == "not_supported"]
+    bad += [x for x in r.get("uncited_sentences", []) if x["judge"]
+            and x["judge"]["kind"] == "factual_claim" and x["judge"]["support"] == "not_supported"]
     if bad:
         lines += ["", "## Not-supported sentences", ""]
         lines += [f"- `{s['sentence_id']}` {s['sentence']} — unsupported: "

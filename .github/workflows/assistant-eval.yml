@@ -13,6 +13,14 @@ on:
       snapshot_ref:
         description: "git ref holding papers/paper-1-observatory-design/snapshot"
         default: main
+      mode:
+        description: "run = generate + judge; judge-uncited = second pass on a committed run"
+        type: choice
+        options: [run, judge-uncited]
+        default: run
+      run_dir:
+        description: "judge-uncited: the committed run directory"
+        default: papers/paper-1-observatory-design/assistant-eval/run-2026-12-04
 
 permissions:
   contents: read
@@ -40,6 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Take the snapshot from ${{ inputs.snapshot_ref }}
+        if: inputs.mode == 'run'
         env:
           REF: ${{ inputs.snapshot_ref }}
         run: |
@@ -56,10 +65,12 @@ jobs:
           sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
           pip install -r pipeline/requirements.txt
       - name: Rebuild the snapshot instance
+        if: inputs.mode == 'run'
         run: |
           bash db/migrate.sh --seed
           (cd pipeline && python -m hapi_pipeline.cli reproduce --snapshot "../$SNAP" --out "$RUNNER_TEMP/rep")
       - name: Evaluate
+        if: inputs.mode == 'run'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
@@ -68,5 +79,19 @@ jobs:
           cat "$RUNNER_TEMP/eval/report.md" >> "$GITHUB_STEP_SUMMARY"
           echo "=====BEGIN EVAL TARBALL====="
           tar -C "$RUNNER_TEMP/eval" -czf - . | base64 -w 0
+          echo
+          echo "=====END EVAL TARBALL====="
+
+      - name: Second pass on uncited sentences
+        if: inputs.mode == 'judge-uncited'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RUN_DIR: ${{ inputs.run_dir }}
+        run: |
+          cp -r "$RUN_DIR" "$RUNNER_TEMP/eval"
+          (cd pipeline && python -m hapi_pipeline.cli assistant-eval judge-uncited --out "$RUNNER_TEMP/eval")
+          cat "$RUNNER_TEMP/eval/report.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "=====BEGIN EVAL TARBALL====="
+          tar -C "$RUNNER_TEMP/eval" -czf - results.json report.md | base64 -w 0
           echo
           echo "=====END EVAL TARBALL====="
