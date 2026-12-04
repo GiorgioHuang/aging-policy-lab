@@ -1,0 +1,669 @@
+[{"zone":"Northern","type":"Primary Care Clinics","date":"2023-12-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"24106"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2918"}
+,{"zone":"Western","type":"UCC","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"567"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-12-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"26124"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"1297"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"5050"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1520"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"10399"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-12-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"6455"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-12-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"85952"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"289"}
+,{"zone":"Northern","type":"UTC","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"768"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"353"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2090"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"933"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1786"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-12-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"74318"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-12-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"6342"}
+,{"zone":"Western","type":"UTC","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"418"}
+,{"zone":"Eastern","type":"UTC","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2680"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"774"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1893"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1980"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-12-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"14811"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-12-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5879"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"317"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4861"}
+,{"zone":"Central","type":"UTC","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1081"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"93"}
+,{"zone":"Central","type":"UCC","date":"2023-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"390"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-12-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"12037"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-11-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"13771"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"199"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1952"}
+,{"zone":"Northern","type":"UTC","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"994"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1202"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"6792"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-11-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5422"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"220"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1888"}
+,{"zone":"Central","type":"UCC","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"429"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1073"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-11-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"72743"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-11-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"6554"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-11-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"24191"}
+,{"zone":"Eastern","type":"UTC","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2725"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"805"}
+,{"zone":"Central","type":"UTC","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"798"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-11-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"12546"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"1476"}
+,{"zone":"Western","type":"UTC","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"357"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1821"}
+,{"zone":"Western","type":"UCC","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"513"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"551"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2671"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-11-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"26781"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"4216"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4790"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1596"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-11-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"77"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-11-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"6468"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-11-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"81001"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-10-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"26552"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2540"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"633"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"218"}
+,{"zone":"Central","type":"UTC","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"706"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1423"}
+,{"zone":"Northern","type":"UTC","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"765"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"320"}
+,{"zone":"Central","type":"UCC","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"354"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-10-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"12447"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"996"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4596"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1462"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-10-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5336"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-10-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"78314"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1023"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"265"}
+,{"zone":"Western","type":"UCC","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"622"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-10-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"70471"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1479"}
+,{"zone":"Western","type":"UTC","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"372"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1769"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-10-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"13519"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"603"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-10-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5842"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-10-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"24936"}
+,{"zone":"Unknown","type":"Mobile Primary Care","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"18"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-10-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5146"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"3773"}
+,{"zone":"Eastern","type":"UTC","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2699"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-10-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"5967"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-09-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"71878"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1001"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2723"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1731"}
+,{"zone":"Northern","type":"UTC","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1559"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"220"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"576"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-09-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"68580"}
+,{"zone":"Unknown","type":"Mobile Primary Care","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"1"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-09-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"13797"}
+,{"zone":"Eastern","type":"UTC","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2755"}
+,{"zone":"Northern","type":"Mobile Primary Care","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"9"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"5483"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"56"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-09-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"24710"}
+,{"zone":"Central","type":"UTC","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"805"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-09-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"26496"}
+,{"zone":"Western","type":"UCC","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"542"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"1214"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-09-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"12693"}
+,{"zone":"Central","type":"UCC","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"430"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"731"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-09-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5913"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4543"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1375"}
+,{"zone":"Western","type":"UTC","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"409"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-09-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"6156"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"172"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1562"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-09-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5803"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"3612"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"780"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-09-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2008"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"773"}
+,{"zone":"Western","type":"UCC","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"563"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"216"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-08-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"11953"}
+,{"zone":"Unknown","type":"Mobile Primary Care","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"2"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1946"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1428"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1466"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1411"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4480"}
+,{"zone":"Central","type":"UCC","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"448"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-08-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"71569"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"120"}
+,{"zone":"Western","type":"UTC","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"378"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"967"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-08-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5606"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2539"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"5139"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"1337"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-08-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"29377"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"3128"}
+,{"zone":"Central","type":"UTC","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"653"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"984"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-08-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"69055"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"398"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-08-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"25966"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-08-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4944"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-08-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5769"}
+,{"zone":"Northern","type":"UTC","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1322"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"64"}
+,{"zone":"Eastern","type":"UTC","date":"2023-08-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2828"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-08-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"15078"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"579"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"837"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-07-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"11738"}
+,{"zone":"Central","type":"UTC","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"601"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-07-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"25966"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"866"}
+,{"zone":"Central","type":"UCC","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"352"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1817"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"149"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-07-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4796"}
+,{"zone":"Eastern","type":"UTC","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2512"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-07-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"15078"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1891"}
+,{"zone":"Unknown","type":"Mobile Primary Care","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"381"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1578"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4418"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-07-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5239"}
+,{"zone":"Northern","type":"UTC","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1429"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2489"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-07-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"71569"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"174"}
+,{"zone":"Western","type":"UTC","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"459"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-07-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5867"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1155"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1383"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"520"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-07-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"66374"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2945"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-07-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"29377"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"32"}
+,{"zone":"Western","type":"UCC","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"630"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-07-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"6437"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"455"}
+,{"zone":"Western","type":"UTC","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"482"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-06-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"6160"}
+,{"zone":"Central","type":"UCC","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"424"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1713"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1923"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-06-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5012"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-06-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"25487"}
+,{"zone":"Unknown","type":"Mobile Primary Care","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"496"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-06-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"12169"}
+,{"zone":"Northern","type":"Mobile Primary Care","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"1"}
+,{"zone":"Western","type":"UCC","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"673"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1951"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"761"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"119"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1377"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"902"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"5928"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"144"}
+,{"zone":"Northern","type":"UTC","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1590"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-06-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"64463"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-06-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5379"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1648"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-06-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"29047"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"5011"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"502"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-06-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"68844"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"86"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"2577"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1619"}
+,{"zone":"Central","type":"UTC","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"862"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-06-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"14923"}
+,{"zone":"Eastern","type":"UTC","date":"2023-06-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2746"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"326"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"911"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-05-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"63397"}
+,{"zone":"Western","type":"UTC","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"384"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-05-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"66820"}
+,{"zone":"Northern","type":"UTC","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1602"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-05-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"14854"}
+,{"zone":"Eastern","type":"UTC","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2515"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-05-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"25062"}
+,{"zone":"Central","type":"UTC","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"660"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-05-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"28276"}
+,{"zone":"Western","type":"UCC","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"580"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-05-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"10418"}
+,{"zone":"Central","type":"UCC","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"515"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-05-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4487"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-05-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4881"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1926"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"5785"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-05-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5557"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"959"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"767"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"745"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1484"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1514"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"965"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"276"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"5291"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"1099"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"105"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"106"}
+,{"zone":"Northern","type":"Mobile Primary Care","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"60"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-05-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"148"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-04-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4993"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"818"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-04-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"14797"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"979"}
+,{"zone":"Western","type":"UTC","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"480"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-04-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"60942"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-04-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"11634"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-04-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5095"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"383"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"810"}
+,{"zone":"Western","type":"UCC","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"753"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-04-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"28246"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"880"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"109"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1767"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"796"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"465"}
+,{"zone":"Northern","type":"UTC","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1560"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"191"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1191"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-04-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"64483"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1763"}
+,{"zone":"Central","type":"UTC","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"145"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-04-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"24931"}
+,{"zone":"Central","type":"UCC","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"393"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"7021"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"916"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-04-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4941"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4372"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"325"}
+,{"zone":"Eastern","type":"UTC","date":"2023-04-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2590"}
+,{"zone":"Eastern","type":"UTC","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1987"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-03-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"14277"}
+,{"zone":"Central","type":"Community Pharmacy PCCs","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"627"}
+,{"zone":"Northern","type":"UTC","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1376"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-03-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4253"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"468"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-03-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"61284"}
+,{"zone":"Western","type":"UTC","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"418"}
+,{"zone":"Central","type":"UCC","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"384"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"608"}
+,{"zone":"Western","type":"Community Pharmacy PCCs","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"1371"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-03-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"57620"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"264"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-03-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4355"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"5665"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"330"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"694"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"931"}
+,{"zone":"Northern","type":"Community Pharmacy PCCs","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"604"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-03-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"9742"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-03-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4284"}
+,{"zone":"Western","type":"UCC","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"634"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"103"}
+,{"zone":"Eastern","type":"Community Pharmacy PCCs","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Community Pharmacy Primary Care Clinics","actual":"517"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"288"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"2074"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-03-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"27814"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-03-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"24492"}
+,{"zone":"Northern","type":"Mobile Primary Care","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"36"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"154"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-03-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4970"}
+,{"zone":"Western","type":"UTC","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"440"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-02-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"54811"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"318"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-02-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4802"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"2044"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4388"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"1131"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-02-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4673"}
+,{"zone":"Central","type":"UCC","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"433"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-02-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4315"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"458"}
+,{"zone":"Western","type":"UCC","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"686"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-02-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"10064"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"6168"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"401"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"205"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-02-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"27549"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-02-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"24054"}
+,{"zone":"Northern","type":"Mobile Primary Care","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"21"}
+,{"zone":"Eastern","type":"UTC","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2437"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-02-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"13931"}
+,{"zone":"Northern","type":"UTC","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1167"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"101"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"492"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-02-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"58509"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"970"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"816"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2023-01-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5193"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-01-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"51624"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-01-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"55645"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-01-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"13415"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-01-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"23606"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-01-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"27199"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2023-01-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"9774"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2023-01-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4376"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2023-01-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4776"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4828"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"442"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"113"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"260"}
+,{"zone":"Central","type":"Pharmacy+","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"214"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"1046"}
+,{"zone":"Western","type":"Pharmacy+","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"107"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"409"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"753"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"653"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1642"}
+,{"zone":"Central","type":"UCC","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"443"}
+,{"zone":"Eastern","type":"UTC","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2352"}
+,{"zone":"Northern","type":"UTC","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"898"}
+,{"zone":"Western","type":"UTC","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"448"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2023-01-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"4501"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2022-12-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"6164"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"767"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"795"}
+,{"zone":"Central","type":"Pharmacy+","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"238"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"600"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"1185"}
+,{"zone":"Western","type":"Pharmacy+","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"105"}
+,{"zone":"Western","type":"UTC","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"455"}
+,{"zone":"Western","type":"Mobile Primary Care","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"177"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"86"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"4448"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-12-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"53100"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"485"}
+,{"zone":"Northern","type":"UTC","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"954"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4026"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-12-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"47305"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-12-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"12934"}
+,{"zone":"Eastern","type":"UTC","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2589"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-12-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"23204"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-12-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"26893"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2022-12-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"9935"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2022-12-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4419"}
+,{"zone":"Central","type":"UCC","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"419"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2022-12-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5191"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1785"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"984"}
+,{"zone":"Central","type":"Pharmacy+","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"210"}
+,{"zone":"Western","type":"Pharmacy+","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"47"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"233"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4817"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"671"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"941"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2022-11-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"6588"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"2363"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2022-11-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5588"}
+,{"zone":"Central","type":"UCC","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"493"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2022-11-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4638"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2022-11-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"10304"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-11-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"26356"}
+,{"zone":"Eastern","type":"UTC","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"2003"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-11-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"22786"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-11-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"12398"}
+,{"zone":"Northern","type":"UTC","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"810"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-11-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"50011"}
+,{"zone":"Western","type":"UTC","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"247"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-11-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"42822"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"3795"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-11-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"970"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"906"}
+,{"zone":"Central","type":"UCC","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"322"}
+,{"zone":"Northern","type":"UTC","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"929"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-10-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"22555"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"619"}
+,{"zone":"Eastern","type":"Mobile Primary Care","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"78"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"414"}
+,{"zone":"Central","type":"Pharmacy+","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"187"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4619"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2022-10-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"9671"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-10-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"47305"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2022-10-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5048"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2022-10-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4407"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2022-10-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4578"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-10-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"11894"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-10-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"25884"}
+,{"zone":"Eastern","type":"UTC","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1164"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-10-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"38883"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"3206"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1674"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"590"}
+,{"zone":"Central","type":"UCC","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"378"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"747"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4325"}
+,{"zone":"Eastern","type":"UTC","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1377"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2022-09-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5447"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2022-09-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4989"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-09-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"33500"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1983"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1021"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"803"}
+,{"zone":"Central","type":"Pharmacy+","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"97"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-09-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"44075"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2022-09-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"10471"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"507"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-09-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"11236"}
+,{"zone":"Northern","type":"UTC","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1133"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-09-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"25053"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-09-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"22231"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2022-09-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5165"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-09-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"3165"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"670"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"754"}
+,{"zone":"Eastern","type":"UTC","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1200"}
+,{"zone":"Northern","type":"UTC","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"994"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"692"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1964"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-08-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"23700"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2022-08-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5115"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"2246"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4306"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-08-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"24416"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2022-08-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5410"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-08-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"41152"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2022-08-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4507"}
+,{"zone":"Central","type":"Pharmacy+","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"34"}
+,{"zone":"Central","type":"UCC","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"475"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2022-08-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"10058"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-08-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"21490"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-08-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"10906"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"698"}
+,{"zone":"Northern","type":"UTC","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1119"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"263"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-07-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"22834"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"792"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-07-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"38567"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"641"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-07-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"10476"}
+,{"zone":"Central","type":"UCC","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"317"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-07-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"21040"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"906"}
+,{"zone":"Eastern","type":"UTC","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1272"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-07-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"23598"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2022-07-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"9948"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2022-07-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4130"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1599"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2022-07-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5638"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4308"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-07-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"2247"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2022-07-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5232"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-06-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"22531"}
+,{"zone":"Northern","type":"UTC","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1049"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2022-06-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"8933"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-06-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"9890"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"599"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-06-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"34916"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2022-06-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4035"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"2365"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"784"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"910"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-06-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"22098"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"553"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2022-06-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5132"}
+,{"zone":"Central","type":"UCC","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"498"}
+,{"zone":"Eastern","type":"UTC","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1267"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1002"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-06-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4926"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-06-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"20766"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2022-06-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"5035"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-05-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"22597"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-05-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"20648"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-05-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"21369"}
+,{"zone":"Northern","type":"UTC","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"968"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"756"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2022-05-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"8231"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"5015"}
+,{"zone":"Central","type":"UCC","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed at Urgent Care Centres","actual":"402"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"531"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-05-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"9558"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2022-05-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4566"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"2246"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2022-05-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"3892"}
+,{"zone":"Eastern","type":"UTC","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1131"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"885"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-05-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"32631"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"419"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2022-05-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4273"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"595"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"80"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"744"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"636"}
+,{"zone":"Western","type":"Community Pharmacies","date":"2022-04-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4140"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-04-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"576"}
+,{"zone":"Northern","type":"Community Pharmacies","date":"2022-04-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"4928"}
+,{"zone":"Eastern","type":"Community Pharmacies","date":"2022-04-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"3911"}
+,{"zone":"Central","type":"Community Pharmacies","date":"2022-04-01T00:00:00.000","measure_name":"Primary care services were completed at Community Pharmacies","actual":"8980"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-04-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"21787"}
+,{"zone":"Eastern","type":"UTC","date":"2022-04-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1309"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-04-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"20517"}
+,{"zone":"Northern","type":"UTC","date":"2022-04-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"933"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-04-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"9310"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-04-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"19058"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-04-01T00:00:00.000","measure_name":"Nova Scotians on the NAFP Registry are eligible to access care through Primary Care Clinics","actual":"30314"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-04-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"2587"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2022-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"14"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-04-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4543"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-03-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"17333"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"878"}
+,{"zone":"Central","type":"Mobile Primary Care","date":"2022-03-01T00:00:00.000","measure_name":"Visits were completed at Mobile Primary Care Clinics","actual":"1"}
+,{"zone":"Northern","type":"UTC","date":"2022-03-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"738"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"450"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-03-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"2236"}
+,{"zone":"Eastern","type":"UTC","date":"2022-03-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1113"}
+,{"zone":"Northern","type":"Pharmacy+","date":"2022-03-01T00:00:00.000","measure_name":"Visits were completed at Pharmacy+ Clinics","actual":"18"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"201"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-03-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"5027"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"905"}
+,{"zone":"Northern","type":"UTC","date":"2022-02-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"572"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"224"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-02-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"15694"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"935"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-02-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4274"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-02-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"2251"}
+,{"zone":"Eastern","type":"UTC","date":"2022-02-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1086"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2022-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"684"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2022-01-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4449"}
+,{"zone":"Northern","type":"UTC","date":"2022-01-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"506"}
+,{"zone":"Eastern","type":"UTC","date":"2022-01-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"992"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2022-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"621"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2022-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"102"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-01-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"12831"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2022-01-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"1609"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-12-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4024"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-12-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"10293"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-12-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"1389"}
+,{"zone":"Eastern","type":"UTC","date":"2021-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"1097"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"638"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"928"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"739"}
+,{"zone":"Northern","type":"UTC","date":"2021-12-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"562"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1510"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-11-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4565"}
+,{"zone":"Northern","type":"UTC","date":"2021-11-01T00:00:00.000","measure_name":"Visits were completed at Urgent Treatment Centres","actual":"608"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-11-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"6444"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"848"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-11-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"769"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-11-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"583"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-10-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"4994"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-10-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"527"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1025"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"282"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-10-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4460"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1299"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-10-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"358"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1523"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"611"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-09-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4280"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"998"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-09-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"446"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-09-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"537"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-09-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"4671"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-08-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"581"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1853"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"719"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-08-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"3631"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-08-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4124"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"684"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-08-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"354"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"2303"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-07-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"287"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-07-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3977"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-07-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"2536"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"303"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"533"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"562"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-06-01T00:00:00.000","measure_name":"Visits were completed through VirtualCareNS","actual":"36"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"800"}
+,{"zone":"Unknown","type":"VirtualCareNS","date":"2021-06-01T00:00:00.000","measure_name":"Nova Scotians have registered for VirtualCareNS","actual":"660"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-06-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4565"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"597"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"554"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-06-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"384"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1182"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"547"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"328"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-05-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"534"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-05-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4170"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"422"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"596"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1399"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"926"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-04-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4342"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"823"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-03-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"4628"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"486"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"984"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-03-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"208"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-02-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3785"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"593"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1024"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"559"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-02-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"308"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2021-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"436"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2021-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"234"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2021-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"363"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2021-01-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"813"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2021-01-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3711"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2020-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"836"}
+,{"zone":"Western","type":"Primary Care Clinics","date":"2020-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"1100"}
+,{"zone":"Eastern","type":"Primary Care Clinics","date":"2020-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"333"}
+,{"zone":"Central","type":"Primary Care Clinics","date":"2020-12-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"589"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2020-12-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3688"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2020-11-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3910"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2020-10-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3807"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2020-09-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3789"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2020-08-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3195"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2020-07-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3631"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2020-07-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"2"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2020-06-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3955"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2020-05-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3840"}
+,{"zone":"Northern","type":"Primary Care Clinics","date":"2020-04-01T00:00:00.000","measure_name":"Visits were completed at Primary Care Clinics","actual":"9"}
+,{"zone":"Unknown","type":"Diabetes Centre","date":"2020-04-01T00:00:00.000","measure_name":"Visits were completed at Diabetes Centres","actual":"3833"}]
