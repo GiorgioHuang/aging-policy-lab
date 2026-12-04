@@ -1,0 +1,67 @@
+name: Provenance audit
+
+# Paper 1 provenance audit on the frozen snapshot: rebuild the snapshot instance
+# in a clean Postgres (hapi reproduce), then
+#   A. lineage integrity of every observation (checksum + re-parse of archived bytes),
+#   B. independent re-derivation: StatCan tables re-downloaded and filtered by
+#      audit/spec.py; NS datasets re-aggregated from the archived bytes,
+#   C. independent recomputation of every HAPI score.
+# Reads public sources only; no secrets, no writes outside the runner.
+
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_ref:
+        description: "git ref holding papers/paper-1-observatory-design/snapshot (e.g. a PR branch)"
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hapi
+          POSTGRES_PASSWORD: hapi
+          POSTGRES_DB: hapi
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U hapi" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      SNAP: papers/paper-1-observatory-design/snapshot
+      DATABASE_URL: postgresql://hapi:hapi@localhost:5432/hapi
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - name: Take the snapshot from ${{ inputs.snapshot_ref }}
+        env:
+          REF: ${{ inputs.snapshot_ref }}
+        run: |
+          if [ "$REF" != "main" ]; then
+            git fetch --depth 1 origin "$REF"
+            git checkout FETCH_HEAD -- "$SNAP"
+          fi
+          test -f "$SNAP/manifest.json"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+          pip install -r pipeline/requirements.txt
+      - name: Rebuild the snapshot instance
+        run: |
+          bash db/migrate.sh --seed
+          (cd pipeline && python -m hapi_pipeline.cli reproduce --snapshot "../$SNAP" --out "$RUNNER_TEMP/rep")
+      - name: Audit
+        run: |
+          (cd pipeline && python -m hapi_pipeline.cli audit --out "$RUNNER_TEMP/audit")
+          cat "$RUNNER_TEMP/audit/provenance-audit.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "----- JSON -----"
+          cat "$RUNNER_TEMP/audit/provenance-audit.json"

@@ -391,6 +391,19 @@ def _cmd_reproduce(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_audit(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .audit import report
+    from .db import connect
+
+    with connect() as conn:
+        r = report.run(conn, network=not args.offline)
+    report.write(r, Path(args.out))
+    print(report.render(r))
+    return 0
+
+
 def _cmd_its_demo(_args: argparse.Namespace) -> int:
     """Synthetic ITS example: execution + refusal (no DB, no network)."""
     from .analytics import synthetic
@@ -770,6 +783,11 @@ def main(argv: list[str] | None = None) -> int:
     p_rep.add_argument("--allow-parser-drift", action="store_true",
                        help="load even if a connector's parser changed since the snapshot")
     p_rep.set_defaults(func=_cmd_reproduce)
+    p_aud = sub.add_parser("audit", help="provenance audit: lineage, re-derivation, HAPI recompute")
+    p_aud.add_argument("--out", required=True, help="where to write provenance-audit.{md,json}")
+    p_aud.add_argument("--offline", action="store_true",
+                       help="skip re-fetching StatCan tables (layers A, C and NS only)")
+    p_aud.set_defaults(func=_cmd_audit)
     sub.add_parser("its-demo", help="synthetic ITS example: execution + refusal (no DB)"
                    ).set_defaults(func=_cmd_its_demo)
     sub.add_parser("paper-tables",
