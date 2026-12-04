@@ -299,16 +299,16 @@ def _cmd_analyze(_args: argparse.Namespace) -> int:
 
     with connect() as conn:
         n = run_analyses(conn)
-    print(f"✓ analytics: wrote {n} finding(s) (Tier-1 trends + worked ITS)")
+    print(f"✓ analytics: wrote {n} finding(s) (descriptive trends + ITS demonstrations)")
     return 0
 
 
 def _cmd_findings(args: argparse.Namespace) -> int:
-    """Print stored analysis findings (with the ITS coefficients) and their tier."""
+    """Print stored analysis findings (with the ITS coefficients) and their evidence strength."""
     from .db import connect
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
-            """SELECT f.slug, f.title, f.tier, f.method, f.indicator_code,
+            """SELECT f.slug, f.title, f.evidence_strength, f.method, f.indicator_code,
                       f.jurisdiction_code, f.window_spec, f.result, p.title
                  FROM analysis_finding f LEFT JOIN policy p ON p.id = f.policy_id
                 ORDER BY f.method DESC, f.slug""")
@@ -316,9 +316,9 @@ def _cmd_findings(args: argparse.Namespace) -> int:
     if not rows:
         print("no findings yet — run `hapi analyze`")
         return 0
-    for slug, title, tier, method, ind, jur, win, res, ptitle in rows:
-        tag = "Causal(ITS)" if (tier == "causal" and method == "its") else (
-            "Causal" if tier == "causal" else "Association")
+    from .ai.assistant import evidence_label
+    for slug, title, strength, method, ind, jur, win, res, ptitle in rows:
+        tag = f"{evidence_label(strength)} · {method.upper()}"
         if method == "its":
             print(f"\n[{tag}] {title}")
             if ptitle:
@@ -338,7 +338,8 @@ def _cmd_findings(args: argparse.Namespace) -> int:
             print(f"[{tag}] {ind} @ {jur}: {tr.get('start_value')} -> {tr.get('end_value')} "
                   f"({tr.get('direction')}, {tr.get('pct_change')}% over {tr.get('n')} pts)")
     n_its = sum(1 for r in rows if r[3] == "its")
-    print(f"\n{len(rows)} finding(s): {n_its} ITS (causal), {len(rows)-n_its} trend (association).")
+    print(f"\n{len(rows)} finding(s): {n_its} ITS (demonstration only), "
+          f"{len(rows)-n_its} trend (descriptive).")
     return 0
 
 
@@ -377,7 +378,7 @@ def _cmd_assistant(args: argparse.Namespace) -> int:
     for lit in pack["literature"]:
         print(f"  [{lit['cite']}] {lit['title']} — {lit['authors']} ({lit['year']})")
     for f in pack["findings"]:
-        print(f"  [{f['cite']}] {f['title']} · {f['tier_label']}")
+        print(f"  [{f['cite']}] {f['title']} · {f['evidence_label']}")
     print()
     if out["draft"]:
         print("=== Cited draft ===\n" + out["draft"])
@@ -685,7 +686,7 @@ def main(argv: list[str] | None = None) -> int:
         func=_cmd_weights)
     sub.add_parser("analyze", help="compute analytic findings (Tier-1 + ITS)").set_defaults(
         func=_cmd_analyze)
-    p_find = sub.add_parser("findings", help="print stored findings (ITS coefficients + tier)")
+    p_find = sub.add_parser("findings", help="print stored findings (ITS coefficients + evidence strength)")
     p_find.add_argument("--all", action="store_true",
                         help="also print Tier-1 trend findings (not just ITS)")
     p_find.set_defaults(func=_cmd_findings)

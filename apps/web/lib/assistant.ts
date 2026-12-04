@@ -22,7 +22,7 @@ export type EvidenceLit = {
   venue: string | null; url: string | null; abstract: string | null;
 };
 export type EvidenceFinding = {
-  cite: string; title: string; tierLabel: string; indicator: string | null;
+  cite: string; title: string; evidenceLabel: string; indicator: string | null;
 };
 export type EvidencePack = {
   topic: string;
@@ -41,7 +41,7 @@ export async function getEvidencePack(topic: string): Promise<EvidencePack> {
                        p.lifecycle_status, p.theme, p.ai_summary, p.full_text
                   FROM policy p JOIN jurisdiction j ON j.id = p.jurisdiction_id`),
     pool.query(`SELECT id, title, authors, year, venue, url, abstract, topics FROM literature`),
-    pool.query(`SELECT id, title, tier, method, indicator_code FROM analysis_finding`),
+    pool.query(`SELECT id, title, evidence_strength, method, indicator_code FROM analysis_finding`),
   ]);
 
   const policies: EvidencePolicy[] = pol.rows
@@ -67,7 +67,7 @@ export async function getEvidencePack(topic: string): Promise<EvidencePack> {
     .map((r) => ({
       cite: `F${r.id}`,
       title: r.title,
-      tierLabel: r.tier === "causal" ? (r.method === "its" ? "Causal(ITS)" : "Causal") : "Association",
+      evidenceLabel: r.evidence_strength === "demonstration_only" ? "Demonstration only" : "Descriptive",
       indicator: r.indicator_code,
     }));
 
@@ -184,9 +184,10 @@ const DRAFT_SYSTEM =
   "policy research platform. STRICT RULES: (1) Every factual claim must end with a " +
   "citation tag in square brackets referencing an item id from the EVIDENCE PACK " +
   "(e.g. [P3], [L2], [F1]). (2) Use ONLY the pack — never invent sources, numbers, " +
-  "or references. (3) When you mention an analytic finding, state its tier exactly as " +
-  "given (Association or Causal(ITS)) and NEVER upgrade an association to a causal " +
-  "claim. (4) This is a draft + evidence for a human researcher, not a verdict. " +
+  "or references. (3) When you mention an analytic finding, state its evidence label " +
+  "exactly as given (Descriptive, or Demonstration only) and NEVER present any finding " +
+  "as evidence that a policy caused an outcome. (4) This is a draft + evidence for a " +
+  "human researcher, not a verdict. " +
   "Structure: Background, Policy landscape, Evidence & indicators, Gaps & next steps. " +
   "250-450 words. End with a 'Sources' list mapping each tag you used to its title.";
 

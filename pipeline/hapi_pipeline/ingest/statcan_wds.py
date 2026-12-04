@@ -36,7 +36,9 @@ GEO_TO_JURISDICTION = {"Canada": "CA", "Nova Scotia": "CA-NS"}
 # (not "...and over"); gender total is "Total - gender".
 AGE_TARGET = "65 years and older"
 GENDER_TARGETS = {"total - gender", "both sexes", "total - sex"}
-MIN_YEAR = 2019
+# 2001 = the earliest year of any per-capita numerator (SEPH workforce, Table
+# 14-10-0202): a rate needs its own year's population, never a later one.
+MIN_YEAR = 2001
 
 
 def _col(row: dict, *candidates: str) -> str:

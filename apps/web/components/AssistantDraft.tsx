@@ -70,8 +70,8 @@ export function AssistantDraft({ topic }: { topic: string }) {
         <h2>Cited draft review</h2>
         <p className="draft-note">
           AI-generated from the evidence pack above — a starting point for a human
-          researcher, not a verdict. Every claim carries a citation id; Association vs
-          Causal tags are preserved.
+          researcher, not a verdict. Citation tags are checked against the pack; a valid
+          tag shows the item exists, not that it supports the sentence — check before use.
         </p>
         <div className="draft-body">{state.text}</div>
       </div>

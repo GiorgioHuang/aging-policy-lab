@@ -3,7 +3,8 @@
 Retrieval is plain SQL over the platform's own stores (Policy Library, indicators,
 findings) plus the literature KB — the same data the dashboards use. The Claude
 draft must cite an item id from the pack for every claim and may not invent
-sources; analytic results keep their Association/Causal tag (docs/08 §4).
+sources; analytic results keep their evidence label (Descriptive / Demonstration
+only) and are never presented as policy effects (docs/08 §4).
 """
 from __future__ import annotations
 
@@ -19,12 +20,19 @@ DRAFT_SYSTEM = (
     "citation tag in square brackets referencing an item id from the EVIDENCE PACK "
     "(e.g. [P3], [L2], [F1], [I:care_access.regular_provider_65plus]). (2) Use ONLY "
     "the pack — never invent sources, numbers, or references. (3) When you mention an "
-    "analytic finding, state its tier exactly as given (Association or Causal(ITS)) and "
-    "NEVER upgrade an association to a causal claim. (4) This is a draft + evidence for "
+    "analytic finding, state its evidence label exactly as given (Descriptive, or "
+    "Demonstration only) and NEVER present any finding as evidence that a policy caused "
+    "an outcome. (4) This is a draft + evidence for "
     "a human researcher, not a verdict. Structure: Background, Policy landscape, "
     "Evidence & indicators, Gaps & next steps. 250-450 words. End with a 'Sources' list "
     "mapping each tag you used to its title."
 )
+
+
+def evidence_label(strength: str) -> str:
+    """Human label for analysis_finding.evidence_strength (migration 0011)."""
+    return {"descriptive": "Descriptive",
+            "demonstration_only": "Demonstration only"}.get(strength, strength)
 
 
 _STOPWORDS = {
@@ -77,17 +85,17 @@ def build_evidence_pack(conn, topic: str) -> dict:
 
         # findings
         cur.execute(
-            """SELECT id, title, tier, method, indicator_code, jurisdiction_code,
-                      result, assumptions, limitations FROM analysis_finding"""
+            """SELECT id, title, evidence_strength, method, indicator_code,
+                      jurisdiction_code, result, assumptions, limitations
+                 FROM analysis_finding"""
         )
         findings = []
-        for fid, title, tier, method, ind, jur, result, assum, limits in cur.fetchall():
+        for fid, title, strength, method, ind, jur, result, assum, limits in cur.fetchall():
             hay = " ".join([title or "", ind or "", jur or ""])
             if _matches(hay, terms) or _matches(topic, [(ind or "").split(".")[0]]):
-                tag = "Causal(ITS)" if (tier == "causal" and method == "its") else (
-                    "Causal" if tier == "causal" else "Association")
                 findings.append({
-                    "cite": f"F{fid}", "title": title, "tier_label": tag, "method": method,
+                    "cite": f"F{fid}", "title": title,
+                    "evidence_label": evidence_label(strength), "method": method,
                     "indicator": ind, "jurisdiction": jur,
                     "result": result, "assumptions": assum, "limitations": limits,
                 })

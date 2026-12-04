@@ -1,6 +1,6 @@
-"""Analytics — association + quasi-experimental methods (docs/07).
+"""Analytics (docs/07): descriptive trends and interrupted-time-series runs.
 
-Tier-1 descriptive analytics plus quasi-experimental designs (interrupted time
-series, difference-in-differences) with assumptions/limitations made explicit.
-Association vs. causal results are clearly labeled. Empty in Phase 1.
+Each result records its method and, separately, its evidence strength
+('descriptive' or 'demonstration_only'); no result is labelled causal
+(migration 0011).
 """

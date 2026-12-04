@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict 2YWsLQLaIW0ZW7IooAVbRjN1tESIOsQwiL8B0e9FXtDPqilSGTq3ygK6a5o8ABZ
+\restrict MLrk16augksj1v1a1xoOzysJTJEgOOzF6sKtBYzSu87ZBdYXhvv3JCoruW5jO2D
 
--- Dumped from database version 16.13 (Ubuntu 16.13-0ubuntu0.24.04.1)
--- Dumped by pg_dump version 16.13 (Ubuntu 16.13-0ubuntu0.24.04.1)
+-- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+-- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -144,7 +144,7 @@ CREATE TABLE public.analysis_finding (
     id bigint NOT NULL,
     slug text NOT NULL,
     title text NOT NULL,
-    tier public.analysis_tier NOT NULL,
+    tier public.analysis_tier,
     method text NOT NULL,
     policy_id bigint,
     indicator_code text,
@@ -154,7 +154,9 @@ CREATE TABLE public.analysis_finding (
     assumptions text,
     limitations text,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
-    org_id uuid
+    org_id uuid,
+    evidence_strength text NOT NULL,
+    CONSTRAINT analysis_finding_evidence_strength_check CHECK ((evidence_strength = ANY (ARRAY['descriptive'::text, 'demonstration_only'::text])))
 );
 
 
@@ -162,7 +164,14 @@ CREATE TABLE public.analysis_finding (
 -- Name: TABLE analysis_finding; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.analysis_finding IS 'Auditable analytic results; tier makes the Association/Causal distinction explicit (docs/07 §3).';
+COMMENT ON TABLE public.analysis_finding IS 'Auditable analytic results. method = how it was computed; evidence_strength = what it can support (descriptive | demonstration_only). No result is labelled causal.';
+
+
+--
+-- Name: COLUMN analysis_finding.evidence_strength; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.analysis_finding.evidence_strength IS 'descriptive: trend/co-movement only. demonstration_only: shows software behaviour, does not estimate a policy effect.';
 
 
 --
@@ -171,6 +180,94 @@ COMMENT ON TABLE public.analysis_finding IS 'Auditable analytic results; tier ma
 
 ALTER TABLE public.analysis_finding ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME public.analysis_finding_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: assistant_log; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.assistant_log (
+    id bigint NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    topic text NOT NULL,
+    model text,
+    status text NOT NULL,
+    draft text,
+    n_policies integer,
+    n_literature integer,
+    n_findings integer,
+    input_tokens integer,
+    output_tokens integer,
+    latency_ms integer,
+    ip text,
+    org_id uuid,
+    error text,
+    CONSTRAINT assistant_log_status_check CHECK ((status = ANY (ARRAY['ok'::text, 'empty_pack'::text, 'refusal'::text, 'error'::text])))
+);
+
+
+--
+-- Name: TABLE assistant_log; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON TABLE public.assistant_log IS 'Audit log of /assistant draft generations: topic in, cited draft out, plus usage.';
+
+
+--
+-- Name: assistant_log_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+ALTER TABLE public.assistant_log ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.assistant_log_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: contact_message; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.contact_message (
+    id bigint NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    name text,
+    email text,
+    organization text,
+    subject text,
+    message text NOT NULL,
+    source text DEFAULT 'about-form'::text NOT NULL,
+    user_agent text,
+    ip_hash text,
+    status text DEFAULT 'new'::text NOT NULL,
+    org_id uuid,
+    ip text,
+    CONSTRAINT contact_message_status_check CHECK ((status = ANY (ARRAY['new'::text, 'read'::text, 'archived'::text, 'spam'::text])))
+);
+
+
+--
+-- Name: TABLE contact_message; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON TABLE public.contact_message IS 'Inbound inquiries from the /about contact form. Append-only inbox, reviewed out-of-band.';
+
+
+--
+-- Name: contact_message_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+ALTER TABLE public.contact_message ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.contact_message_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -480,6 +577,81 @@ CREATE TABLE public.policy (
 
 
 --
+-- Name: policy_candidate; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.policy_candidate (
+    id bigint NOT NULL,
+    source text NOT NULL,
+    url text NOT NULL,
+    url_hash text NOT NULL,
+    title text NOT NULL,
+    summary text,
+    published_at timestamp with time zone,
+    jurisdiction_code text,
+    department text,
+    matched_terms text[] DEFAULT '{}'::text[] NOT NULL,
+    keyword_score integer DEFAULT 0 NOT NULL,
+    ai_relevant boolean,
+    ai_category text,
+    ai_confidence real,
+    ai_rationale text,
+    ai_fields jsonb,
+    ai_model text,
+    status text DEFAULT 'new'::text NOT NULL,
+    seed_slug text,
+    review_note text,
+    first_seen_at timestamp with time zone DEFAULT now() NOT NULL,
+    reviewed_at timestamp with time zone,
+    org_id uuid,
+    last_changed_at timestamp with time zone,
+    CONSTRAINT policy_candidate_status_check CHECK ((status = ANY (ARRAY['new'::text, 'accepted'::text, 'rejected'::text, 'auto_rejected'::text])))
+);
+
+
+--
+-- Name: policy_candidate_event; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.policy_candidate_event (
+    id bigint NOT NULL,
+    candidate_id bigint NOT NULL,
+    observed_at timestamp with time zone DEFAULT now() NOT NULL,
+    published_at timestamp with time zone,
+    summary text NOT NULL,
+    previous text
+);
+
+
+--
+-- Name: policy_candidate_event_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+ALTER TABLE public.policy_candidate_event ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.policy_candidate_event_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: policy_candidate_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+ALTER TABLE public.policy_candidate ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.policy_candidate_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
 -- Name: policy_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
@@ -562,6 +734,22 @@ ALTER TABLE ONLY public.analysis_finding
 
 ALTER TABLE ONLY public.analysis_finding
     ADD CONSTRAINT analysis_finding_slug_key UNIQUE (slug);
+
+
+--
+-- Name: assistant_log assistant_log_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.assistant_log
+    ADD CONSTRAINT assistant_log_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: contact_message contact_message_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contact_message
+    ADD CONSTRAINT contact_message_pkey PRIMARY KEY (id);
 
 
 --
@@ -669,6 +857,30 @@ ALTER TABLE ONLY public.observation
 
 
 --
+-- Name: policy_candidate_event policy_candidate_event_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.policy_candidate_event
+    ADD CONSTRAINT policy_candidate_event_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: policy_candidate policy_candidate_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.policy_candidate
+    ADD CONSTRAINT policy_candidate_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: policy_candidate policy_candidate_url_hash_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.policy_candidate
+    ADD CONSTRAINT policy_candidate_url_hash_key UNIQUE (url_hash);
+
+
+--
 -- Name: policy_indicator policy_indicator_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -706,6 +918,48 @@ ALTER TABLE ONLY public.policy_version
 
 ALTER TABLE ONLY public.schema_migrations
     ADD CONSTRAINT schema_migrations_pkey PRIMARY KEY (filename);
+
+
+--
+-- Name: idx_assistant_log_created; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_assistant_log_created ON public.assistant_log USING btree (created_at DESC);
+
+
+--
+-- Name: idx_assistant_log_status; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_assistant_log_status ON public.assistant_log USING btree (status);
+
+
+--
+-- Name: idx_candidate_event_candidate; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_candidate_event_candidate ON public.policy_candidate_event USING btree (candidate_id);
+
+
+--
+-- Name: idx_candidate_event_observed; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_candidate_event_observed ON public.policy_candidate_event USING btree (observed_at);
+
+
+--
+-- Name: idx_contact_message_created; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_contact_message_created ON public.contact_message USING btree (created_at DESC);
+
+
+--
+-- Name: idx_contact_message_status; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_contact_message_status ON public.contact_message USING btree (status);
 
 
 --
@@ -804,6 +1058,34 @@ CREATE INDEX idx_observation_jurisdiction ON public.observation USING btree (jur
 --
 
 CREATE INDEX idx_observation_period ON public.observation USING gist (period);
+
+
+--
+-- Name: idx_policy_candidate_org; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_policy_candidate_org ON public.policy_candidate USING btree (org_id);
+
+
+--
+-- Name: idx_policy_candidate_published; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_policy_candidate_published ON public.policy_candidate USING btree (published_at);
+
+
+--
+-- Name: idx_policy_candidate_seen; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_policy_candidate_seen ON public.policy_candidate USING btree (first_seen_at);
+
+
+--
+-- Name: idx_policy_candidate_status; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_policy_candidate_status ON public.policy_candidate USING btree (status);
 
 
 --
@@ -935,6 +1217,14 @@ ALTER TABLE ONLY public.observation
 
 
 --
+-- Name: policy_candidate_event policy_candidate_event_candidate_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.policy_candidate_event
+    ADD CONSTRAINT policy_candidate_event_candidate_id_fkey FOREIGN KEY (candidate_id) REFERENCES public.policy_candidate(id) ON DELETE CASCADE;
+
+
+--
 -- Name: policy_indicator policy_indicator_indicator_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -970,5 +1260,5 @@ ALTER TABLE ONLY public.policy_version
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 2YWsLQLaIW0ZW7IooAVbRjN1tESIOsQwiL8B0e9FXtDPqilSGTq3ygK6a5o8ABZ
+\unrestrict MLrk16augksj1v1a1xoOzysJTJEgOOzF6sKtBYzSu87ZBdYXhvv3JCoruW5jO2D
 

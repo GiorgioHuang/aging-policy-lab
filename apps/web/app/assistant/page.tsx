@@ -42,7 +42,8 @@ export default async function Assistant({
         Turn a research topic into a grounded <strong>evidence pack</strong> — policies,
         literature, and analytic findings drawn from the platform&apos;s own stores, each
         with a citation id. A cited draft review is generated from this pack by the
-        assistant (every claim cited; Association/Causal tags respected).
+        assistant: every citation tag is checked against the pack, and a finding keeps its
+        evidence label (Descriptive / Demonstration only).
       </p>
 
       <form className="panel" method="get" action="/assistant">
@@ -108,8 +109,8 @@ export default async function Assistant({
                 {pack.findings.map((f) => (
                   <li key={f.cite}>
                     <span className="cite">{f.cite}</span> {f.title}{" "}
-                    <span className={`tier tier-${f.tierLabel.startsWith("Causal") ? "causal" : "association"}`}>
-                      {f.tierLabel}
+                    <span className={`tier tier-${f.evidenceLabel === "Demonstration only" ? "demonstration_only" : "descriptive"}`}>
+                      {f.evidenceLabel}
                     </span>
                   </li>
                 ))}

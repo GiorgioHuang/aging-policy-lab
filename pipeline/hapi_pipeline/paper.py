@@ -183,7 +183,7 @@ def its_findings(conn) -> str:
                 tbl.append(f"| {label}{star} | {t['coef']} | "
                            f"{t['ci_low']} .. {t['ci_high']} | {t['p']} |")
             tbl.append(f"\n_R² = {res.get('r_squared')}; Newey–West (HAC) SEs; "
-                       "\\* p < 0.05. Tagged **Causal(ITS)** with its assumptions (§6.2)._")
+                       "\\* p < 0.05. evidence_strength **demonstration_only**: not a policy effect estimate._")
             blocks.append("\n".join(head + tbl))
         else:
             blocks.append("\n".join(head + [

@@ -1,16 +1,18 @@
-"""Tier-1 descriptive analytics (docs/07 §2) — association only.
+"""Descriptive analytics (docs/07 §2) — trends only, no causal interpretation.
 
 Trends, percent change, and slope over an indicator series. These are useful for
-exploration and ALWAYS carry the `association` tier — they cannot establish
+exploration and ALWAYS carry evidence_strength `descriptive` — they cannot establish
 causation (that needs the quasi-experimental designs in its.py).
 """
 from __future__ import annotations
 
 from datetime import date
 
+from ..indicators import percapita
 
-def load_series(cur, indicator_code: str, jurisdiction_code: str) -> list[tuple[date, float]]:
-    """Return ordered (period_start, value) using the latest dataset version per period."""
+
+def _raw_series(cur, indicator_code: str, jurisdiction_code: str) -> list[tuple[date, float]]:
+    """Ordered (period_start, stored value) using the latest dataset version per period."""
     cur.execute(
         """
         SELECT ps, value FROM (
@@ -32,6 +34,26 @@ def load_series(cur, indicator_code: str, jurisdiction_code: str) -> list[tuple[
         (indicator_code, jurisdiction_code),
     )
     return [(ps, float(v)) for ps, v in cur.fetchall()]
+
+
+def load_series(cur, indicator_code: str, jurisdiction_code: str) -> list[tuple[date, float]]:
+    """Ordered (period_start, value) in the indicator's reported units.
+
+    Count indicators with a per-capita rule (workers, beds, people waiting) are
+    stored as raw counts; they are converted here exactly as HAPI scoring converts
+    them (indicators.percapita), and periods without a usable denominator are
+    dropped rather than divided by another year's population."""
+    raw = _raw_series(cur, indicator_code, jurisdiction_code)
+    pc = percapita.rule(indicator_code)
+    if not pc:
+        return raw
+    denom = sorted((ps.year, v) for ps, v in _raw_series(cur, pc["denominator"], jurisdiction_code))
+    out = []
+    for ps, v in raw:
+        value, _d, _dy = percapita.apply(v, pc, denom, ps.year)
+        if value is not None:
+            out.append((ps, value))
+    return out
 
 
 def _ols_slope(values: list[float]) -> float:

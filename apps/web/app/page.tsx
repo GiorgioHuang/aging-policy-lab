@@ -266,8 +266,8 @@ export default async function Home() {
                       <li key={i}>
                         <span className="dash-list-main">
                           {f.title}
-                          <span className={`tier tier-${f.tier === "causal" ? "causal" : "association"}`}>
-                            {f.tier === "causal" ? "Causal" : "Association"}
+                          <span className={`tier tier-${f.evidenceStrength}`}>
+                            {f.evidenceStrength === "demonstration_only" ? "Demonstration only" : "Descriptive"}
                           </span>
                         </span>
                         <span className="dash-list-meta">

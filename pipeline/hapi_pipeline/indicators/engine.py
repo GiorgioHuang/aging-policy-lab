@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 
-from . import hapi_v1
+from . import hapi_v1, percapita
 
 
 def _latest_observations(cur, codes: list[str]) -> dict[tuple[str, str, int], float | None]:
@@ -60,17 +60,6 @@ def _denominator_index(obs: dict, denoms: set[str]) -> dict[tuple[str, str], lis
     return idx
 
 
-def _lookup_denominator(idx: dict, denom: str, jcode: str, year: int) -> tuple[float | None, int | None]:
-    """Denominator value for (denom, jcode, year): the exact year if present, else
-    carried forward from the latest earlier year (population moves slowly), else
-    the earliest available year if `year` predates the series."""
-    series = idx.get((denom, jcode))
-    if not series:
-        return None, None
-    best = next((yv for yv in reversed(series) if yv[0] <= year), None) or series[0]
-    return best[1], best[0]
-
-
 def _normalize(value: float, norm: dict, direction: str) -> float:
     lo, hi = norm["min"], norm["max"]
     pct = 0.0 if hi == lo else (value - lo) / (hi - lo) * 100.0
@@ -103,11 +92,11 @@ def compute_hapi(conn, method_version: str = hapi_v1.METHOD_VERSION) -> int:
                 denom_val = None
                 denom_year = None
                 if ind.get("per_capita"):
-                    denom_val, denom_year = _lookup_denominator(
-                        denom_idx, ind["per_capita"]["denominator"], jcode, year)
-                    if not denom_val:
-                        continue  # need the denominator to score a per-capita indicator
-                    value = raw / denom_val * ind["per_capita"]["scale"]
+                    value, denom_val, denom_year = percapita.apply(
+                        raw, ind["per_capita"],
+                        denom_idx.get((ind["per_capita"]["denominator"], jcode)), year)
+                    if value is None:
+                        continue  # no usable denominator for this year (see percapita)
                 normalized = _normalize(value, ind["normalization"], ind["direction"])
                 entry = {
                     "code": ind["code"],

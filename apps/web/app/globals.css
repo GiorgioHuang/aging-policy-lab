@@ -607,15 +607,20 @@ svg.chart .hit {
   margin-left: 0.4rem;
   vertical-align: middle;
 }
-.tier-association {
+.tier-descriptive {
   color: var(--good);
   border: 1px solid #2f5e49;
   background: #15231d;
 }
-.tier-causal {
-  color: var(--accent);
-  border: 1px solid #2b4a72;
-  background: #142031;
+.tier-demonstration_only {
+  color: #e0a23b;
+  border: 1px solid #6b5220;
+  background: #2a2112;
+}
+.tier-method {
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: transparent;
 }
 
 .evidence {

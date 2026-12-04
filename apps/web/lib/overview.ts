@@ -21,7 +21,7 @@ export type Overview = {
   };
   policyTimeline: { id: string; year: number; jurisdiction: string; title: string; url: string | null }[];
   recentPolicies: { title: string; code: string; releasedAt: string | null; lifecycle: string | null }[];
-  recentFindings: { title: string; tier: string; method: string }[];
+  recentFindings: { title: string; evidenceStrength: string; method: string }[];
 };
 
 export async function getOverview(ctx: AccessContext): Promise<Overview> {
@@ -88,9 +88,9 @@ export async function getOverview(ctx: AccessContext): Promise<Overview> {
 
   const fScope = orgScope(ctx, "org_id", 1);
   const find = await pool.query(
-    `SELECT title, tier, method FROM analysis_finding
+    `SELECT title, evidence_strength, method FROM analysis_finding
       WHERE true${fScope.clause}
-   ORDER BY (tier = 'causal') DESC, id LIMIT 5`,
+   ORDER BY id LIMIT 5`,
     fScope.params,
   );
 
@@ -130,6 +130,8 @@ export async function getOverview(ctx: AccessContext): Promise<Overview> {
     recentPolicies: pol.rows.map((r) => ({
       title: r.title, code: r.code, releasedAt: r.released_at, lifecycle: r.lifecycle_status,
     })),
-    recentFindings: find.rows.map((r) => ({ title: r.title, tier: r.tier, method: r.method })),
+    recentFindings: find.rows.map((r) => ({
+      title: r.title, evidenceStrength: r.evidence_strength, method: r.method,
+    })),
   };
 }

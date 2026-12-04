@@ -2,15 +2,24 @@
 
 Segmented regression: model the outcome as a pre-intervention level + trend, plus
 a post-intervention level change and slope change. Standard errors use a
-Newey-West (HAC) covariance to account for autocorrelation. The result is tagged
-`causal` ONLY together with its named assumptions and limitations — never upgraded
-silently from an association (docs/07 §3).
+Newey-West (HAC) covariance to account for autocorrelation.
+
+Every ITS result is stored with evidence_strength 'demonstration_only' and the
+DEMONSTRATION_ONLY statement below. Listing the assumptions makes them visible; it
+does not establish that they hold. A status of 'ok' means the series passed the
+minimum-points check — computational eligibility, not causal identification.
 """
 from __future__ import annotations
 
 from datetime import date
 
 MIN_PER_SEGMENT = 3  # below this, do not report coefficients
+
+DEMONSTRATION_ONLY = (
+    "This example demonstrates software behavior; it does not estimate a policy "
+    "effect. Passing the minimum-points check establishes computational "
+    "eligibility, not adequate causal identification."
+)
 
 ASSUMPTIONS = (
     "ITS assumes: (1) the pre-intervention trend would have continued absent the "

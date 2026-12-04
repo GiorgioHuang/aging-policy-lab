@@ -1,14 +1,18 @@
 """Compute and persist analytic findings (docs/07 §5).
 
-Tier-1 (association): a descriptive trend for every policy→indicator link.
-Tier-2 (causal): one fully worked ITS example, tagged Causal(ITS) with its
-assumptions and limitations. Findings upsert by slug (idempotent, recomputable).
+Each finding records its `method` (how it was computed) and, separately, its
+`evidence_strength` (what it can support — migration 0011):
+  * a descriptive trend for every policy→indicator link: 'descriptive';
+  * interrupted-time-series runs: 'demonstration_only'. They show the software
+    executing (and refusing on thin data); they do not estimate policy effects.
+No finding is labelled causal. Findings upsert by slug (idempotent, recomputable).
 """
 from __future__ import annotations
 
 import json
 from datetime import date
 
+from ..indicators import percapita
 from . import descriptive, its
 
 # Illustrative worked-ITS example (docs/07 §7): the NS community-pharmacy
@@ -25,7 +29,7 @@ TIER1_LIMITS = (
 ITS_LIMITS = (
     "Short monthly series and an ILLUSTRATIVE intervention date chosen to "
     "demonstrate the estimator — not a specific dated policy event. Treat the "
-    "coefficients as a methods demonstration, not a causal finding: wide CIs, "
+    "coefficients as a methods demonstration: wide CIs, "
     "possible seasonality/ramp-up, single treated unit, no control series."
 )
 
@@ -40,7 +44,7 @@ REAL_ITS_LIMITS = (
     "recovery, demographic ageing, other concurrent policies). Annual cadence "
     "means few post-intervention points and wide confidence intervals; a policy's "
     "effect on capacity/utilization also typically lags. Interpret as a structured, "
-    "auditable starting point for evaluation, not a definitive causal estimate."
+    "auditable starting point for evaluation, not an effect estimate."
 )
 
 REAL_ITS = [
@@ -61,22 +65,36 @@ REAL_ITS = [
 ]
 
 
-def _upsert(cur, *, slug, title, tier, method, policy_id, indicator_code,
+def _upsert(cur, *, slug, title, evidence_strength, method, policy_id, indicator_code,
             jurisdiction_code, window_spec, result, assumptions, limitations):
     cur.execute(
         """INSERT INTO analysis_finding
-               (slug, title, tier, method, policy_id, indicator_code,
+               (slug, title, evidence_strength, method, policy_id, indicator_code,
                 jurisdiction_code, window_spec, result, assumptions, limitations)
            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
            ON CONFLICT (slug) DO UPDATE SET
-               title=EXCLUDED.title, tier=EXCLUDED.tier, method=EXCLUDED.method,
+               title=EXCLUDED.title, evidence_strength=EXCLUDED.evidence_strength, method=EXCLUDED.method,
                policy_id=EXCLUDED.policy_id, indicator_code=EXCLUDED.indicator_code,
                jurisdiction_code=EXCLUDED.jurisdiction_code,
                window_spec=EXCLUDED.window_spec, result=EXCLUDED.result,
                assumptions=EXCLUDED.assumptions, limitations=EXCLUDED.limitations""",
-        (slug, title, tier, method, policy_id, indicator_code, jurisdiction_code,
+        (slug, title, evidence_strength, method, policy_id, indicator_code, jurisdiction_code,
          json.dumps(window_spec), json.dumps(result), assumptions, limitations),
     )
+
+
+def _with_series(result: dict, cur, code: str, series) -> dict:
+    """Attach the exact series analysed and its reported unit, so a chart of the
+    finding plots what was computed (per-capita indicators are not raw counts)."""
+    pc = percapita.rule(code)
+    if pc:
+        unit = pc["unit"]
+    else:
+        cur.execute("SELECT unit FROM indicator WHERE code = %s", (code,))
+        row = cur.fetchone()
+        unit = row[0] if row else None
+    return {**result, "unit": unit,
+            "series": [[d.isoformat(), round(v, 4)] for d, v in series]}
 
 
 def run_analyses(conn) -> int:
@@ -87,7 +105,7 @@ def run_analyses(conn) -> int:
         # (the observation store is append-only, but findings are derived state).
         cur.execute("DELETE FROM analysis_finding")
 
-        # ── Tier 1: ONE descriptive trend per (indicator, jurisdiction),
+        # ── Descriptive: ONE trend per (indicator, jurisdiction),
         #    overlaying every policy that targets it (no per-policy duplicates) ──
         cur.execute(
             """SELECT pi.policy_id, p.title, p.released_at, j.code AS jur,
@@ -117,20 +135,20 @@ def run_analyses(conn) -> int:
                 cur,
                 slug=f"trend:{ind}:{geo}",
                 title=f"{inames.get(ind) or ind} · {geo_label.get(geo, geo)}",
-                tier="association",
+                evidence_strength="descriptive",
                 method="trend",
                 policy_id=members[0][0],  # primary (earliest-dated) linked policy
                 indicator_code=ind,
                 jurisdiction_code=geo,
                 window_spec={"from": tr["from"], "to": tr["to"],
                              "policies": [e["title"] for e in events]},
-                result=tr,
+                result=_with_series(tr, cur, ind, series),
                 assumptions=TIER1_ASSUMPTIONS,
                 limitations=TIER1_LIMITS,
             )
             written += 1
 
-        # ── Tier 2: worked ITS example ────────────────────────────────────────
+        # ── ITS demonstration (evidence_strength: demonstration_only) ────────────────────────────────────────
         series = descriptive.load_series(cur, ITS_INDICATOR, ITS_JURISDICTION)
         if series:
             cur.execute(
@@ -139,12 +157,13 @@ def run_analyses(conn) -> int:
             )
             row = cur.fetchone()
             policy_id = row[0] if row else None
-            res = its.interrupted_time_series(series, ITS_INTERVENTION)
+            res = _with_series(its.interrupted_time_series(series, ITS_INTERVENTION),
+                               cur, ITS_INDICATOR, series)
             _upsert(
                 cur,
                 slug=f"its:{ITS_INDICATOR}:{ITS_JURISDICTION}",
                 title="ITS: NS community pharmacy primary-care visits (illustrative)",
-                tier="causal",
+                evidence_strength="demonstration_only",
                 method="its",
                 policy_id=policy_id,
                 indicator_code=ITS_INDICATOR,
@@ -155,11 +174,11 @@ def run_analyses(conn) -> int:
                              "n_pre": res.get("n_pre"), "n_post": res.get("n_post")},
                 result=res,
                 assumptions=its.ASSUMPTIONS,
-                limitations=ITS_LIMITS,
+                limitations=f"{its.DEMONSTRATION_ONLY} {ITS_LIMITS}",
             )
             written += 1
 
-        # ── Tier 2: real, dated policy-event ITS on the long annual NS series ──
+        # ── ITS demonstrations on dated NS policy events (demonstration_only) ──
         for spec in REAL_ITS:
             series = descriptive.load_series(cur, spec["indicator"], spec["jurisdiction"])
             if not series:
@@ -167,12 +186,13 @@ def run_analyses(conn) -> int:
             cur.execute("SELECT id FROM policy WHERE title = %s", (spec["policy_title"],))
             row = cur.fetchone()
             policy_id = row[0] if row else None
-            res = its.interrupted_time_series(series, spec["intervention"])
+            res = _with_series(its.interrupted_time_series(series, spec["intervention"]),
+                               cur, spec["indicator"], series)
             _upsert(
                 cur,
                 slug=f"its:{spec['indicator']}:{spec['jurisdiction']}",
                 title=spec["title"],
-                tier="causal",
+                evidence_strength="demonstration_only",
                 method="its",
                 policy_id=policy_id,
                 indicator_code=spec["indicator"],
@@ -184,7 +204,7 @@ def run_analyses(conn) -> int:
                              "n_pre": res.get("n_pre"), "n_post": res.get("n_post")},
                 result=res,
                 assumptions=its.ASSUMPTIONS,
-                limitations=REAL_ITS_LIMITS,
+                limitations=f"{its.DEMONSTRATION_ONLY} {REAL_ITS_LIMITS}",
             )
             written += 1
 

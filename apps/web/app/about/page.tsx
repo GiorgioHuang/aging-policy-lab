@@ -63,13 +63,13 @@ const GLOSSARY: Array<{ group: string; terms: Term[] }> = [
     group: "Methods & analytics",
     terms: [
       {
-        term: "Association vs. Causal",
-        body: "Two labels we apply strictly. Association = a descriptive trend or correlation. Causal = a claim backed by a quasi-experimental design. The site never upgrades one to the other.",
+        term: "Evidence strength",
+        body: "Stated separately from the method. Descriptive = a trend or co-movement. Demonstration only = a design (such as ITS) run to show the software working; it does not estimate a policy effect. No result on this site is labelled causal.",
       },
       {
         term: "ITS",
         expansion: "Interrupted Time Series",
-        body: "A quasi-experimental design that models an outcome's trend before vs. after a policy's effective date, used for careful causal claims.",
+        body: "A quasi-experimental design that models an outcome's trend before vs. after an event date. Here it is shown as a demonstration: passing its minimum-points check means it can be computed, not that its causal assumptions hold.",
       },
       {
         term: "DiD",
@@ -255,9 +255,10 @@ export default function AboutPage() {
             weighting schemes rather than asserted.
           </li>
           <li>
-            <strong>Honest about causation.</strong> Descriptive trends are labelled as association;
-            causal claims are reserved for quasi-experimental designs (interrupted time series, with
-            their assumptions and limits stated). Association is never dressed up as cause.
+            <strong>Honest about causation.</strong> Every result states its evidence strength
+            separately from its method. Trends are descriptive; interrupted time series are shown as
+            demonstrations of the software, with their assumptions listed — which makes them visible,
+            not true. Nothing here is presented as a policy effect.
           </li>
           <li>
             <strong>Open by default.</strong> The methodology, data catalog, and code are public on

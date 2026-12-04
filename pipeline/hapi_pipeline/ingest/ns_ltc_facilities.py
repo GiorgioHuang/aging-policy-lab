@@ -98,12 +98,14 @@ class NSLTCFacilitiesConnector(Connector):
         IndicatorSpec(
             code="care_access.ltc_beds_per_1k_65plus",
             domain="care_access",
-            name="Long-term care beds per 1,000 pop 65+, Nova Scotia",
+            name="Long-term care beds, Nova Scotia",
             definition="Total licensed long-term-care / residential-care beds in Nova "
-                       "Scotia per 1,000 population aged 65+ (capacity measure).",
+                       "Scotia (capacity measure); reported per 1,000 population aged 65+.",
             formula="NS Open Data x76a-axw2: sum of bed counts ÷ "
                     "demography.population_65plus × 1,000.",
-            unit="beds per 1,000 pop 65+",
+            # Stored as the summed bed count; reported per 1,000 pop 65+ by HAPI and
+            # analytics (hapi_v1 per_capita rule, indicators/percapita.py).
+            unit="beds (count)",
             direction="higher_is_better",
             coverage={"jurisdictions": ["CA-NS"], "granularity": "annual"},
         ),

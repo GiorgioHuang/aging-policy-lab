@@ -78,12 +78,14 @@ class StatCanLTCEmploymentConnector(Connector):
         IndicatorSpec(
             code="care_access.ltc_workforce_per_1k_65plus",
             domain="care_access",
-            name="Nursing & residential care workforce per 1,000 pop 65+",
+            name="Nursing & residential care workforce (NAICS 623 employees)",
             definition="Employees in nursing and residential care facilities (NAICS 623) "
                        "per 1,000 population aged 65+ — a Care Access supply measure.",
             formula="StatCan Table 14-10-0202, NAICS 623 all-employee count ÷ "
                     "demography.population_65plus × 1,000.",
-            unit="workers per 1,000 pop 65+",
+            # Stored as the published headcount; HAPI and analytics report it per
+            # 1,000 pop 65+ (hapi_v1 per_capita rule, indicators/percapita.py).
+            unit="employees (count)",
             direction="higher_is_better",
             normalization={"method": "min_max", "min": 20.0, "max": 100.0},
             coverage={"jurisdictions": ["CA", "CA-NS"], "from": MIN_YEAR, "cadence": "annual"},

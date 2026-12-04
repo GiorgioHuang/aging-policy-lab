@@ -95,9 +95,11 @@ class NSLTCWaitlistConnector(Connector):
             name="Long-term care waitlist, Nova Scotia",
             definition="Number of people waiting for a long-term care placement in "
                        "Nova Scotia (annual mean of the weekly waitlist).",
-            formula="NS Open Data c39g-gsdd, mean weekly count per year, per 1,000 "
-                    "population aged 65+.",
-            unit="people waiting per 1,000 pop 65+",
+            formula="NS Open Data c39g-gsdd, mean weekly count per year; reported ÷ "
+                    "demography.population_65plus × 1,000.",
+            # Stored as the published count; reported per 1,000 pop 65+ by HAPI and
+            # analytics (hapi_v1 per_capita rule, indicators/percapita.py).
+            unit="people waiting (count)",
             direction="lower_is_better",
             coverage={"jurisdictions": ["CA-NS"], "granularity": "annual"},
         )

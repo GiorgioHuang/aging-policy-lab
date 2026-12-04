@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getFindings, getSeries, type Finding } from "@/lib/analytics";
+import { findingSeries, getFindings, type Finding } from "@/lib/analytics";
 import { TrendChart, type ChartPoint, type ChartEvent } from "@/components/TrendChart";
 import { ItsChart, type ItsModel } from "@/components/ItsChart";
 import { pageMetadata } from "@/lib/seo";
@@ -8,8 +8,8 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Policy Analytics",
   description:
-    "Connecting aging policies to outcomes with explicit rigor: association is not causation. Every " +
-    "result is tagged Association or Causal, and causal findings carry their design, assumptions, and limits.",
+    "Descriptive trends that place aging policies next to outcomes, and interrupted-time-series runs " +
+    "shown as software demonstrations — no result here is presented as a policy effect.",
   path: "/analytics",
 });
 
@@ -17,9 +17,20 @@ export const dynamic = "force-dynamic";
 
 type Term = { coef: number; se: number; ci_low: number; ci_high: number; p: number };
 
-function TierBadge({ tier, method }: { tier: string; method: string }) {
-  const label = tier === "causal" ? `Causal (${method.toUpperCase()})` : "Association";
-  return <span className={`tier tier-${tier}`}>{label}</span>;
+const DEMONSTRATION_ONLY =
+  "This example demonstrates software behavior; it does not estimate a policy effect. " +
+  "Passing the minimum-points check establishes computational eligibility, not adequate " +
+  "causal identification.";
+
+/** Evidence strength and method are separate facts (migration 0011). */
+function EvidenceBadge({ strength, method }: { strength: Finding["evidenceStrength"]; method: string }) {
+  const label = strength === "demonstration_only" ? "Demonstration only" : "Descriptive";
+  return (
+    <>
+      <span className={`tier tier-${strength}`}>{label}</span>
+      <span className="tier tier-method">{method.toUpperCase()}</span>
+    </>
+  );
 }
 
 function num(v: unknown): string {
@@ -77,8 +88,9 @@ function ItsResult({ r }: { r: Record<string, unknown> }) {
   );
 }
 
-function FindingCard({ f, series }: { f: Finding; series: ChartPoint[] }) {
+function FindingCard({ f }: { f: Finding }) {
   const r = f.result ?? {};
+  const series = findingSeries(f);
   const intervention = (f.windowSpec?.intervention as string) ?? null;
   const isIts = f.method === "its";
   // Overlay every policy targeting this indicator on the trend chart (policy ↔ outcome).
@@ -110,7 +122,7 @@ function FindingCard({ f, series }: { f: Finding; series: ChartPoint[] }) {
   return (
     <section className="panel">
       <h2>
-        {f.title} <TierBadge tier={f.tier} method={f.method} />
+        {f.title} <EvidenceBadge strength={f.evidenceStrength} method={f.method} />
       </h2>
       <p className="meta">
         {f.indicatorCode ? <code className="code">{f.indicatorCode}</code> : null}
@@ -131,7 +143,9 @@ function FindingCard({ f, series }: { f: Finding; series: ChartPoint[] }) {
         <TrendChart points={series} direction="higher_is_better" events={trendEvents} />
       ) : null}
 
+      {r.unit ? <p className="meta">Unit: {String(r.unit)}</p> : null}
       {isIts ? <ItsResult r={r} /> : <TrendResult r={r} />}
+      {isIts ? <p className="meta"><strong>{DEMONSTRATION_ONLY}</strong></p> : null}
 
       <p className="meta"><strong>Assumptions.</strong> {f.assumptions}</p>
       <p className="meta"><strong>Limitations.</strong> {f.limitations}</p>
@@ -141,17 +155,9 @@ function FindingCard({ f, series }: { f: Finding; series: ChartPoint[] }) {
 
 export default async function Analytics() {
   let findings: Finding[] | null = null;
-  let seriesList: ChartPoint[][] = [];
   let error: string | null = null;
   try {
     findings = await getFindings();
-    seriesList = await Promise.all(
-      findings.map((f) =>
-        f.indicatorCode && f.jurisdictionCode
-          ? getSeries(f.indicatorCode, f.jurisdictionCode)
-          : Promise.resolve([] as ChartPoint[]),
-      ),
-    );
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
@@ -163,10 +169,11 @@ export default async function Analytics() {
       </p>
       <h1>Policy Analytics</h1>
       <p className="lede">
-        Connecting policies to outcomes — with the platform&apos;s core discipline made
-        explicit: <strong>association is not causation</strong>. Every result is tagged
-        Association or Causal, and causal results carry their design, assumptions, and
-        limitations.
+        Policies placed next to outcomes, with the evidence strength of every result stated
+        separately from its method. Trends are <strong>descriptive</strong>. Interrupted time
+        series are shown as <strong>demonstrations</strong> of the software: listing a design&apos;s
+        assumptions makes them visible, it does not establish that they hold, and no result here
+        estimates a policy effect.
       </p>
 
       {error ? (
@@ -176,7 +183,7 @@ export default async function Analytics() {
           <p style={{ color: "var(--muted)", fontSize: "0.85rem" }}><code>{error}</code></p>
         </div>
       ) : findings && findings.length > 0 ? (
-        findings.map((f, i) => <FindingCard key={f.id} f={f} series={seriesList[i]} />)
+        findings.map((f) => <FindingCard key={f.id} f={f} />)
       ) : (
         <p style={{ color: "var(--muted)" }}>
           No findings yet — run <code className="code">python -m hapi_pipeline.cli analyze</code>.
