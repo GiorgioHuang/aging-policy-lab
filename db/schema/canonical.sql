@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict sITF1RpufgFrUDEihLkC9bHXctFN7tFMixaTVX1ZIpaQypswzuznX0pqwSkwk7M
+\restrict Dr13pzMQLcqUtbHUdnSsRkWqQSzPpbSrqUqzEF22GYD4xHXPco2qYUVkSXu3XFV
 
 -- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 -- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
@@ -208,7 +208,8 @@ CREATE TABLE public.assistant_log (
     ip text,
     org_id uuid,
     error text,
-    CONSTRAINT assistant_log_status_check CHECK ((status = ANY (ARRAY['ok'::text, 'empty_pack'::text, 'refusal'::text, 'error'::text])))
+    validation jsonb,
+    CONSTRAINT assistant_log_status_check CHECK ((status = ANY (ARRAY['ok'::text, 'blocked'::text, 'empty_pack'::text, 'refusal'::text, 'error'::text])))
 );
 
 
@@ -217,6 +218,13 @@ CREATE TABLE public.assistant_log (
 --
 
 COMMENT ON TABLE public.assistant_log IS 'Audit log of /assistant draft generations: topic in, cited draft out, plus usage.';
+
+
+--
+-- Name: COLUMN assistant_log.validation; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.assistant_log.validation IS 'Citation report: verdict (pass|flagged|blocked), unresolved tags, uncited sentences.';
 
 
 --
@@ -1297,5 +1305,5 @@ ALTER TABLE ONLY public.policy_version
 -- PostgreSQL database dump complete
 --
 
-\unrestrict sITF1RpufgFrUDEihLkC9bHXctFN7tFMixaTVX1ZIpaQypswzuznX0pqwSkwk7M
+\unrestrict Dr13pzMQLcqUtbHUdnSsRkWqQSzPpbSrqUqzEF22GYD4xHXPco2qYUVkSXu3XFV
 

@@ -1,11 +1,12 @@
 name: Pipeline tests
 
-# Unit tests for the Python pipeline (no DB, no network, no secrets).
+# Unit tests for the Python pipeline (no DB, no network, no secrets), plus the web
+# citation validator on the same shared cases as the pipeline's.
 on:
   push:
-    paths: ["pipeline/**", ".github/workflows/pipeline-tests.yml"]
+    paths: ["pipeline/**", "apps/web/lib/citations*", ".github/workflows/pipeline-tests.yml"]
   pull_request:
-    paths: ["pipeline/**"]
+    paths: ["pipeline/**", "apps/web/lib/citations*"]
   workflow_dispatch: {}
 
 permissions:
@@ -25,3 +26,9 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest tests/ -q
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Web citation validator (shared cases)
+        run: node --experimental-strip-types apps/web/lib/citations.test.ts
+        working-directory: .

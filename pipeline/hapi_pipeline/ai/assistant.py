@@ -12,6 +12,8 @@ import json
 import os
 import re
 
+from .citations import validate
+
 DEFAULT_MODEL = os.getenv("HAPI_SUMMARY_MODEL", "claude-opus-4-8")
 
 DRAFT_SYSTEM = (
@@ -140,9 +142,10 @@ def draft_review(client, model: str, pack: dict) -> str | None:
 
 
 def research(conn, topic: str, model: str | None = None) -> dict:
-    """Return {pack, draft}. draft is None when no API key / SDK is available."""
+    """Return {pack, draft, validation}. draft is None when no API key / SDK is
+    available, or when validation blocked it (an unresolved citation tag)."""
     pack = build_evidence_pack(conn, topic)
-    draft = None
+    draft = validation = None
     if os.getenv("ANTHROPIC_API_KEY"):
         try:
             from anthropic import Anthropic
@@ -150,4 +153,8 @@ def research(conn, topic: str, model: str | None = None) -> dict:
             draft = draft_review(Anthropic(), model or DEFAULT_MODEL, pack)
         except ImportError:
             pass
-    return {"pack": pack, "draft": draft}
+    if draft:
+        validation = validate(draft, pack)
+        if validation["verdict"] == "blocked":
+            draft = None  # withheld: it cites something outside the pack
+    return {"pack": pack, "draft": draft, "validation": validation}

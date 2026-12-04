@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { type CitationReport, validateCitations } from "./citations";
 import { pool } from "./db";
 
 const STOPWORDS = new Set([
@@ -191,14 +192,20 @@ const DRAFT_SYSTEM =
   "Structure: Background, Policy landscape, Evidence & indicators, Gaps & next steps. " +
   "250-450 words. End with a 'Sources' list mapping each tag you used to its title.";
 
-export type DraftResult = { draft: string | null; reason: string | null };
+export type DraftResult = {
+  draft: string | null;
+  reason: string | null;
+  /** Citation check of the generated draft (null when no draft was generated). */
+  validation?: CitationReport | null;
+};
 
 function packIsEmpty(pack: EvidencePack): boolean {
   return pack.policies.length + pack.literature.length + pack.findings.length === 0;
 }
 
 type LogInfo = {
-  status: "ok" | "empty_pack" | "refusal" | "error";
+  status: "ok" | "blocked" | "empty_pack" | "refusal" | "error";
+  validation?: CitationReport | null;
   model?: string;
   draft?: string | null;
   latencyMs?: number;
@@ -238,8 +245,8 @@ async function logDraft(
     await pool.query(
       `INSERT INTO assistant_log
          (topic, model, status, draft, n_policies, n_literature, n_findings,
-          input_tokens, output_tokens, latency_ms, ip, error)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+          input_tokens, output_tokens, latency_ms, ip, error, validation)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
       [
         pack.topic.slice(0, 200),
         info.model ?? null,
@@ -253,6 +260,7 @@ async function logDraft(
         info.latencyMs ?? null,
         (meta.ip ?? "").slice(0, 100) || null,
         info.error ? info.error.slice(0, 500) : null,
+        info.validation ? JSON.stringify(info.validation) : null,
       ],
     );
   } catch (e) {
@@ -268,6 +276,7 @@ async function logDraft(
  *   reason "empty_pack"  — nothing to cite
  *   reason "refusal"     — the model declined (safety)
  *   reason "error"       — an API/network failure (logged server-side)
+ *   reason "blocked"     — the draft cited ids outside the pack; withheld (logged)
  */
 export async function draftReview(
   pack: EvidencePack,
@@ -311,15 +320,23 @@ export async function draftReview(
       .map((b) => (b.type === "text" ? b.text : ""))
       .join("")
       .trim();
-    const result: DraftResult = text
-      ? { draft: text, reason: null }
-      : { draft: null, reason: "error" };
+    if (!text) {
+      await logDraft(pack, { status: "error", model: DRAFT_MODEL, latencyMs, ...usage }, meta);
+      return { draft: null, reason: "error" };
+    }
+    // Check every citation tag against the pack. A tag naming anything outside the
+    // pack withholds the draft (logged, text kept for audit); uncited sentences are
+    // returned as flags. A valid tag does not show the item supports the sentence.
+    const validation = validateCitations(text, pack);
+    const blocked = validation.verdict === "blocked";
     await logDraft(
       pack,
-      { status: text ? "ok" : "error", model: DRAFT_MODEL, draft: result.draft, latencyMs, ...usage },
+      { status: blocked ? "blocked" : "ok", model: DRAFT_MODEL, draft: text, latencyMs, validation, ...usage },
       meta,
     );
-    return result;
+    return blocked
+      ? { draft: null, reason: "blocked", validation }
+      : { draft: text, reason: null, validation };
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
     console.error("draftReview failed:", e);

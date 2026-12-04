@@ -1,0 +1,56 @@
+{
+  "_comment": "Shared by pipeline/tests/test_citations.py and apps/web/lib/citations.test.ts. Each case: draft + pack ids -> expected verdict/unresolved/uncited count.",
+  "pack": {
+    "policies": [{"cite": "P1"}, {"cite": "P2"}],
+    "literature": [{"cite": "L1"}],
+    "findings": [{"cite": "F1"}],
+    "indicators": [{"cite": "I:care_access.ltc_waitlist_ns"}]
+  },
+  "cases": [
+    {
+      "name": "all cited and resolving",
+      "draft": "## Background\nNova Scotia funds age-friendly community projects across the province [P1]. The federal New Horizons program supports seniors' social participation [P2].\n\nSources\n[P1] Age-Friendly Communities Grant\n[P2] New Horizons for Seniors",
+      "verdict": "pass", "unresolved": [], "n_uncited": 0
+    },
+    {
+      "name": "unknown id blocks the draft",
+      "draft": "Nova Scotia funds age-friendly community projects across the province [P99].",
+      "verdict": "blocked", "unresolved": ["P99"], "n_uncited": 0
+    },
+    {
+      "name": "malformed id blocks the draft",
+      "draft": "Nova Scotia funds age-friendly community projects across the province [P 1].",
+      "verdict": "blocked", "unresolved": ["P 1"], "n_uncited": 0
+    },
+    {
+      "name": "unknown id only in the Sources list still blocks",
+      "draft": "Nova Scotia funds age-friendly community projects across the province [P1].\n\nSources\n[P1] Grant\n[L7] An invented paper",
+      "verdict": "blocked", "unresolved": ["L7"], "n_uncited": 0
+    },
+    {
+      "name": "uncited substantive sentence is flagged",
+      "draft": "Nova Scotia funds age-friendly community projects across the province [P1]. Waitlists for long-term care have grown sharply since 2020 in every region.",
+      "verdict": "flagged", "unresolved": [], "n_uncited": 1
+    },
+    {
+      "name": "tag after the full stop belongs to that sentence",
+      "draft": "Nova Scotia funds age-friendly community projects across the province. [P1] The federal program supports seniors' social participation nationally. [P2]",
+      "verdict": "pass", "unresolved": [], "n_uncited": 0
+    },
+    {
+      "name": "multiple ids in one bracket",
+      "draft": "Both programs fund community projects that support older adults' participation [P1, P2]. The waitlist indicator is tracked for Nova Scotia annually [I:care_access.ltc_waitlist_ns; F1].",
+      "verdict": "pass", "unresolved": [], "n_uncited": 0
+    },
+    {
+      "name": "headings and short labels are not claims; non-id brackets are ignored",
+      "draft": "# Gaps & next steps\nPolicy landscape\nThe grant guidelines [sic] describe eligible community projects for seniors [P1].",
+      "verdict": "pass", "unresolved": [], "n_uncited": 0
+    },
+    {
+      "name": "LIMITATION: a valid tag on an unsupported claim passes",
+      "draft": "The Age-Friendly Communities Grant reduced falls among Nova Scotia seniors by a third [P1].",
+      "verdict": "pass", "unresolved": [], "n_uncited": 0
+    }
+  ]
+}

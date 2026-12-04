@@ -83,7 +83,7 @@ function Entry({ r }: { r: AssistantLogRow }) {
 
 export default async function AdminAssistantLogPage() {
   const [rows, summary] = await Promise.all([listAssistantLogs(300), assistantLogSummary()]);
-  const statuses = ["ok", "empty_pack", "refusal", "error"];
+  const statuses = ["ok", "blocked", "empty_pack", "refusal", "error"];
 
   return (
     <main className="container admin">

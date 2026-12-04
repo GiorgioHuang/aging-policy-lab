@@ -392,8 +392,17 @@ def _cmd_assistant(args: argparse.Namespace) -> int:
     for f in pack["findings"]:
         print(f"  [{f['cite']}] {f['title']} · {f['evidence_label']}")
     print()
+    v = out.get("validation")
+    if v and v["verdict"] == "blocked":
+        print("✗ draft withheld — citation tags not in the evidence pack: "
+              + ", ".join(v["unresolved"]))
+        return 1
     if out["draft"]:
         print("=== Cited draft ===\n" + out["draft"])
+        print(f"\n[citations: {v['verdict']} — {v['n_cited']}/{v['n_sentences']} sentences "
+              "cited; tags resolve to pack items. Support for each claim is NOT checked.]")
+        for sent in v["uncited"]:
+            print(f"  ⚠ uncited: {sent}")
     else:
         print("(no draft — set ANTHROPIC_API_KEY to generate a cited review from this pack)")
     return 0
