@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict Dr13pzMQLcqUtbHUdnSsRkWqQSzPpbSrqUqzEF22GYD4xHXPco2qYUVkSXu3XFV
+\restrict hsydpqNHR4bRoY3MiJYhRfMq1m2ASkT2uzZtjunpYdYIO2vYbHW7hbriwXCiKiW
 
 -- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 -- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
@@ -17,16 +17,6 @@ SET check_function_bodies = false;
 SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
-
---
--- Name: analysis_tier; Type: TYPE; Schema: public; Owner: -
---
-
-CREATE TYPE public.analysis_tier AS ENUM (
-    'association',
-    'causal'
-);
-
 
 --
 -- Name: datasource_access_method; Type: TYPE; Schema: public; Owner: -
@@ -144,7 +134,6 @@ CREATE TABLE public.analysis_finding (
     id bigint NOT NULL,
     slug text NOT NULL,
     title text NOT NULL,
-    tier public.analysis_tier,
     method text NOT NULL,
     policy_id bigint,
     indicator_code text,
@@ -1305,5 +1294,5 @@ ALTER TABLE ONLY public.policy_version
 -- PostgreSQL database dump complete
 --
 
-\unrestrict Dr13pzMQLcqUtbHUdnSsRkWqQSzPpbSrqUqzEF22GYD4xHXPco2qYUVkSXu3XFV
+\unrestrict hsydpqNHR4bRoY3MiJYhRfMq1m2ASkT2uzZtjunpYdYIO2vYbHW7hbriwXCiKiW
 
