@@ -50,10 +50,9 @@ in the revised manuscript (see 2).
 
 **Verification.** Source units: Table 14-10-0202 values are employees (NS ≈
 21,000 in 2025) and Table 17-10-0005 values are persons (NS 65+ ≈ 246,600 in
-2025); the magnitudes rule out a thousands scaling (it would imply ≈ 21 million
-NS care workers). The connectors' filtered payloads drop StatCan's
-`SCALAR_FACTOR`/`UOM` columns; checking those columns directly on the live
-tables is pending.
+2025); the live tables report `SCALAR_FACTOR = units` and `UOM = Persons` for both
+(`hapi inspect` on a GitHub runner, 2026-12-04), consistent with the magnitudes
+(a thousands scaling would imply ≈ 21 million NS care workers).
 Hand check, production 2025: 21,325 ÷ 246,600 × 1,000 = 86.476, equal to the
 stored analytics value and to the HAPI input value. Local fixture check: HAPI
 inputs and analytics series agree for every year 2019–2024 (e.g. 2024:
@@ -120,7 +119,16 @@ tables in an empty database from the snapshot alone, verifying every checksum
 and parser version; CI requires the rebuilt tables to match the committed ones
 byte for byte (`a7ae0b6`). The manuscript's tables are generated this way.
 
-### 5. Silent degradation of live ingestion
+### 5. Composite in the domain-profile table; "national", not "federal"
+
+The domain-profile table's "Overall" column was the composite of the latest
+period, which covers one domain only (Care Access): 42 / 54 in the 2026-10-11
+manuscript. It is now the expert-weighted composite of each jurisdiction's full
+profile with its data years (53 / 50 on the frozen snapshot). Canada-level rows
+are labelled "Canada (national)": they are national population statistics, not
+a measure of federal policy performance.
+
+### 6. Silent degradation of live ingestion
 
 **What was wrong.** From the weekly run of 2026-11-30, StatCan answered every
 request from the ingestion runners with HTTP 403. Each StatCan connector fell
