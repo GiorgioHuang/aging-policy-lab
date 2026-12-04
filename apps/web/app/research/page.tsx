@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata({
   title: "Research",
   description:
-    "Papers from the Healthy Aging Intelligence Lab. Paper 1 — Design of a Reproducible Healthy " +
-    "Aging Policy Observatory — is available as a preprint; Papers 2–4 build on the same platform.",
+    "Papers from the Healthy Aging Intelligence Lab. Paper 1 — A Provenance-Aware Healthy Aging " +
+    "Policy Observatory: System Design and Technical Evaluation — is available as a preprint.",
   path: "/research",
 });
 
@@ -24,8 +24,8 @@ export const metadata: Metadata = pageMetadata({
 const PROGRAM: Array<{ n: string; title: string; contribution: string; status: string }> = [
   {
     n: "1",
-    title: "Design of a Reproducible Healthy Aging Policy Observatory",
-    contribution: "Research infrastructure + the Policy Intelligence Cycle",
+    title: "A Provenance-Aware Healthy Aging Policy Observatory",
+    contribution: "System design and technical evaluation: provenance, reproducibility, failure behaviour",
     status: "Preprint",
   },
   {
@@ -67,24 +67,23 @@ export default function ResearchPage() {
             <span className="paper-venue">2026 · not peer reviewed</span>
           </div>
           <h2 className="paper-title">
-            Design of a Reproducible Healthy Aging Policy Observatory: Infrastructure for Trustworthy
-            Aging-Policy Evidence in Canada
+            A Provenance-Aware Healthy Aging Policy Observatory: System Design and Technical
+            Evaluation Using Canadian Public Data
           </h2>
           <p className="paper-authors">
             Quangui Huang (Giorgio) · Independent researcher, Healthy Aging Intelligence Lab (HAIL)
             initiative
           </p>
           <p className="paper-abstract">
-            The evidence base for aging policy suffers less from a shortage of analysis than from a
-            shortage of <em>trustworthy infrastructure</em>. We argue these are{" "}
-            <strong>infrastructure problems, not analysis problems</strong>, and present the design of
-            a reproducible observatory organized around the <strong>Healthy Aging Policy Intelligence
-            Cycle</strong> — a policy-level Learning Health System. Evaluated as a design, the
-            instrument is traceable (every published value resolves to its source), reproducible
-            (deterministic, idempotent), grounded (no fabricated AI citation is representable), and
-            honest about robustness (index levels move at most 2.3 points across weightings, and a
-            ranking the weighting can reverse is reported as a tie). The design itself is the
-            contribution.
+            The observatory binds every value to the archived source payload it came from, rebuilds
+            its published tables from a frozen snapshot, and specifies how it behaves when an input
+            fails. On a frozen Canadian instance (17 sources, 381 observations): lineage resolved for
+            all observations and every re-derivable value matched independent re-derivation; the
+            tables were rebuilt byte for byte; 14 injected faults behaved as specified. AI drafts
+            cited nothing outside their evidence pack, but citation validity is not support: an
+            automated judge rated 93% of cited sentences supported, a blind human check 86% on a
+            sample. The evaluation also found and corrected defects in the earlier version. A
+            two-jurisdiction prototype.
           </p>
           <div className="paper-actions">
             <a className="btn" href={PAPER1_PDF} target="_blank" rel="noopener noreferrer">
@@ -112,7 +111,7 @@ export default function ResearchPage() {
             width={520}
             height={360}
           />
-          <span className="paper-figure-cap">Figure 1 — the Policy Intelligence Cycle</span>
+          <span className="paper-figure-cap">Figure 1 — organising frame and where each research question is tested</span>
         </a>
       </article>
 

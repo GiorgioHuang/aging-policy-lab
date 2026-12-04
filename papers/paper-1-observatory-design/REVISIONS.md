@@ -10,6 +10,30 @@ The review separated *a safeguard designed into the system* from *a safeguard
 shown to work*. Checking each claim against the code found three defects the
 manuscript could not show, and they are corrected below.
 
+### 0. Manuscript rewritten (this revision)
+
+New title — *A Provenance-Aware Healthy Aging Policy Observatory: System Design and
+Technical Evaluation Using Canadian Public Data* — and new research questions:
+provenance correctness, reproducibility, failure behaviour, AI drafting. All numbers
+now come from the frozen snapshot of 2026-12-04 (17 sources, 381 observations)
+instead of the production database of 2026-10-11 (1,263 observations across all
+dataset versions). Removed: ITS estimates from the abstract and results (synthetic
+Appendix A instead); "Causal" labels; the claim that an ungrounded citation is "not
+representable" (replaced by measured validity and support); "federal" (now
+"Canada (national)"); reliance on Papers 2–4 for any conclusion. Added: the
+platform comparison (§2.1), the provenance audit, fault tests and assistant
+evaluation as results, and a table of the defects the evaluation found (Table 4).
+
+**Weighting result changed.** The 2026-10-11 version reported the Canada–Nova
+Scotia ordering reversing under the empirical scheme (51.6 vs 51.7) and called the
+two indistinguishable. On the snapshot the national composite is higher under all
+three schemes (by 2.6–2.8 points). The domain scores are identical in both
+versions; the empirical weights changed, because they are estimated from all
+jurisdiction-years, including the historical Care Access scores that the
+per-capita correction (1 below) changed. The manuscript reports the ordering as
+holding under the three schemes and explains why it is still not read as a
+ranking.
+
 ### 1. Unit error: analytics reported raw counts under per-capita names
 
 **What was wrong.** Three Care Access indicators are counts with a per-capita

@@ -24,18 +24,17 @@ STAGES = [
     ("Feedback", "cited synthesis"),
 ]
 
-# Trust-hardening callouts placed by angle (deg). Four carry the design-evaluation
-# question they answer (§7); Outcome's causal honesty is a design discipline, not one
-# of the four numbered RQs. This makes Theory → Design → Evaluation close visibly.
+# Callouts placed by angle (deg): where each research question (§1.3) is tested,
+# plus the weighting-sensitivity instance (§5.5).
 #   node angles: Observation -90, Evidence -30, Indicator 30, Policy 90,
 #                Outcome 150, Feedback 210(=-150)
 # Placed in the gaps between nodes (on the transitions) so they never overlap a box.
 CALLOUTS = [
-    (-60, "RQ1 · traceability", "lineage"),          # Observation → Evidence
-    (0,   "RQ2 · reproducibility", "versioned"),     # Evidence → Indicator
-    (60,  "RQ4 · robustness", "audited weights"),    # Indicator → (measure stage)
-    (120, "causal honesty", "association ≠ cause"),  # Outcome (design discipline)
-    (240, "RQ3 · grounding", "cited AI"),            # Feedback
+    (-60, "RQ1 · provenance", "lineage + audit"),          # Observation → Evidence
+    (0,   "RQ2 · reproducibility", "frozen snapshot"),     # Evidence → Indicator
+    (60,  "instance · weighting", "sensitivity"),          # Indicator
+    (120, "RQ3 · failure behaviour", "refuse · flag · record"),  # Outcome
+    (240, "RQ4 · AI drafting", "validity ≠ support"),      # Feedback
 ]
 
 ACCENT = "#3f7fd0"

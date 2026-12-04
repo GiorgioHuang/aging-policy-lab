@@ -12,5 +12,6 @@ erDiagram
 
     DATASOURCE ||--o{ DATASET_VERSION : "versioned as"
     DATASET_VERSION ||--o{ OBSERVATION : "provides"
+    RAW_PAYLOAD ||--o{ DATASET_VERSION : "archived bytes of (SHA-256)"
 
     JURISDICTION ||--o{ HAPI_SCORE : "scored for"

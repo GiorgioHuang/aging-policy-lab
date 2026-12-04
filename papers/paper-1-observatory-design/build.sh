@@ -13,7 +13,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p build
 
-TITLE="Design of a Reproducible Healthy Aging Policy Observatory: Infrastructure for Trustworthy Aging-Policy Evidence in Canada"
+TITLE="A Provenance-Aware Healthy Aging Policy Observatory: System Design and Technical Evaluation Using Canadian Public Data"
 
 # Body = paper.md with the leading title block (up to the first horizontal rule) removed.
 awk 'f{print} /^---$/{f=1}' paper.md > build/_body.md
@@ -37,7 +37,13 @@ YAML
 cat > build/_header.tex <<'TEX'
 \usepackage{etoolbox}
 \AtBeginEnvironment{longtable}{\small}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
+\usepackage{newunicodechar}
+\newunicodechar{κ}{\ensuremath{\kappa}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\usepackage{xurl}
 % Figures live in ../figures relative to the build dir where we compile.
 \graphicspath{{../}{../figures/}{figures/}}
 TEX
@@ -49,16 +55,20 @@ pandoc build/_meta.yaml build/_body.md \
   --resource-path=.:figures \
   -o build/paper.tex
 
-# Give the two text-heavy tables wrapping p{} columns so long cells don't overflow.
-# (Python avoids the backslash-escaping pitfalls of sed for \linewidth.)
-#   {llll} = Table 1 (RQ | Criterion | Evidence | Result) — wrap Evidence + Result
-#   {lll}  = the research-program table (Paper | Contribution | Instantiates) — wrap Contribution
+# Give the text-heavy tables wrapping p{} columns so long cells don't overflow.
+# Specs are matched by pandoc's column-alignment signature; each is unique here.
+#   llllllll = Table 1 (platform comparison, 8 columns)
+#   lllll    = Table 4 (defects found)
+#   lll      = Table B1 (fault scenarios)
 python3 - build/paper.tex <<'PY'
 import sys
 path = sys.argv[1]
 s = open(path).read()
-s = s.replace(r"{@{}llll@{}}", r"{@{}llp{0.33\linewidth}p{0.33\linewidth}@{}}")
-s = s.replace(r"{@{}lll@{}}",  r"{@{}lp{0.60\linewidth}p{0.22\linewidth}@{}}")
+W = r"\linewidth"
+def p(*ws): return "{@{}" + "".join(f">{{\\raggedright\\arraybackslash}}p{{{w}{W}}}" for w in ws) + "@{}}"
+s = s.replace(r"{@{}llllllll@{}}", p(0.12, 0.07, 0.10, 0.10, 0.13, 0.13, 0.10, 0.11))
+s = s.replace(r"{@{}lllll@{}}", p(0.03, 0.25, 0.14, 0.23, 0.23))
+s = s.replace(r"{@{}lll@{}}", p(0.06, 0.38, 0.46))
 # Stack the affiliation under the name so the byline isn't one over-wide line.
 s = s.replace(
     r"\author{Quangui Huang (Giorgio)}",

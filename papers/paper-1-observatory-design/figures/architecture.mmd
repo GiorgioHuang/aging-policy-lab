@@ -1,25 +1,26 @@
 flowchart TB
     subgraph Web["apps/web — Next.js / TypeScript"]
-        UI["UI: Policy Library · HAPI · Analytics · Assistant"]
-        API["API routes / server actions"]
+        UI["UI: Policy Library · Data Hub · HAPI · Analytics · Assistant"]
+        API["API routes (assistant + citation validator)"]
     end
 
     subgraph Py["pipeline — Python"]
-        ING["Ingest connectors"]
-        TR["Transform / normalize / lineage"]
-        HAPI["HAPI indicator engine"]
-        ANL["Analytics (statsmodels, etc.)"]
-        AIO["AI orchestration"]
+        ING["Ingest connectors<br/>(archive payload, validate)"]
+        HAPI["HAPI scoring<br/>(shared per-capita rule)"]
+        ANL["Analytics<br/>(trend · ITS demonstration)"]
+        AIO["Assistant + citation validator"]
+        CHK["Snapshot · reproduce · audit · fault tests"]
     end
 
-    DB[("PostgreSQL")]
-    CLAUDE["Claude API"]
+    DB[("PostgreSQL<br/>observations · dataset versions · raw payloads")]
+    LLM["LLM API"]
 
-    ING --> TR --> DB
+    ING --> DB
     DB --> HAPI --> DB
     DB --> ANL --> DB
-    AIO <--> CLAUDE
     DB <--> AIO
+    AIO <--> LLM
+    CHK <--> DB
     API <--> DB
-    API <--> AIO
+    API <--> LLM
     UI <--> API
