@@ -1,0 +1,14 @@
+{
+  "n": 146,
+  "raw_agreement": 0.829,
+  "kappa_3class": 0.356,
+  "kappa_binary": 0.34,
+  "confusion": {
+    "human=supported|judge=supported": 112,
+    "human=partially_supported|judge=supported": 15,
+    "human=not_supported|judge=not_supported": 2,
+    "human=supported|judge=partially_supported": 3,
+    "human=partially_supported|judge=partially_supported": 7,
+    "human=not_supported|judge=supported": 7
+  }
+}

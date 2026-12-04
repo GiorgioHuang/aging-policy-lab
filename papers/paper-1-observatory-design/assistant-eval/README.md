@@ -38,6 +38,22 @@ production request (`ai.assistant.draft_request`). Cost about US$4.40.
   fact. Every pressure and off-topic draft stated where the evidence does not
   answer the topic.
 
+## Human check
+
+Round 1 (2026-12-04, 146 sentences, `human_labels_round1.csv`,
+`agreement-round1-all.json`): raw agreement 0.83, Cohen's kappa 0.36 (3-class) /
+0.34 (supported vs not). The labeller judged the sentences outside the labelling
+page first and entered the decisions there afterwards, so entry times are not
+reading times.
+
+**Error in round 1 (ours):** the labelling page cut each analytic finding (F#)
+to a short summary, without its annual series or model coefficients, while the
+judge saw the full item. For the 54 sentences that cite a finding, human and
+judge therefore judged different evidence (agreement 0.74, kappa 0.22); most
+disagreements are values only the full item shows (a peak year, a coefficient,
+R²). On the 92 sentences where both saw the same evidence: agreement 0.88,
+kappa 0.47. Round 2 re-labels the 54 finding sentences with the full item.
+
 ## Limits
 
 - The judge is the same model as the generator; self-preference is possible.
