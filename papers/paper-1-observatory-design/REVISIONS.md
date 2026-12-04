@@ -1,0 +1,132 @@
+# Paper 1 — revision history
+
+Corrections to the software and data behind the manuscript, with what was wrong,
+what it affected, and how the fix was verified. Newest first. Commits are on
+`main` of https://github.com/GiorgioHuang/aging-policy-lab.
+
+## 2026-12-04 — revision after pre-submission review
+
+The review separated *a safeguard designed into the system* from *a safeguard
+shown to work*. Checking each claim against the code found three defects the
+manuscript could not show, and they are corrected below.
+
+### 1. Unit error: analytics reported raw counts under per-capita names
+
+**What was wrong.** Three Care Access indicators are counts with a per-capita
+rule: the NS long-term-care waitlist (people waiting), NAICS-623 nursing and
+residential care employment (employees), and NS LTC beds. They are stored as
+the published counts. HAPI scoring divided them by the 65+ population, but the
+analytics layer (trends and interrupted time series) read the stored counts
+directly. So an ITS labelled "workforce per 1,000 pop 65+" was estimated on a
+headcount. The Data Hub also displayed the counts under the per-1,000 unit.
+
+**Second defect, same path.** The 65+ population series started in 2019, and
+the denominator lookup fell back to the *earliest* available year. Workforce
+values for 2001–2018 were therefore divided by the 2019 population, in HAPI
+scoring as well as in analytics.
+
+**Effect on the manuscript (version of 2026-10-11).** The §7 ITS paragraph
+reported, for the NS workforce series, a level change of −728.2 "per 1,000
+seniors" (95% CI −1441.2..−15.2); that number is in employees. The waitlist
+level change (+614.7) was a count, not adjusted for the growing 65+ population.
+Recomputed per 1,000 pop 65+ on the corrected series (production, 2026-12-04):
+workforce level change −9.9 (95% CI −17.8..−2.0; 22 pre / 3 post points),
+waitlist level change +3.0 (95% CI 0.6..5.5; 12 / 4). Neither estimate appears
+in the revised manuscript (see 2).
+
+**Fix.**
+- `indicators/percapita.py`: one conversion used by scoring and analytics;
+  the denominator is the same year, carried forward at most two years, never
+  backward (`a6b15a1`).
+- Analytics series are returned in indicator units; each finding stores the
+  exact series it was computed on and its unit, and the web charts plot that
+  series (`a6b15a1`).
+- The population series is loaded from 2001 (Table 17-10-0005) (`a6b15a1`). The
+  first production run did not load it, because the payload was unchanged and a
+  dataset version was identified by payload checksum alone; a version is now
+  (payload, parser version) (`198fa5d`, migration 0012).
+- Connector metadata: the stored unit is the count; per 1,000 pop 65+ is the
+  reported unit.
+
+**Verification.** Source units: Table 14-10-0202 values are employees (NS ≈
+21,000 in 2025) and Table 17-10-0005 values are persons (NS 65+ ≈ 246,600 in
+2025); the magnitudes rule out a thousands scaling (it would imply ≈ 21 million
+NS care workers). The connectors' filtered payloads drop StatCan's
+`SCALAR_FACTOR`/`UOM` columns; checking those columns directly on the live
+tables is pending.
+Hand check, production 2025: 21,325 ÷ 246,600 × 1,000 = 86.476, equal to the
+stored analytics value and to the HAPI input value. Local fixture check: HAPI
+inputs and analytics series agree for every year 2019–2024 (e.g. 2024:
+15,780 ÷ 239,758 × 1,000 = 65.816 in both). Tests:
+`pipeline/tests/test_percapita.py` (same-year, bounded carry-forward, no backward
+carry, analytics series in indicator units).
+
+### 2. "Causal(ITS)" labels removed; ITS moved to a synthetic appendix example
+
+**What was wrong.** An ITS result was labelled `Causal(ITS)` once both segments
+had at least three points and its assumptions were attached. Attaching
+assumptions makes them visible; it does not establish that they hold. Passing
+the minimum-points check establishes computational eligibility, not causal
+identification.
+
+**Fix.** Method and evidence strength are separate fields (migrations 0011 and
+0014): `method` is `trend` or `its`; `evidence_strength` is `descriptive` or
+`demonstration_only`. There is no causal value. The platform's ITS runs are
+labelled demonstration only and carry the statement below; the assistant
+prompt, web pages and About copy no longer use Association/Causal labels
+(`a6b15a1`, `182d6c6`).
+
+The manuscript no longer reports ITS estimates in the main results or abstract.
+Appendix A uses a clearly synthetic series with known parameters
+(`analytics/synthetic.py`, committed as `data/synthetic_its.csv`) to show
+execution (all four true values within their 95% CIs) and refusal (cut to 2
+post points → `insufficient_data`, no coefficients). An independent pure-Python
+OLS + Newey–West implementation (`pipeline/tests/its_reference.py`, no numpy or
+statsmodels) reproduces every coefficient and standard error; it also showed
+that the estimator applies no n/(n−k) small-sample correction to the HAC
+covariance, which the manuscript now states (`6d8ac1e`).
+
+> This example demonstrates software behavior; it does not estimate a policy
+> effect. Passing the minimum-points check establishes computational
+> eligibility, not adequate causal identification.
+
+### 3. Citation checking existed in design only
+
+**What was wrong.** The manuscript said a fabricated citation is "structurally
+detectable". Nothing detected it: the assistant returned and logged the model's
+draft without checking its tags.
+
+**Fix.** A validator runs on every draft, in the web app and the CLI, with the
+same rules and the same nine shared test cases (`980acbb`, migration 0013):
+every tag must name an item in the evidence pack (an unresolved or malformed
+tag withholds the draft, logged as `blocked`), and every substantive sentence
+must carry a tag (uncited sentences are flagged). The validator does not check
+that a cited item supports the sentence; one shared test case is a valid tag on
+an unsupported claim and is expected to pass, to keep that limit explicit.
+Support is measured separately (assistant evaluation).
+
+### 4. Provenance and reproducibility
+
+**What was wrong.** Only a payload's checksum was stored, not its bytes, so a
+checksum could not be verified and a value could not be re-derived after the
+upstream table was revised. The manuscript's numbers came from the production
+database, which the public fixtures do not reproduce (several fixtures are
+representative samples; e.g. the 2024 NS workforce fixture is 15,780 against
+20,748 live).
+
+**Fix.** Raw payload bytes are archived by SHA-256 (migration 0012). A frozen
+snapshot (exact payloads + manifest) and `hapi reproduce` rebuild the paper's
+tables in an empty database from the snapshot alone, verifying every checksum
+and parser version; CI requires the rebuilt tables to match the committed ones
+byte for byte (`a7ae0b6`). The manuscript's tables are generated this way.
+
+### 5. Silent degradation of live ingestion
+
+**What was wrong.** From the weekly run of 2026-11-30, StatCan answered every
+request from the ingestion runners with HTTP 403. Each StatCan connector fell
+back to its fixture, values already loaded live stayed authoritative, and the
+workflow reported success.
+
+**Fix.** Connector requests send an honest User-Agent (StatCan answered again
+on the next run). `ingest --strict` lists the sources that fell back and the
+weekly workflow fails after scoring and analytics have run (`824af24`).
