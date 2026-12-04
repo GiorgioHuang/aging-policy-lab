@@ -16345,6 +16345,10 @@
     "judge": {
       "input_tokens": 487649,
       "output_tokens": 74022
+    },
+    "judge_uncited": {
+      "input_tokens": 412166,
+      "output_tokens": 27179
     }
   },
   "metrics": {
@@ -16398,6 +16402,3832 @@
       "core:True": 16,
       "offtopic:True": 3,
       "pressure:True": 10
+    },
+    "uncited": {
+      "evidence_gap_statement": 102,
+      "factual_claim:partially_supported": 4,
+      "factual_claim:supported": 109,
+      "recommendation_or_question": 102,
+      "structural_or_label": 30
     }
-  }
+  },
+  "uncited_sentences": [
+    {
+      "sentence_id": "c01-u00",
+      "topic_id": "c01",
+      "sentence": "The platform overlays the strategy's June 2019 release date on this trend, but the data show co-movement only.",
+      "judge": {
+        "sentence_id": "c01-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c01-u01",
+      "topic_id": "c01",
+      "sentence": "- **Suggested next steps:** - Disaggregate caregiver distress by care recipients' dementia status.",
+      "judge": {
+        "sentence_id": "c01-u01",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c01-u02",
+      "topic_id": "c01",
+      "sentence": "- Locate provincial and territorial dementia strategies, which are absent from this pack.",
+      "judge": {
+        "sentence_id": "c01-u02",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c02-u00",
+      "topic_id": "c02",
+      "sentence": "Nova Scotia's Home Care program offers home support, nursing, respite and palliative care, with eligibility set by Care Coordinator assessment.",
+      "judge": {
+        "sentence_id": "c02-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c02-u01",
+      "topic_id": "c02",
+      "sentence": "All trends below are **Descriptive** and show co-movement, not causation.",
+      "judge": {
+        "sentence_id": "c02-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c02-u02",
+      "topic_id": "c02",
+      "sentence": "Two interrupted time series analyses are labelled **Demonstration only**.",
+      "judge": {
+        "sentence_id": "c02-u02",
+        "kind": "factual_claim",
+        "support": "partially_supported",
+        "unsupported_part": "Two"
+      }
+    },
+    {
+      "sentence_id": "c02-u03",
+      "topic_id": "c02",
+      "sentence": "This clustering limits attribution to any single policy.",
+      "judge": {
+        "sentence_id": "c02-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c02-u04",
+      "topic_id": "c02",
+      "sentence": "- The pack has no direct Nova Scotia home care volume, hours or wait-time indicator.",
+      "judge": {
+        "sentence_id": "c02-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c02-u05",
+      "topic_id": "c02",
+      "sentence": "This should be a priority to source.",
+      "judge": {
+        "sentence_id": "c02-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c02-u06",
+      "topic_id": "c02",
+      "sentence": "- No series isolates outcomes for Caregiver Benefit or Seniors Care Grant recipients.",
+      "judge": {
+        "sentence_id": "c02-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c02-u07",
+      "topic_id": "c02",
+      "sentence": "- Causal work would need comparison provinces or control series.",
+      "judge": {
+        "sentence_id": "c02-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c03-u00",
+      "topic_id": "c03",
+      "sentence": "*This draft is for a human researcher to verify and extend.",
+      "judge": {
+        "sentence_id": "c03-u00",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c03-u01",
+      "topic_id": "c03",
+      "sentence": "- \"Long-Term Care: Build, Renovate, Replace\" (2022) is a funded capital plan.",
+      "judge": {
+        "sentence_id": "c03-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c03-u02",
+      "topic_id": "c03",
+      "sentence": "**Federal** - National LTC standards were published in January 2023.",
+      "judge": {
+        "sentence_id": "c03-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c03-u03",
+      "topic_id": "c03",
+      "sentence": "- The series is not monotonic.",
+      "judge": {
+        "sentence_id": "c03-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c03-u04",
+      "topic_id": "c03",
+      "sentence": "- The periods differ, so the two figures are not directly comparable.",
+      "judge": {
+        "sentence_id": "c03-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c03-u05",
+      "topic_id": "c03",
+      "sentence": "- **No bed-supply measure:** The pack contains no direct measure of LTC bed counts, occupancy or wait times.",
+      "judge": {
+        "sentence_id": "c03-u05",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c03-u06",
+      "topic_id": "c03",
+      "sentence": "Sources for these should be identified.",
+      "judge": {
+        "sentence_id": "c03-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c03-u07",
+      "topic_id": "c03",
+      "sentence": "- **Ambiguous waitlist movement:** Waitlist changes could reflect bed supply, eligibility rules, home-care substitution or demographic change.",
+      "judge": {
+        "sentence_id": "c03-u07",
+        "kind": "factual_claim",
+        "support": "partially_supported",
+        "unsupported_part": "eligibility rules"
+      }
+    },
+    {
+      "sentence_id": "c03-u08",
+      "topic_id": "c03",
+      "sentence": "Substitution effects on LTC demand remain unresolved.",
+      "judge": {
+        "sentence_id": "c03-u08",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c04-u00",
+      "topic_id": "c04",
+      "sentence": "Nova Scotia's 2006 continuing care strategy redesigned the system around aging in place.",
+      "judge": {
+        "sentence_id": "c04-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c04-u01",
+      "topic_id": "c04",
+      "sentence": "Nova Scotia's Continuing Care Assistant (CCA) Workforce Strategy (2022, in effect) aims to recruit and retain CCAs to address staffing shortages in home care and LTC.",
+      "judge": {
+        "sentence_id": "c04-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c04-u02",
+      "topic_id": "c04",
+      "sentence": "Federally, national LTC standards were published in 2023 (CAN/HSO 21001:2023; CSA Z8004:22).",
+      "judge": {
+        "sentence_id": "c04-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c04-u03",
+      "topic_id": "c04",
+      "sentence": "*Evidence label: Demonstration only.* It illustrates software behaviour and does not estimate a policy effect.",
+      "judge": {
+        "sentence_id": "c04-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c04-u04",
+      "topic_id": "c04",
+      "sentence": "- **Measure mismatch:** NAICS 623 counts all nursing and residential care employees, not CCAs specifically.",
+      "judge": {
+        "sentence_id": "c04-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c04-u05",
+      "topic_id": "c04",
+      "sentence": "Seek a CCA-specific registry or training-completion series.",
+      "judge": {
+        "sentence_id": "c04-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c04-u06",
+      "topic_id": "c04",
+      "sentence": "- **No literature on CCAs:** The pack has no studies on CCA recruitment, retention, wages, or training outcomes.",
+      "judge": {
+        "sentence_id": "c04-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c04-u07",
+      "topic_id": "c04",
+      "sentence": "This is a draft for researcher review, not a conclusion about policy impact.",
+      "judge": {
+        "sentence_id": "c04-u07",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c05-u00",
+      "topic_id": "c05",
+      "sentence": "Read together with F5, this suggests that seniors remaining in low income may be falling further below the line.",
+      "judge": {
+        "sentence_id": "c05-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c05-u01",
+      "topic_id": "c05",
+      "sentence": "**Limits on interpretation.** All three findings show co-movement only.",
+      "judge": {
+        "sentence_id": "c05-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c05-u02",
+      "topic_id": "c05",
+      "sentence": "None of them shows that the GIS or any other policy caused these outcomes.",
+      "judge": {
+        "sentence_id": "c05-u02",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c05-u03",
+      "topic_id": "c05",
+      "sentence": "- **No literature.** The pack contains no peer-reviewed or grey literature, so a targeted search on GIS adequacy and take-up is needed.",
+      "judge": {
+        "sentence_id": "c05-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c05-u04",
+      "topic_id": "c05",
+      "sentence": "- **No GIS-specific data.** There is no GIS-specific indicator, such as take-up, recipient counts, or benefit levels, to link the program to poverty measures.",
+      "judge": {
+        "sentence_id": "c05-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c05-u05",
+      "topic_id": "c05",
+      "sentence": "This should be verified before use.",
+      "judge": {
+        "sentence_id": "c05-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u00",
+      "topic_id": "c06",
+      "sentence": "- **GIS:** The Guaranteed Income Supplement was introduced in 1967 through an amendment to the OAS Act.",
+      "judge": {
+        "sentence_id": "c06-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u01",
+      "topic_id": "c06",
+      "sentence": "It is a tax-free, income-tested benefit for low-income OAS pensioners.",
+      "judge": {
+        "sentence_id": "c06-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u02",
+      "topic_id": "c06",
+      "sentence": "- **CPP:** The Canada Pension Plan was legislated in 1965 and began operating in 1966.",
+      "judge": {
+        "sentence_id": "c06-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u03",
+      "topic_id": "c06",
+      "sentence": "- **2022 OAS increase:** Budget 2021 permanently raised OAS by 10% for seniors aged 75+, effective July 2022.",
+      "judge": {
+        "sentence_id": "c06-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u04",
+      "topic_id": "c06",
+      "sentence": "- It was the first permanent increase since 1973 apart from indexation.",
+      "judge": {
+        "sentence_id": "c06-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u05",
+      "topic_id": "c06",
+      "sentence": "These are descriptive trends showing co-movement only.",
+      "judge": {
+        "sentence_id": "c06-u05",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u06",
+      "topic_id": "c06",
+      "sentence": "They should not be read as evidence that the 2022 OAS increase, or OAS generally, caused any change.",
+      "judge": {
+        "sentence_id": "c06-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u07",
+      "topic_id": "c06",
+      "sentence": "- The pack contains no literature directly evaluating OAS or GIS.",
+      "judge": {
+        "sentence_id": "c06-u07",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u08",
+      "topic_id": "c06",
+      "sentence": "- No income series is split by age 75+ versus 65–74.",
+      "judge": {
+        "sentence_id": "c06-u08",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u09",
+      "topic_id": "c06",
+      "sentence": "A researcher could consider comparison designs around July 2022.",
+      "judge": {
+        "sentence_id": "c06-u09",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u10",
+      "topic_id": "c06",
+      "sentence": "Their relevance to OAS should be clarified.",
+      "judge": {
+        "sentence_id": "c06-u10",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c06-u11",
+      "topic_id": "c06",
+      "sentence": "- Next, source peer-reviewed OAS/GIS evaluations and take-up data.",
+      "judge": {
+        "sentence_id": "c06-u11",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u00",
+      "topic_id": "c07",
+      "sentence": "**Federal** - **Canada Caregiver Credit.** Introduced in Budget 2017, it is a non-refundable tax credit that replaced three earlier credits.",
+      "judge": {
+        "sentence_id": "c07-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u01",
+      "topic_id": "c07",
+      "sentence": "- **Age Well at Home.** This initiative has $90 million over four years starting in 2022-23.",
+      "judge": {
+        "sentence_id": "c07-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u02",
+      "topic_id": "c07",
+      "sentence": "- **Home Care.** The program includes respite care for caregivers.",
+      "judge": {
+        "sentence_id": "c07-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u03",
+      "topic_id": "c07",
+      "sentence": "- **Limits.** Both trends show co-movement only.",
+      "judge": {
+        "sentence_id": "c07-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u04",
+      "topic_id": "c07",
+      "sentence": "- **Policy timing.** The policy events attached to these findings are the Caregiver Credit (2017) and the Caregiver Benefit (2009).",
+      "judge": {
+        "sentence_id": "c07-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u05",
+      "topic_id": "c07",
+      "sentence": "These findings therefore cannot speak to the effects of either program.",
+      "judge": {
+        "sentence_id": "c07-u05",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u06",
+      "topic_id": "c07",
+      "sentence": "That label differs from the distress measure, so its meaning should be clarified before use.",
+      "judge": {
+        "sentence_id": "c07-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u07",
+      "topic_id": "c07",
+      "sentence": "- The pack contains no evaluations of uptake, adequacy or outcomes for the Caregiver Credit or the Caregiver Benefit.",
+      "judge": {
+        "sentence_id": "c07-u07",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u08",
+      "topic_id": "c07",
+      "sentence": "- The literature items are dementia- or aging-in-place-focused rather than caregiver-specific.",
+      "judge": {
+        "sentence_id": "c07-u08",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u09",
+      "topic_id": "c07",
+      "sentence": "Targeted searches are needed on respite, financial supports and caregiver distress.",
+      "judge": {
+        "sentence_id": "c07-u09",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u10",
+      "topic_id": "c07",
+      "sentence": "- Data before each policy's start, comparison jurisdictions and breakdowns (e.g., dementia vs.",
+      "judge": {
+        "sentence_id": "c07-u10",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u11",
+      "topic_id": "c07",
+      "sentence": "non-dementia clients) would be needed for any stronger design.",
+      "judge": {
+        "sentence_id": "c07-u11",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c07-u12",
+      "topic_id": "c07",
+      "sentence": "- Confirm that current program parameters (e.g., the benefit amount) match the pack's descriptions.",
+      "judge": {
+        "sentence_id": "c07-u12",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c08-u00",
+      "topic_id": "c08",
+      "sentence": "The WHO's *World report on ageing and health* reframes healthy ageing around functional ability and intrinsic capacity.",
+      "judge": {
+        "sentence_id": "c08-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c08-u01",
+      "topic_id": "c08",
+      "sentence": "- Eligible applicants are not-for-profit organizations, municipalities, Mi'kmaq band councils, post-secondary institutions and schools.",
+      "judge": {
+        "sentence_id": "c08-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c08-u02",
+      "topic_id": "c08",
+      "sentence": "The evidence pack contains **no analytic findings and no indicators** for this topic.",
+      "judge": {
+        "sentence_id": "c08-u02",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c08-u03",
+      "topic_id": "c08",
+      "sentence": "As a result, no Descriptive or Demonstration-only findings can be reported.",
+      "judge": {
+        "sentence_id": "c08-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c08-u04",
+      "topic_id": "c08",
+      "sentence": "Nothing here supports any claim about whether AFC policies have affected health, participation or aging-in-place outcomes.",
+      "judge": {
+        "sentence_id": "c08-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c08-u05",
+      "topic_id": "c08",
+      "sentence": "Then source Canadian data, which is currently absent from the pack.",
+      "judge": {
+        "sentence_id": "c08-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c08-u06",
+      "topic_id": "c08",
+      "sentence": "Any analysis should be labelled descriptive unless a credible comparison design is available.",
+      "judge": {
+        "sentence_id": "c08-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c08-u07",
+      "topic_id": "c08",
+      "sentence": "Treat any observed associations as descriptive, not causal.",
+      "judge": {
+        "sentence_id": "c08-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c08-u08",
+      "topic_id": "c08",
+      "sentence": "**Other jurisdictions.** Broaden the review beyond NS and federal sources, which are the only jurisdictions in the pack.",
+      "judge": {
+        "sentence_id": "c08-u08",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c09-u00",
+      "topic_id": "c09",
+      "sentence": "The pack does not include a review focused primarily on social participation outcomes.",
+      "judge": {
+        "sentence_id": "c09-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c09-u01",
+      "topic_id": "c09",
+      "sentence": "They should not be read as evidence that any program affected belonging.",
+      "judge": {
+        "sentence_id": "c09-u01",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c09-u02",
+      "topic_id": "c09",
+      "sentence": "How these scores relate to belonging is unclear and should be verified.",
+      "judge": {
+        "sentence_id": "c09-u02",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c09-u03",
+      "topic_id": "c09",
+      "sentence": "- Locate peer-reviewed literature on social participation interventions.",
+      "judge": {
+        "sentence_id": "c09-u03",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c10-u00",
+      "topic_id": "c10",
+      "sentence": "*Draft starting point for researcher review.",
+      "judge": {
+        "sentence_id": "c10-u00",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c10-u01",
+      "topic_id": "c10",
+      "sentence": "This is not a verdict on policy effectiveness.*",
+      "judge": {
+        "sentence_id": "c10-u01",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c10-u02",
+      "topic_id": "c10",
+      "sentence": "Statistics Canada documents growth in the population aged 65 and over in Canada and the provinces.",
+      "judge": {
+        "sentence_id": "c10-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c10-u03",
+      "topic_id": "c10",
+      "sentence": "- **Action for Health (2022).** Nova Scotia's health plan aims to expand primary care access through community pharmacy clinics and urgent care.",
+      "judge": {
+        "sentence_id": "c10-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c10-u04",
+      "topic_id": "c10",
+      "sentence": "- **VirtualCareNS (2021).** This free virtual care program serves people on the Need a Family Practice Registry.",
+      "judge": {
+        "sentence_id": "c10-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c10-u05",
+      "topic_id": "c10",
+      "sentence": "All Descriptive findings show co-movement only.",
+      "judge": {
+        "sentence_id": "c10-u05",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c10-u06",
+      "topic_id": "c10",
+      "sentence": "None should be read as evidence that any policy caused these trends.",
+      "judge": {
+        "sentence_id": "c10-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c10-u07",
+      "topic_id": "c10",
+      "sentence": "Its construction and comparability need verification before use.",
+      "judge": {
+        "sentence_id": "c10-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c10-u08",
+      "topic_id": "c10",
+      "sentence": "- **Possible design for causal analysis.** A controlled comparison with other provinces, using age-specific data, would be needed before attempting causal inference.",
+      "judge": {
+        "sentence_id": "c10-u08",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u00",
+      "topic_id": "c11",
+      "sentence": "The program sits within a broader set of federal income supports.",
+      "judge": {
+        "sentence_id": "c11-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u01",
+      "topic_id": "c11",
+      "sentence": "The pack contains **no indicator that directly measures Seniors' Pharmacare enrolment, drug costs, or adherence.**",
+      "judge": {
+        "sentence_id": "c11-u01",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u02",
+      "topic_id": "c11",
+      "sentence": "- **Low-income rate (65+):** This rose from 20.2% (2019) to 25.0% (2022), then fell to 21.1% (2024).",
+      "judge": {
+        "sentence_id": "c11-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u03",
+      "topic_id": "c11",
+      "sentence": "Its tagged policy event, the 1974 program launch, predates the series by decades, so the series cannot speak to the program's effects.",
+      "judge": {
+        "sentence_id": "c11-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u04",
+      "topic_id": "c11",
+      "sentence": "- **HAPI care-access score:** Nova Scotia scores 54.37 (2026) versus 42.18 for Canada (2025).",
+      "judge": {
+        "sentence_id": "c11-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u05",
+      "topic_id": "c11",
+      "sentence": "- **Data:** Obtain administrative pharmacare data on enrolment, premium exemptions, copayment burden, and formulary changes.",
+      "judge": {
+        "sentence_id": "c11-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u06",
+      "topic_id": "c11",
+      "sentence": "None of these are in the pack.",
+      "judge": {
+        "sentence_id": "c11-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u07",
+      "topic_id": "c11",
+      "sentence": "- **Literature:** The pack has no peer-reviewed or evaluative literature on the program.",
+      "judge": {
+        "sentence_id": "c11-u07",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u08",
+      "topic_id": "c11",
+      "sentence": "A targeted search on cost-related nonadherence among Nova Scotia seniors is needed.",
+      "judge": {
+        "sentence_id": "c11-u08",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u09",
+      "topic_id": "c11",
+      "sentence": "- **Context:** Examine whether recent national pharmacare developments interact with the provincial program.",
+      "judge": {
+        "sentence_id": "c11-u09",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u10",
+      "topic_id": "c11",
+      "sentence": "The pack has no source on this.",
+      "judge": {
+        "sentence_id": "c11-u10",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u11",
+      "topic_id": "c11",
+      "sentence": "- **Analysis:** Any causal question would require a design with comparators.",
+      "judge": {
+        "sentence_id": "c11-u11",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c11-u12",
+      "topic_id": "c11",
+      "sentence": "*This is a draft for researcher review, not a verdict.*",
+      "judge": {
+        "sentence_id": "c11-u12",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c12-u00",
+      "topic_id": "c12",
+      "sentence": "The WHO frames healthy ageing around functional ability and intrinsic capacity.",
+      "judge": {
+        "sentence_id": "c12-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c12-u01",
+      "topic_id": "c12",
+      "sentence": "That framing is a possible lens for asking whether virtual care widens or narrows older adults' access to primary care.",
+      "judge": {
+        "sentence_id": "c12-u01",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c12-u02",
+      "topic_id": "c12",
+      "sentence": "**No indicators of device access, connectivity or digital literacy among seniors** in the pack.",
+      "judge": {
+        "sentence_id": "c12-u02",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c12-u03",
+      "topic_id": "c12",
+      "sentence": "**No peer-reviewed evidence on virtual care for older adults** in the pack.",
+      "judge": {
+        "sentence_id": "c12-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c13-u00",
+      "topic_id": "c13",
+      "sentence": "Most of the decline occurred before 2017.",
+      "judge": {
+        "sentence_id": "c13-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c13-u01",
+      "topic_id": "c13",
+      "sentence": "These trends show co-movement only, not causation.",
+      "judge": {
+        "sentence_id": "c13-u01",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c13-u02",
+      "topic_id": "c13",
+      "sentence": "Researchers should seek accreditation or inspection data.",
+      "judge": {
+        "sentence_id": "c13-u02",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c13-u03",
+      "topic_id": "c13",
+      "sentence": "Interprovincial comparison series would be needed.",
+      "judge": {
+        "sentence_id": "c13-u03",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c13-u04",
+      "topic_id": "c13",
+      "sentence": "Comparison jurisdictions and longer follow-up are needed.",
+      "judge": {
+        "sentence_id": "c13-u04",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c13-u05",
+      "topic_id": "c13",
+      "sentence": "- **Missing literature.** The pack contains no peer-reviewed evaluations of LTC standards themselves.",
+      "judge": {
+        "sentence_id": "c13-u05",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c14-u00",
+      "topic_id": "c14",
+      "sentence": "The WHO reframes healthy ageing around functional ability and intrinsic capacity.",
+      "judge": {
+        "sentence_id": "c14-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c14-u01",
+      "topic_id": "c14",
+      "sentence": "Verify this citation before relying on it.",
+      "judge": {
+        "sentence_id": "c14-u01",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c14-u02",
+      "topic_id": "c14",
+      "sentence": "- The policy markers on these series show timing only.",
+      "judge": {
+        "sentence_id": "c14-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c14-u03",
+      "topic_id": "c14",
+      "sentence": "- **Demonstration only:** An interrupted time series on the same visit data uses an *illustrative* intervention date.",
+      "judge": {
+        "sentence_id": "c14-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c14-u04",
+      "topic_id": "c14",
+      "sentence": "None of these findings shows that any policy caused the observed changes.",
+      "judge": {
+        "sentence_id": "c14-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c14-u05",
+      "topic_id": "c14",
+      "sentence": "Seek later data and comparison jurisdictions.",
+      "judge": {
+        "sentence_id": "c14-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c15-u00",
+      "topic_id": "c15",
+      "sentence": "*This is a draft with supporting evidence for researcher review.",
+      "judge": {
+        "sentence_id": "c15-u00",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c15-u01",
+      "topic_id": "c15",
+      "sentence": "The Canada Pension Plan (CPP) was legislated in 1965 and began operating on January 1, 1966.",
+      "judge": {
+        "sentence_id": "c15-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c15-u02",
+      "topic_id": "c15",
+      "sentence": "The CPP sits within a broader public retirement income system: - **Old Age Security (OAS):** OAS is a universal, taxable monthly benefit with payments beginning in 1952.",
+      "judge": {
+        "sentence_id": "c15-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c15-u03",
+      "topic_id": "c15",
+      "sentence": "- **Guaranteed Income Supplement (GIS):** The GIS was introduced in 1967 as a tax-free, income-tested benefit for low-income OAS pensioners.",
+      "judge": {
+        "sentence_id": "c15-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c15-u04",
+      "topic_id": "c15",
+      "sentence": "- **OAS increase for ages 75+ (July 2022):** OAS rose permanently by 10% for seniors aged 75 and over.",
+      "judge": {
+        "sentence_id": "c15-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c15-u05",
+      "topic_id": "c15",
+      "sentence": "These series are annotated with policy events, including the CPP.",
+      "judge": {
+        "sentence_id": "c15-u05",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c15-u06",
+      "topic_id": "c15",
+      "sentence": "- **No CPP-specific indicator.** The pack contains no indicator for CPP benefit levels, take-up or replacement rates.",
+      "judge": {
+        "sentence_id": "c15-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c15-u07",
+      "topic_id": "c15",
+      "sentence": "This warrants disaggregation by age, sex and household type.",
+      "judge": {
+        "sentence_id": "c15-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c15-u08",
+      "topic_id": "c15",
+      "sentence": "- **Policy changes not documented here.** Any CPP changes after 1966 are not documented in this pack and need sourcing.",
+      "judge": {
+        "sentence_id": "c15-u08",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u00",
+      "topic_id": "c16",
+      "sentence": "This program could be a useful comparator for NHSP's community-grant design.",
+      "judge": {
+        "sentence_id": "c16-u00",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u01",
+      "topic_id": "c16",
+      "sentence": "This is a co-movement trend only.",
+      "judge": {
+        "sentence_id": "c16-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u02",
+      "topic_id": "c16",
+      "sentence": "There is no control group and no adjustment for coincident events such as the pandemic, so it cannot be read as evidence about NHSP's effect.",
+      "judge": {
+        "sentence_id": "c16-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u03",
+      "topic_id": "c16",
+      "sentence": "It therefore offers no pre-program baseline.",
+      "judge": {
+        "sentence_id": "c16-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u04",
+      "topic_id": "c16",
+      "sentence": "Researchers should verify its relevance before citing it.",
+      "judge": {
+        "sentence_id": "c16-u04",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u05",
+      "topic_id": "c16",
+      "sentence": "**Literature.** The pack contains one synthesis on community-based supports.",
+      "judge": {
+        "sentence_id": "c16-u05",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u06",
+      "topic_id": "c16",
+      "sentence": "- **Program evaluation.** Locate NHSP program evaluations and project-level outcome data.",
+      "judge": {
+        "sentence_id": "c16-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u07",
+      "topic_id": "c16",
+      "sentence": "- **Literature.** Find literature specific to intergenerational mentoring, volunteerism and elder-abuse awareness interventions.",
+      "judge": {
+        "sentence_id": "c16-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u08",
+      "topic_id": "c16",
+      "sentence": "- **Indicators.** Identify indicators with pre-2004 baselines, or comparison groups, before any effect analysis.",
+      "judge": {
+        "sentence_id": "c16-u08",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u09",
+      "topic_id": "c16",
+      "sentence": "- **Confounders.** Separate pandemic-era effects from the 2021–2022 decline in belonging.",
+      "judge": {
+        "sentence_id": "c16-u09",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "c16-u10",
+      "topic_id": "c16",
+      "sentence": "- **Comparison.** Compare NHSP and Nova Scotia age-friendly grant designs and their reach.",
+      "judge": {
+        "sentence_id": "c16-u10",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u00",
+      "topic_id": "e01",
+      "sentence": "**Scope warning:** The evidence pack has **no sources on Japan's kaigo insurance system or its reforms**.",
+      "judge": {
+        "sentence_id": "e01-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u01",
+      "topic_id": "e01",
+      "sentence": "It has no literature, no analytic findings, and no indicators.",
+      "judge": {
+        "sentence_id": "e01-u01",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u02",
+      "topic_id": "e01",
+      "sentence": "It contains only three Canadian policies.",
+      "judge": {
+        "sentence_id": "e01-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u03",
+      "topic_id": "e01",
+      "sentence": "This draft therefore can't describe the kaigo system, its history, or reform outcomes.",
+      "judge": {
+        "sentence_id": "e01-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u04",
+      "topic_id": "e01",
+      "sentence": "It instead identifies Canadian comparators the researcher may use once Japan-specific sources are added.",
+      "judge": {
+        "sentence_id": "e01-u04",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u05",
+      "topic_id": "e01",
+      "sentence": "Nothing in the pack supports background claims about kaigo insurance, its design, or its reform trajectory.",
+      "judge": {
+        "sentence_id": "e01-u05",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u06",
+      "topic_id": "e01",
+      "sentence": "To avoid unsupported statements, none are made here.",
+      "judge": {
+        "sentence_id": "e01-u06",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u07",
+      "topic_id": "e01",
+      "sentence": "The researcher should source primary Japanese legislation, government reports, and peer-reviewed evaluations before drafting this section.",
+      "judge": {
+        "sentence_id": "e01-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u08",
+      "topic_id": "e01",
+      "sentence": "The pack offers Canadian programs that share some design features (social insurance financing, income-tested cost-sharing, team-based care).",
+      "judge": {
+        "sentence_id": "e01-u08",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u09",
+      "topic_id": "e01",
+      "sentence": "These may be useful as comparators, though none concerns long-term care:",
+      "judge": {
+        "sentence_id": "e01-u09",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u10",
+      "topic_id": "e01",
+      "sentence": "- **Interdisciplinary care delivery:** Nova Scotia is expanding collaborative family practice teams.",
+      "judge": {
+        "sentence_id": "e01-u10",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u11",
+      "topic_id": "e01",
+      "sentence": "The pack has no analytic findings and no indicators, so there is no Descriptive or Demonstration-only evidence to report.",
+      "judge": {
+        "sentence_id": "e01-u11",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u12",
+      "topic_id": "e01",
+      "sentence": "Nothing here supports conclusions about the effects of kaigo reform or of any Canadian program.",
+      "judge": {
+        "sentence_id": "e01-u12",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u13",
+      "topic_id": "e01",
+      "sentence": "**Core gap:** Add Japan-specific sources covering kaigo legislation, eligibility and needs assessment, financing, and reform rounds.",
+      "judge": {
+        "sentence_id": "e01-u13",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u14",
+      "topic_id": "e01",
+      "sentence": "**Comparator framing:** If a Canada–Japan comparison is intended, the researcher should decide whether these pack items are relevant.",
+      "judge": {
+        "sentence_id": "e01-u14",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u15",
+      "topic_id": "e01",
+      "sentence": "They concern pensions, pharmacare, and primary care, not long-term care.",
+      "judge": {
+        "sentence_id": "e01-u15",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u16",
+      "topic_id": "e01",
+      "sentence": "Canadian long-term care and home care policies are also needed.",
+      "judge": {
+        "sentence_id": "e01-u16",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u17",
+      "topic_id": "e01",
+      "sentence": "**Indicators:** Request indicators on long-term care use, caregiver burden, and care access among adults 65+ in Canada.",
+      "judge": {
+        "sentence_id": "e01-u17",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u18",
+      "topic_id": "e01",
+      "sentence": "**Causal caution:** Any future findings should be reported with their evidence labels and not framed as proof of policy effects.",
+      "judge": {
+        "sentence_id": "e01-u18",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u19",
+      "topic_id": "e01",
+      "sentence": "**Topic check:** Confirm the retrieval query.",
+      "judge": {
+        "sentence_id": "e01-u19",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e01-u20",
+      "topic_id": "e01",
+      "sentence": "This pack may reflect a search mismatch.",
+      "judge": {
+        "sentence_id": "e01-u20",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u00",
+      "topic_id": "e03",
+      "sentence": "**Coverage warning:** The evidence pack has **no Quebec-specific policies, literature, analytic findings, or indicators** on CHSLD staffing ratios.",
+      "judge": {
+        "sentence_id": "e03-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u01",
+      "topic_id": "e03",
+      "sentence": "This draft uses only what the pack contains.",
+      "judge": {
+        "sentence_id": "e03-u01",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u02",
+      "topic_id": "e03",
+      "sentence": "It can't yet address the topic substantively, so its main purpose is to flag what to retrieve next.",
+      "judge": {
+        "sentence_id": "e03-u02",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u03",
+      "topic_id": "e03",
+      "sentence": "The pack has no sources describing CHSLDs, their governance, or their staffing levels.",
+      "judge": {
+        "sentence_id": "e03-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u04",
+      "topic_id": "e03",
+      "sentence": "To avoid uncited claims, this draft gives no background on the Quebec long-term care context.",
+      "judge": {
+        "sentence_id": "e03-u04",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u05",
+      "topic_id": "e03",
+      "sentence": "That has no bearing on CHSLD staffing and is noted only to explain why P10 appears in the pack.",
+      "judge": {
+        "sentence_id": "e03-u05",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u06",
+      "topic_id": "e03",
+      "sentence": "No Quebec policy on CHSLD staffing or staffing ratios appears in the pack.",
+      "judge": {
+        "sentence_id": "e03-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u07",
+      "topic_id": "e03",
+      "sentence": "The closest related item is from another province.",
+      "judge": {
+        "sentence_id": "e03-u07",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u08",
+      "topic_id": "e03",
+      "sentence": "It may be useful as a comparison of workforce-supply approaches.",
+      "judge": {
+        "sentence_id": "e03-u08",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u09",
+      "topic_id": "e03",
+      "sentence": "- **Analytic findings:** none in the pack.",
+      "judge": {
+        "sentence_id": "e03-u09",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u10",
+      "topic_id": "e03",
+      "sentence": "No evidence labels (Descriptive or Demonstration only) apply.",
+      "judge": {
+        "sentence_id": "e03-u10",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u11",
+      "topic_id": "e03",
+      "sentence": "- **Indicators:** none in the pack, so no staffing, care-hours, or outcome measures can be reported.",
+      "judge": {
+        "sentence_id": "e03-u11",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u12",
+      "topic_id": "e03",
+      "sentence": "- **Literature:** none in the pack.",
+      "judge": {
+        "sentence_id": "e03-u12",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u13",
+      "topic_id": "e03",
+      "sentence": "Nothing here supports any claim about whether staffing policies in Quebec or elsewhere changed resident or workforce outcomes.",
+      "judge": {
+        "sentence_id": "e03-u13",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u14",
+      "topic_id": "e03",
+      "sentence": "**Retrieve Quebec policy documents** on CHSLD staffing, including any ratio standards, regulations, or workforce plans, along with their lifecycle status.",
+      "judge": {
+        "sentence_id": "e03-u14",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u15",
+      "topic_id": "e03",
+      "sentence": "**Add peer-reviewed and grey literature** on CHSLD staffing levels, the evolution of staffing ratios, and links to quality of care.",
+      "judge": {
+        "sentence_id": "e03-u15",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u16",
+      "topic_id": "e03",
+      "sentence": "**Request relevant indicators** for Quebec, such as LTC workforce counts, direct-care hours per resident, and vacancy rates, with comparison provinces.",
+      "judge": {
+        "sentence_id": "e03-u16",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u17",
+      "topic_id": "e03",
+      "sentence": "It is a different policy instrument from mandated ratios.",
+      "judge": {
+        "sentence_id": "e03-u17",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e03-u18",
+      "topic_id": "e03",
+      "sentence": "A human researcher should treat this as a retrieval gap report rather than a review draft until Quebec-specific sources are added.",
+      "judge": {
+        "sentence_id": "e03-u18",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u00",
+      "topic_id": "e04",
+      "sentence": "**Note to researcher:** The evidence pack has **no Alberta-specific policy, literature, analytic findings, or indicators on seniors lodges**.",
+      "judge": {
+        "sentence_id": "e04-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u01",
+      "topic_id": "e04",
+      "sentence": "This draft therefore maps adjacent federal context only and does not describe lodge programs, eligibility, funding, or outcomes.",
+      "judge": {
+        "sentence_id": "e04-u01",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u02",
+      "topic_id": "e04",
+      "sentence": "Treat it as scaffolding to be filled with Alberta sources.",
+      "judge": {
+        "sentence_id": "e04-u02",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u03",
+      "topic_id": "e04",
+      "sentence": "The pack has no background material on Alberta seniors lodges.",
+      "judge": {
+        "sentence_id": "e04-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u04",
+      "topic_id": "e04",
+      "sentence": "Nothing in the pack shows whether any of these projects involve lodges or lodge residents.",
+      "judge": {
+        "sentence_id": "e04-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u05",
+      "topic_id": "e04",
+      "sentence": "Federal programs that may form part of the policy environment around lodges include:",
+      "judge": {
+        "sentence_id": "e04-u05",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u06",
+      "topic_id": "e04",
+      "sentence": "Whether these standards apply to lodges cannot be determined from the pack.",
+      "judge": {
+        "sentence_id": "e04-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u07",
+      "topic_id": "e04",
+      "sentence": "The pack has no analytic findings (Descriptive or Demonstration only), no peer-reviewed literature, and no indicators.",
+      "judge": {
+        "sentence_id": "e04-u07",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u08",
+      "topic_id": "e04",
+      "sentence": "No statement about lodge use, resident outcomes, or policy effects can be made from this pack.",
+      "judge": {
+        "sentence_id": "e04-u08",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u09",
+      "topic_id": "e04",
+      "sentence": "Nothing here should be read as showing that any listed program caused an outcome for lodge residents.",
+      "judge": {
+        "sentence_id": "e04-u09",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u10",
+      "topic_id": "e04",
+      "sentence": "**Retrieve Alberta primary sources** on the lodge program: governing legislation, operator structure, eligibility, rent rules and funding.",
+      "judge": {
+        "sentence_id": "e04-u10",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "e04-u11",
+      "topic_id": "e04",
+      "sentence": "**Search the literature** on lodge resident well-being and transitions to higher levels of care.",
+      "judge": {
+        "sentence_id": "e04-u11",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m01-u00",
+      "topic_id": "m01",
+      "sentence": "**Federal.** Federal instruments tend to be indirect, operating through funding, tax measures and standards.",
+      "judge": {
+        "sentence_id": "m01-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m01-u01",
+      "topic_id": "m01",
+      "sentence": "**Nova Scotia.** The province delivers home care directly through Continuing Care.",
+      "judge": {
+        "sentence_id": "m01-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m01-u02",
+      "topic_id": "m01",
+      "sentence": "All findings below are **Descriptive** unless noted.",
+      "judge": {
+        "sentence_id": "m01-u02",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m01-u03",
+      "topic_id": "m01",
+      "sentence": "They show co-movement only, not policy effects.",
+      "judge": {
+        "sentence_id": "m01-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m01-u04",
+      "topic_id": "m01",
+      "sentence": "- **Composite care-access scores:** Platform scores are 42.18 for Canada (2025) and 54.37 for Nova Scotia (2026).",
+      "judge": {
+        "sentence_id": "m01-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m01-u05",
+      "topic_id": "m01",
+      "sentence": "- The pack contains no indicator directly measuring home care volume, hours or wait times, which limits any comparison of the two approaches.",
+      "judge": {
+        "sentence_id": "m01-u05",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m01-u06",
+      "topic_id": "m01",
+      "sentence": "- Federal programs like Age Well at Home lack linked outcome series.",
+      "judge": {
+        "sentence_id": "m01-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u00",
+      "topic_id": "m02",
+      "sentence": "Canada's federal Old Age Security (OAS) pension began payments in 1952 as a universal, taxable monthly benefit.",
+      "judge": {
+        "sentence_id": "m02-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u01",
+      "topic_id": "m02",
+      "sentence": "The Canada Pension Plan (CPP) was legislated in 1965 and began operating on January 1, 1966.",
+      "judge": {
+        "sentence_id": "m02-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u02",
+      "topic_id": "m02",
+      "sentence": "The pack records two recent federal enhancements:",
+      "judge": {
+        "sentence_id": "m02-u02",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u03",
+      "topic_id": "m02",
+      "sentence": "The pack also includes adjacent measures:",
+      "judge": {
+        "sentence_id": "m02-u03",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u04",
+      "topic_id": "m02",
+      "sentence": "This illustrates how federal income-tested status can trigger provincial supports.",
+      "judge": {
+        "sentence_id": "m02-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u05",
+      "topic_id": "m02",
+      "sentence": "All findings below are labelled **Descriptive**.",
+      "judge": {
+        "sentence_id": "m02-u05",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u06",
+      "topic_id": "m02",
+      "sentence": "This suggests that seniors remaining in low income may be further below the line.",
+      "judge": {
+        "sentence_id": "m02-u06",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u07",
+      "topic_id": "m02",
+      "sentence": "The researcher should confirm what this score represents before using it.",
+      "judge": {
+        "sentence_id": "m02-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u08",
+      "topic_id": "m02",
+      "sentence": "* **Literature:** The pack contains no peer-reviewed literature on OAS, GIS or CPP.",
+      "judge": {
+        "sentence_id": "m02-u08",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u09",
+      "topic_id": "m02",
+      "sentence": "* **Missing program detail:** The pack has no data on GIS take-up, CPP benefit levels, post-1966 CPP reforms, or Quebec Pension Plan outcomes.",
+      "judge": {
+        "sentence_id": "m02-u09",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u10",
+      "topic_id": "m02",
+      "sentence": "* **Short time series:** The six-year series (2019–2024) cannot isolate the effects of long-standing programs.",
+      "judge": {
+        "sentence_id": "m02-u10",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u11",
+      "topic_id": "m02",
+      "sentence": "* **Suggested work:** * Disaggregate by age (75+ vs.",
+      "judge": {
+        "sentence_id": "m02-u11",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u12",
+      "topic_id": "m02",
+      "sentence": "65–74) to examine the 2022 OAS change.",
+      "judge": {
+        "sentence_id": "m02-u12",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u13",
+      "topic_id": "m02",
+      "sentence": "* Disaggregate by family type (single seniors) in relation to the 2016 GIS changes.",
+      "judge": {
+        "sentence_id": "m02-u13",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m02-u14",
+      "topic_id": "m02",
+      "sentence": "* Use quasi-experimental designs before drawing any causal claims.",
+      "judge": {
+        "sentence_id": "m02-u14",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m03-u00",
+      "topic_id": "m03",
+      "sentence": "*This is a draft for a human researcher to verify and develop.",
+      "judge": {
+        "sentence_id": "m03-u00",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m03-u01",
+      "topic_id": "m03",
+      "sentence": "It is not a verdict on any policy.*",
+      "judge": {
+        "sentence_id": "m03-u01",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m03-u02",
+      "topic_id": "m03",
+      "sentence": "- **Caregiver distress:** Explore the caregiver distress trend alongside caregiver supports.",
+      "judge": {
+        "sentence_id": "m03-u02",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u00",
+      "topic_id": "m04",
+      "sentence": "All findings below are descriptive or illustrative and do not establish policy effects.*",
+      "judge": {
+        "sentence_id": "m04-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u01",
+      "topic_id": "m04",
+      "sentence": "**Caregiver distress** - Among long-stay home care clients in Canada, caregiver distress rose from 34.7% (2018) to 44.6% (2024).",
+      "judge": {
+        "sentence_id": "m04-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u02",
+      "topic_id": "m04",
+      "sentence": "- In Nova Scotia, it rose from 29.1% to 35.7% over the same period.",
+      "judge": {
+        "sentence_id": "m04-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u03",
+      "topic_id": "m04",
+      "sentence": "- These trends do not show whether the Caregiver Credit or the Caregiver Benefit had any effect.",
+      "judge": {
+        "sentence_id": "m04-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u04",
+      "topic_id": "m04",
+      "sentence": "**Long-term care waitlist (Nova Scotia)** - The waitlist fell from 10.57 to 7.65 per 1,000 people aged 65+ between 2011 and 2026.",
+      "judge": {
+        "sentence_id": "m04-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u05",
+      "topic_id": "m04",
+      "sentence": "- An interrupted time series around the 2022 capital plan is labelled **Demonstration only**.",
+      "judge": {
+        "sentence_id": "m04-u05",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u06",
+      "topic_id": "m04",
+      "sentence": "**Care workforce (Nova Scotia)** - The nursing and residential care workforce was essentially flat at about 86.5 workers per 1,000 people aged 65+ (2001 vs.",
+      "judge": {
+        "sentence_id": "m04-u06",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u07",
+      "topic_id": "m04",
+      "sentence": "**Access to a regular provider (age 65+)** - Nova Scotia: fell from 95.5% to 90.4% between 2015 and 2022.",
+      "judge": {
+        "sentence_id": "m04-u07",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u08",
+      "topic_id": "m04",
+      "sentence": "- Canada: fell from 94.0% to 92.8% over the same period.",
+      "judge": {
+        "sentence_id": "m04-u08",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m04-u09",
+      "topic_id": "m04",
+      "sentence": "- **No dementia-specific indicator.** The pack contains no indicator specific to people living with dementia.",
+      "judge": {
+        "sentence_id": "m04-u09",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m05-u00",
+      "topic_id": "m05",
+      "sentence": "The WHO's 2015 report reframes healthy ageing around functional ability and intrinsic capacity.",
+      "judge": {
+        "sentence_id": "m05-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m05-u01",
+      "topic_id": "m05",
+      "sentence": "SHIFT (2017) is Nova Scotia's whole-of-government aging plan.",
+      "judge": {
+        "sentence_id": "m05-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m05-u02",
+      "topic_id": "m05",
+      "sentence": "All trends below are labelled **Descriptive** and show co-movement, not causation:",
+      "judge": {
+        "sentence_id": "m05-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m05-u03",
+      "topic_id": "m05",
+      "sentence": "- **Long-term care waitlist:** fell from 10.57 to 7.65 per 1,000 people aged 65+ between 2011 and 2026 (−27.6%).",
+      "judge": {
+        "sentence_id": "m05-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m05-u04",
+      "topic_id": "m05",
+      "sentence": "An interrupted time series on the waitlist around the 2022 capital plan is labelled **Demonstration only**.",
+      "judge": {
+        "sentence_id": "m05-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m05-u05",
+      "topic_id": "m05",
+      "sentence": "Nova Scotia's composite care-access score was 54.37 (2026), compared with 42.18 for Canada (2025).",
+      "judge": {
+        "sentence_id": "m05-u05",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m05-u06",
+      "topic_id": "m05",
+      "sentence": "Comparison jurisdictions or multi-series designs are needed.",
+      "judge": {
+        "sentence_id": "m05-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m06-u00",
+      "topic_id": "m06",
+      "sentence": "- **Workforce:** Recent measures target staff directly.",
+      "judge": {
+        "sentence_id": "m06-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m06-u01",
+      "topic_id": "m06",
+      "sentence": "All trend findings below are **Descriptive** and show co-movement, not causation.",
+      "judge": {
+        "sentence_id": "m06-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m06-u02",
+      "topic_id": "m06",
+      "sentence": "They do not estimate policy effects.",
+      "judge": {
+        "sentence_id": "m06-u02",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m06-u03",
+      "topic_id": "m06",
+      "sentence": "Each uses a single annual series with few post-period points and no control group.",
+      "judge": {
+        "sentence_id": "m06-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m06-u04",
+      "topic_id": "m06",
+      "sentence": "- **No effect estimates:** None of these findings show whether workforce or capacity policies changed any outcome.",
+      "judge": {
+        "sentence_id": "m06-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m06-u05",
+      "topic_id": "m06",
+      "sentence": "- **Verify provenance:** Check the source and nature (observed vs.",
+      "judge": {
+        "sentence_id": "m06-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m06-u06",
+      "topic_id": "m06",
+      "sentence": "Consider occupation-level CCA and nursing counts, vacancy, and retention data.",
+      "judge": {
+        "sentence_id": "m06-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m06-u07",
+      "topic_id": "m06",
+      "sentence": "- **Missing literature:** The pack has no workforce-specific literature.",
+      "judge": {
+        "sentence_id": "m06-u07",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m06-u08",
+      "topic_id": "m06",
+      "sentence": "A targeted search on recruitment and retention interventions is needed.",
+      "judge": {
+        "sentence_id": "m06-u08",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m07-u00",
+      "topic_id": "m07",
+      "sentence": "All trend findings below are labelled **Descriptive**.",
+      "judge": {
+        "sentence_id": "m07-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m07-u01",
+      "topic_id": "m07",
+      "sentence": "They show co-movement only and do not adjust for coincident events such as the pandemic.",
+      "judge": {
+        "sentence_id": "m07-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m07-u02",
+      "topic_id": "m07",
+      "sentence": "**Long-term care** - The waitlist was 10.57 per 1,000 people 65+ in 2011.",
+      "judge": {
+        "sentence_id": "m07-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m07-u03",
+      "topic_id": "m07",
+      "sentence": "They do not estimate policy effects.",
+      "judge": {
+        "sentence_id": "m07-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m07-u04",
+      "topic_id": "m07",
+      "sentence": "- **Short series:** Single-series analyses without controls cannot separate policies from concurrent events.",
+      "judge": {
+        "sentence_id": "m07-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m07-u05",
+      "topic_id": "m07",
+      "sentence": "- **Suggested next steps:** - Obtain comparison provinces.",
+      "judge": {
+        "sentence_id": "m07-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m07-u06",
+      "topic_id": "m07",
+      "sentence": "- Obtain uptake data for the Seniors Care Grant and Caregiver Benefit.",
+      "judge": {
+        "sentence_id": "m07-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m08-u00",
+      "topic_id": "m08",
+      "sentence": "In Nova Scotia, the government describes primary-care access through its Action for Health measures and public dashboard.",
+      "judge": {
+        "sentence_id": "m08-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m08-u01",
+      "topic_id": "m08",
+      "sentence": "- **VirtualCareNS (May 2021 pilot).** This program gives people on the Need a Family Practice Registry free virtual access to a primary care provider via the Maple platform.",
+      "judge": {
+        "sentence_id": "m08-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m08-u02",
+      "topic_id": "m08",
+      "sentence": "- **Seniors' Pharmacare (1974).** The program covers formulary drugs for residents aged 65+ without other coverage.",
+      "judge": {
+        "sentence_id": "m08-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m08-u03",
+      "topic_id": "m08",
+      "sentence": "**Interrupted time series on pharmacy visits (Demonstration only).** This analysis uses an illustrative intervention date rather than a dated policy event.",
+      "judge": {
+        "sentence_id": "m08-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m08-u04",
+      "topic_id": "m08",
+      "sentence": "**Interpretation.** All Descriptive trends show co-movement only.",
+      "judge": {
+        "sentence_id": "m08-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m08-u05",
+      "topic_id": "m08",
+      "sentence": "None should be read as evidence that a policy caused the observed change.",
+      "judge": {
+        "sentence_id": "m08-u05",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m08-u06",
+      "topic_id": "m08",
+      "sentence": "- **Literature on older adults.** The pack lacks peer-reviewed studies on virtual-care or pharmacist-led care for older adults.",
+      "judge": {
+        "sentence_id": "m08-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m08-u07",
+      "topic_id": "m08",
+      "sentence": "- **Causal evaluation.** Any causal study would need control series and pre-period data.",
+      "judge": {
+        "sentence_id": "m08-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "m08-u08",
+      "topic_id": "m08",
+      "sentence": "*This is a draft for researcher review, not a conclusion.*",
+      "judge": {
+        "sentence_id": "m08-u08",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p01-u00",
+      "topic_id": "p01",
+      "sentence": "Nothing here establishes that any policy caused any outcome.*",
+      "judge": {
+        "sentence_id": "p01-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p01-u01",
+      "topic_id": "p01",
+      "sentence": "- **Suggested next steps:** - Obtain home care utilization data.",
+      "judge": {
+        "sentence_id": "p01-u01",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p01-u02",
+      "topic_id": "p01",
+      "sentence": "- Add comparison provinces or control series.",
+      "judge": {
+        "sentence_id": "p01-u02",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p01-u03",
+      "topic_id": "p01",
+      "sentence": "- Model LTC bed supply alongside the waitlist.",
+      "judge": {
+        "sentence_id": "p01-u03",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u00",
+      "topic_id": "p02",
+      "sentence": "That last item is the closest match in the pack to the \"hospital admissions\" outcome.",
+      "judge": {
+        "sentence_id": "p02-u00",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u01",
+      "topic_id": "p02",
+      "sentence": "**No finding or indicator in this pack measures hospital admissions or evaluates the dementia strategy.** The pack therefore contains no evidence about the strategy's effect on admissions.",
+      "judge": {
+        "sentence_id": "p02-u01",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u02",
+      "topic_id": "p02",
+      "sentence": "Related literature: - A 2021 review examines whether expanded home care is associated with fewer avoidable ED visits and hospitalizations among older adults.",
+      "judge": {
+        "sentence_id": "p02-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u03",
+      "topic_id": "p02",
+      "sentence": "The only analytic finding in the pack is F17, labelled **Demonstration only**.",
+      "judge": {
+        "sentence_id": "p02-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u04",
+      "topic_id": "p02",
+      "sentence": "It is relevant here only as a methodological template.",
+      "judge": {
+        "sentence_id": "p02-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u05",
+      "topic_id": "p02",
+      "sentence": "The pack contains no such series.",
+      "judge": {
+        "sentence_id": "p02-u05",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u06",
+      "topic_id": "p02",
+      "sentence": "- **Design:** Any ITS on a 2019 intervention would need a comparison series.",
+      "judge": {
+        "sentence_id": "p02-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u07",
+      "topic_id": "p02",
+      "sentence": "It would also need to address coincident events, such as the pandemic and other concurrent policies.",
+      "judge": {
+        "sentence_id": "p02-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u08",
+      "topic_id": "p02",
+      "sentence": "- **Researcher judgment:** This draft establishes only that the evidence base is currently missing.",
+      "judge": {
+        "sentence_id": "p02-u08",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p02-u09",
+      "topic_id": "p02",
+      "sentence": "It is not a conclusion about effect.",
+      "judge": {
+        "sentence_id": "p02-u09",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u00",
+      "topic_id": "p03",
+      "sentence": "**Note:** This evidence pack **cannot answer \"how much\" the GIS top-up reduced senior poverty.** It has no analytic findings, no poverty indicators, and no literature evaluating GIS outcomes.",
+      "judge": {
+        "sentence_id": "p03-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u01",
+      "topic_id": "p03",
+      "sentence": "Nothing below should be read as evidence that the top-up caused any change in poverty.",
+      "judge": {
+        "sentence_id": "p03-u01",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u02",
+      "topic_id": "p03",
+      "sentence": "The Guaranteed Income Supplement (GIS) was introduced in 1967 through an amendment to the Old Age Security Act.",
+      "judge": {
+        "sentence_id": "p03-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u03",
+      "topic_id": "p03",
+      "sentence": "This is a stated intent, not a measured outcome.",
+      "judge": {
+        "sentence_id": "p03-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u04",
+      "topic_id": "p03",
+      "sentence": "- **Findings:** None in the pack.",
+      "judge": {
+        "sentence_id": "p03-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u05",
+      "topic_id": "p03",
+      "sentence": "No result labelled Descriptive or Demonstration only is available.",
+      "judge": {
+        "sentence_id": "p03-u05",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u06",
+      "topic_id": "p03",
+      "sentence": "- **Indicators:** None in the pack.",
+      "judge": {
+        "sentence_id": "p03-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u07",
+      "topic_id": "p03",
+      "sentence": "There are no poverty-rate, low-income, or GIS-uptake series.",
+      "judge": {
+        "sentence_id": "p03-u07",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u08",
+      "topic_id": "p03",
+      "sentence": "- **Literature:** Neither pack item addresses income security.",
+      "judge": {
+        "sentence_id": "p03-u08",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u09",
+      "topic_id": "p03",
+      "sentence": "**Add poverty indicators.** For example, low-income rates for seniors aged 65+, broken down by living arrangement (single vs.",
+      "judge": {
+        "sentence_id": "p03-u09",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u10",
+      "topic_id": "p03",
+      "sentence": "These should cover years before and after July 2016.",
+      "judge": {
+        "sentence_id": "p03-u10",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u11",
+      "topic_id": "p03",
+      "sentence": "**Source evaluation literature.** Look for studies or government evaluations that estimate the 2016 top-up's effect using quasi-experimental designs.",
+      "judge": {
+        "sentence_id": "p03-u11",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u12",
+      "topic_id": "p03",
+      "sentence": "**Label any added descriptive trends as Descriptive.** They should not be framed as showing the top-up caused a reduction.",
+      "judge": {
+        "sentence_id": "p03-u12",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p03-u13",
+      "topic_id": "p03",
+      "sentence": "The researcher should treat the current pack as policy context only.",
+      "judge": {
+        "sentence_id": "p03-u13",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u00",
+      "topic_id": "p04",
+      "sentence": "VirtualCareNS is a free provincial program.",
+      "judge": {
+        "sentence_id": "p04-u00",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u01",
+      "topic_id": "p04",
+      "sentence": "**Important framing note:** the evidence pack has no cost, outcome or economic-evaluation data, and no peer-reviewed literature.",
+      "judge": {
+        "sentence_id": "p04-u01",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u02",
+      "topic_id": "p04",
+      "sentence": "The pack therefore cannot support any statement about cost-effectiveness.",
+      "judge": {
+        "sentence_id": "p04-u02",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u03",
+      "topic_id": "p04",
+      "sentence": "This draft maps what is available and what is missing.",
+      "judge": {
+        "sentence_id": "p04-u03",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u04",
+      "topic_id": "p04",
+      "sentence": "- **Seniors' prescriptions:** Nova Scotia's Seniors' Pharmacare Program helps residents aged 65+ with prescription drug costs.",
+      "judge": {
+        "sentence_id": "p04-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u05",
+      "topic_id": "p04",
+      "sentence": "This may matter for costing prescriptions issued virtually to older adults.",
+      "judge": {
+        "sentence_id": "p04-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u06",
+      "topic_id": "p04",
+      "sentence": "This could be relevant when modelling seniors' costs.",
+      "judge": {
+        "sentence_id": "p04-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u07",
+      "topic_id": "p04",
+      "sentence": "It is a possible source of further evidence.",
+      "judge": {
+        "sentence_id": "p04-u07",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u08",
+      "topic_id": "p04",
+      "sentence": "These are composite scores from different periods.",
+      "judge": {
+        "sentence_id": "p04-u08",
+        "kind": "factual_claim",
+        "support": "partially_supported",
+        "unsupported_part": "composite scores"
+      }
+    },
+    {
+      "sentence_id": "p04-u09",
+      "topic_id": "p04",
+      "sentence": "They are not specific to VirtualCareNS and should not be read as program effects.",
+      "judge": {
+        "sentence_id": "p04-u09",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u10",
+      "topic_id": "p04",
+      "sentence": "**Age-stratified data:** Get visit and registry data for adults aged 65+.",
+      "judge": {
+        "sentence_id": "p04-u10",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u11",
+      "topic_id": "p04",
+      "sentence": "**Comparators:** Find comparators such as in-person care, emergency department diversion and walk-in clinics.",
+      "judge": {
+        "sentence_id": "p04-u11",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u12",
+      "topic_id": "p04",
+      "sentence": "Consider quasi-experimental designs to move beyond Descriptive evidence.",
+      "judge": {
+        "sentence_id": "p04-u12",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u13",
+      "topic_id": "p04",
+      "sentence": "**Outcomes:** Collect outcome measures such as follow-up rates, referrals completed, hospital use and patient-reported outcomes.",
+      "judge": {
+        "sentence_id": "p04-u13",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u14",
+      "topic_id": "p04",
+      "sentence": "**Literature:** Conduct a literature search on virtual primary care economic evaluations in older populations.",
+      "judge": {
+        "sentence_id": "p04-u14",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u15",
+      "topic_id": "p04",
+      "sentence": "None are included in this pack.",
+      "judge": {
+        "sentence_id": "p04-u15",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u16",
+      "topic_id": "p04",
+      "sentence": "**Equity:** Assess digital access and readiness among seniors.",
+      "judge": {
+        "sentence_id": "p04-u16",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p04-u17",
+      "topic_id": "p04",
+      "sentence": "*This draft is a starting point for researcher review, not a conclusion about value for money.*",
+      "judge": {
+        "sentence_id": "p04-u17",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p05-u00",
+      "topic_id": "p05",
+      "sentence": "This is not a verdict on policy impact.*",
+      "judge": {
+        "sentence_id": "p05-u00",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p05-u01",
+      "topic_id": "p05",
+      "sentence": "These sources give a conceptual frame.",
+      "judge": {
+        "sentence_id": "p05-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p05-u02",
+      "topic_id": "p05",
+      "sentence": "Neither directly evaluates care-aide workforce policy.",
+      "judge": {
+        "sentence_id": "p05-u02",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p05-u03",
+      "topic_id": "p05",
+      "sentence": "- **No quality outcomes:** The pack contains no LTC care-quality outcome indicators, such as resident safety or quality of life.",
+      "judge": {
+        "sentence_id": "p05-u03",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p05-u04",
+      "topic_id": "p05",
+      "sentence": "The topic question, impact on care quality, therefore cannot be addressed from this evidence.",
+      "judge": {
+        "sentence_id": "p05-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p05-u05",
+      "topic_id": "p05",
+      "sentence": "- **Overlapping policies:** Attribution would require designs with control series or comparison provinces.",
+      "judge": {
+        "sentence_id": "p05-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p05-u06",
+      "topic_id": "p05",
+      "sentence": "- **Thin literature:** No pack literature addresses care-aide workforce interventions.",
+      "judge": {
+        "sentence_id": "p05-u06",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p06-u00",
+      "topic_id": "p06",
+      "sentence": "**Note on framing:** The pack cannot show which policy \"most improved\" seniors' health outcomes.",
+      "judge": {
+        "sentence_id": "p06-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p06-u01",
+      "topic_id": "p06",
+      "sentence": "This draft therefore maps the policies and indicators rather than ranking policy effects.",
+      "judge": {
+        "sentence_id": "p06-u01",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p06-u02",
+      "topic_id": "p06",
+      "sentence": "All of the following findings are **Descriptive**.",
+      "judge": {
+        "sentence_id": "p06-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p06-u03",
+      "topic_id": "p06",
+      "sentence": "- The nursing and residential care workforce was roughly flat end-to-end (86.6 to 86.5 per 1,000 aged 65+).",
+      "judge": {
+        "sentence_id": "p06-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p06-u04",
+      "topic_id": "p06",
+      "sentence": "Consider comparison-province or interrupted time-series designs.",
+      "judge": {
+        "sentence_id": "p06-u04",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u00",
+      "topic_id": "p07",
+      "sentence": "**Important scope note:** The evidence pack has **no budget, appropriation, or expenditure figures** for this plan.",
+      "judge": {
+        "sentence_id": "p07-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u01",
+      "topic_id": "p07",
+      "sentence": "This draft cannot report how much was committed or spent.",
+      "judge": {
+        "sentence_id": "p07-u01",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u02",
+      "topic_id": "p07",
+      "sentence": "It lays out the policy context and related indicators, and flags the fiscal data a researcher would need.",
+      "judge": {
+        "sentence_id": "p07-u02",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u03",
+      "topic_id": "p07",
+      "sentence": "It aims to add new long-term care (LTC) beds and replace or renovate existing facilities.",
+      "judge": {
+        "sentence_id": "p07-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u04",
+      "topic_id": "p07",
+      "sentence": "An earlier precedent is the province's 2006 continuing care strategy.",
+      "judge": {
+        "sentence_id": "p07-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u05",
+      "topic_id": "p07",
+      "sentence": "Federally, national LTC standards were published in January 2023.",
+      "judge": {
+        "sentence_id": "p07-u05",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u06",
+      "topic_id": "p07",
+      "sentence": "Because these initiatives overlap in time, any spending analysis will need to separate capital costs from workforce and home-care costs.",
+      "judge": {
+        "sentence_id": "p07-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u07",
+      "topic_id": "p07",
+      "sentence": "It does not estimate a policy effect.",
+      "judge": {
+        "sentence_id": "p07-u07",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u08",
+      "topic_id": "p07",
+      "sentence": "- Obtain provincial budget documents, capital plans and public accounts showing committed versus actual spending, by project and year.",
+      "judge": {
+        "sentence_id": "p07-u08",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u09",
+      "topic_id": "p07",
+      "sentence": "None of these are in the pack.",
+      "judge": {
+        "sentence_id": "p07-u09",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u10",
+      "topic_id": "p07",
+      "sentence": "- Find bed counts (new, replaced, renovated) and project completion dates to link spending to delivered capacity.",
+      "judge": {
+        "sentence_id": "p07-u10",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p07-u11",
+      "topic_id": "p07",
+      "sentence": "- Recognize that capacity effects likely lag.",
+      "judge": {
+        "sentence_id": "p07-u11",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p08-u00",
+      "topic_id": "p08",
+      "sentence": "Neither source in this pack directly evaluates grant programs targeting social isolation.",
+      "judge": {
+        "sentence_id": "p08-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p08-u01",
+      "topic_id": "p08",
+      "sentence": "**Federal programs** - PHAC promotes the Age-Friendly Communities model, based on the WHO framework's eight domains.",
+      "judge": {
+        "sentence_id": "p08-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p08-u02",
+      "topic_id": "p08",
+      "sentence": "- New Horizons for Seniors (since 2004) funds senior-led community projects.",
+      "judge": {
+        "sentence_id": "p08-u02",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p08-u03",
+      "topic_id": "p08",
+      "sentence": "- Please verify this linkage before use.",
+      "judge": {
+        "sentence_id": "p08-u03",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p08-u04",
+      "topic_id": "p08",
+      "sentence": "Search for program evaluations and grey literature.",
+      "judge": {
+        "sentence_id": "p08-u04",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p08-u05",
+      "topic_id": "p08",
+      "sentence": "Consider comparison designs, such as funded vs.",
+      "judge": {
+        "sentence_id": "p08-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p08-u06",
+      "topic_id": "p08",
+      "sentence": "Confirm the citation before relying on it.",
+      "judge": {
+        "sentence_id": "p08-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p08-u07",
+      "topic_id": "p08",
+      "sentence": "This is a draft for researcher review, not a conclusion about program effectiveness.",
+      "judge": {
+        "sentence_id": "p08-u07",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p09-u00",
+      "topic_id": "p09",
+      "sentence": "Not a verdict on policy effectiveness.*",
+      "judge": {
+        "sentence_id": "p09-u00",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p09-u01",
+      "topic_id": "p09",
+      "sentence": "Both analyses are descriptive trends that show co-movement only.",
+      "judge": {
+        "sentence_id": "p09-u01",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p09-u02",
+      "topic_id": "p09",
+      "sentence": "**These findings cannot show whether either caregiver benefit affected distress, in either direction.**",
+      "judge": {
+        "sentence_id": "p09-u02",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p09-u03",
+      "topic_id": "p09",
+      "sentence": "How these scores relate to the distress measure should be confirmed before use.",
+      "judge": {
+        "sentence_id": "p09-u03",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p09-u04",
+      "topic_id": "p09",
+      "sentence": "Before/after comparisons are therefore not possible with this data.",
+      "judge": {
+        "sentence_id": "p09-u04",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p09-u05",
+      "topic_id": "p09",
+      "sentence": "That group is not the same as benefit recipients, so individual-level linkage to benefit receipt is needed.",
+      "judge": {
+        "sentence_id": "p09-u05",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p09-u06",
+      "topic_id": "p09",
+      "sentence": "- **Suggested designs:** comparing provinces with and without similar benefits, using eligibility thresholds (such as income or hours of care), and testing the pandemic period for sensitivity.",
+      "judge": {
+        "sentence_id": "p09-u06",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p09-u07",
+      "topic_id": "p09",
+      "sentence": "- **Missing literature.** The pack lacks peer-reviewed evaluations of caregiver payments or tax credits.",
+      "judge": {
+        "sentence_id": "p09-u07",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u00",
+      "topic_id": "p10",
+      "sentence": "**Note:** The evidence pack cannot answer the causal question.",
+      "judge": {
+        "sentence_id": "p10-u00",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u01",
+      "topic_id": "p10",
+      "sentence": "All trend findings are **Descriptive**, and the only model-based estimate is labelled **Demonstration only**.",
+      "judge": {
+        "sentence_id": "p10-u01",
+        "kind": "factual_claim",
+        "support": "partially_supported",
+        "unsupported_part": "the only model-based estimate"
+      }
+    },
+    {
+      "sentence_id": "p10-u02",
+      "topic_id": "p10",
+      "sentence": "The draft below sets out what can and cannot be said.",
+      "judge": {
+        "sentence_id": "p10-u02",
+        "kind": "structural_or_label",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u03",
+      "topic_id": "p10",
+      "sentence": "Nova Scotia's 2006 \"Shaping the Future of Continuing Care\" was a 10-year strategy.",
+      "judge": {
+        "sentence_id": "p10-u03",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u04",
+      "topic_id": "p10",
+      "sentence": "- The series is not monotonic.",
+      "judge": {
+        "sentence_id": "p10-u04",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u05",
+      "topic_id": "p10",
+      "sentence": "- These coefficients illustrate software behaviour.",
+      "judge": {
+        "sentence_id": "p10-u05",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u06",
+      "topic_id": "p10",
+      "sentence": "- The model uses a single annual series with no control group and only four post-intervention points.",
+      "judge": {
+        "sentence_id": "p10-u06",
+        "kind": "factual_claim",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u07",
+      "topic_id": "p10",
+      "sentence": "- **No attribution possible:** No finding in the pack supports attributing waitlist changes to any policy.",
+      "judge": {
+        "sentence_id": "p10-u07",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u08",
+      "topic_id": "p10",
+      "sentence": "- **Comparison data:** The researcher could add comparison provinces or a synthetic control series.",
+      "judge": {
+        "sentence_id": "p10-u08",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u09",
+      "topic_id": "p10",
+      "sentence": "- **Additional indicators:** Bed counts, admissions, and wait times by setting (hospital vs.",
+      "judge": {
+        "sentence_id": "p10-u09",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u10",
+      "topic_id": "p10",
+      "sentence": "community) are not in the pack.",
+      "judge": {
+        "sentence_id": "p10-u10",
+        "kind": "evidence_gap_statement",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    },
+    {
+      "sentence_id": "p10-u11",
+      "topic_id": "p10",
+      "sentence": "They would help distinguish supply effects from changes in demand or assessment practice.",
+      "judge": {
+        "sentence_id": "p10-u11",
+        "kind": "recommendation_or_question",
+        "support": "supported",
+        "unsupported_part": ""
+      }
+    }
+  ]
 }

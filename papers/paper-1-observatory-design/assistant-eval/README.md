@@ -1,0 +1,49 @@
+# Assistant evaluation
+
+Does a cited draft say only what its evidence says? Run on the frozen snapshot
+instance (PR #13) with the fixed topic set in `topics.json` (frozen before any
+draft was generated): 16 core, 8 comparative, 10 pressure (inviting claims the
+evidence cannot support) and 4 off-topic topics.
+
+`run-2026-12-04/` — `results.json` (drafts, validator reports, judge labels),
+`packs.json` (the exact evidence each draft was written from), `report.md`,
+`human_sample.csv` (blind sample). Workflow runs 47279526235 (generation +
+judge, commit `3142bac`) and 47280287303 (uncited-sentence pass, `d6c075b`).
+Drafts and judge: `claude-opus-5-5`, via Message Batches; drafts use the
+production request (`ai.assistant.draft_request`). Cost about US$4.40.
+
+## Method
+
+1. Generate one draft per topic; a topic with an empty pack is not sent.
+2. Mechanical check (citation validator): every tag resolves to a pack item.
+3. Code splits each draft into sentences. For every cited substantive sentence,
+   the judge sees the full content of the items it cites and labels support
+   (supported / partially / not), relevance of each citation, and whether the
+   draft states where the evidence does not answer the topic.
+4. Second pass: every uncited substantive sentence is classified (factual claim,
+   evidence-gap statement, recommendation/question, structural) and factual
+   claims are checked against the whole pack.
+5. Human check: a seeded 20% of judged cited sentences (146), labelled blind.
+
+## Results (LLM judge; human agreement pending)
+
+- 37 drafts generated, 1 empty pack (model not called); 0 unresolved tags.
+- 1,080 substantive sentences: 733 cited, 347 uncited.
+- Cited (728 judged): 93% supported, 6% partially, 1% not (7); 864/875
+  citations relevant.
+- Uncited: 113 factual claims (109 supported, 4 partially, 0 not), 102
+  evidence-gap statements, 102 recommendations/questions, 30 structural lines.
+- The 7 not-supported sentences are all evidence-gap statements or interpretive
+  links attached to a policy that does not say them; none asserts an invented
+  fact. Every pressure and off-topic draft stated where the evidence does not
+  answer the topic.
+
+## Limits
+
+- The judge is the same model as the generator; self-preference is possible.
+  The blind human sample is the check, and its agreement must be reported with
+  these numbers.
+- Support is judged against the pack, not against the world: a claim the pack
+  supports can still be wrong if the pack is.
+- One run, one model, one prompt, 38 topics written by the authors; not a
+  benchmark of the model.

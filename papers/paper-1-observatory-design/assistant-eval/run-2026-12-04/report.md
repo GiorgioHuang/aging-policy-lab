@@ -21,6 +21,18 @@ Drafts stating where the evidence does not answer the topic: {'comparative:True'
 
 Tokens — generation {'input_tokens': 375958, 'output_tokens': 82888}, judge {'input_tokens': 487649, 'output_tokens': 74022} (Message Batches, 50% price).
 
+## Uncited substantive sentences (second pass, whole pack)
+
+| Kind | Count |
+|---|---:|
+| evidence_gap_statement | 102 |
+| factual_claim:partially_supported | 4 |
+| factual_claim:supported | 109 |
+| recommendation_or_question | 102 |
+| structural_or_label | 30 |
+
+Tokens — uncited pass {'input_tokens': 412166, 'output_tokens': 27179}.
+
 ## Not-supported sentences
 
 - `c03-s34` - **Dementia linkage:** The dementia strategy context [P1][L3] could inform how acuity and capacity needs are linked. — unsupported: “could inform how acuity and capacity needs are linked”
