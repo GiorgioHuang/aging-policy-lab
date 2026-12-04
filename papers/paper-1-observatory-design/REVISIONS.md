@@ -132,6 +132,17 @@ while the value is nursing-home permanent beds (definition corrected,
 `d66b9a0`); the survey series' "Canada" excludes the territories (to be stated in
 the manuscript).
 
+### 4b. Failure-behaviour tests
+
+`faults/` holds the report: 14 injected faults (duplicate import, upstream
+revision, parser change, source outage, malformed payload, invalid values,
+missing denominator; reproduction refusals; thin ITS data; unknown citation,
+uncited claim, empty evidence pack, model refusal; and the documented limit
+that a valid id on an unsupported claim passes). 14/14 behave as specified on a
+clean runner; a mutation check confirms the scenarios fail when the behaviour
+they guard is broken (4/4). The pipeline assistant now skips the model call for
+an empty evidence pack, as the web route already did (`2ec45f5`).
+
 ### 5. Composite in the domain-profile table; "national", not "federal"
 
 The domain-profile table's "Overall" column was the composite of the latest
