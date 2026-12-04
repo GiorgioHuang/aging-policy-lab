@@ -1,7 +1,7 @@
 {
   "snapshot_manifest_sha256": "b403da48406e8f921adb269ec9893496a424d166ce9d55331f9888492dd7e5ae",
-  "code_commit": "a7ae0b6a224ee6276bc01bac2f9744fc99e27b9c",
-  "paper_tables_sha256": "61419bb60a96a5048f875d1e72883e4843f2f7edbbde91c2280380f7387d3056",
+  "code_commit": "441564967fd9a573228978fb0533882910026c38",
+  "paper_tables_sha256": "08159577cc22c73a85c4f4917aeb4dc92f51119dcb0cdf23e008948cf9cd838f",
   "loads": [
     {
       "connector": "cihi_caregiver_distress",

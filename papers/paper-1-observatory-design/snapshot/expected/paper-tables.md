@@ -16,12 +16,12 @@
 
 ## §5.4 / Figure 4 — HAPI domain + composite scores
 
-| Jurisdiction | Overall | As of | Health | Independence | Social Participation | Financial Security | Care Access | Digital Inclusion |
+| Jurisdiction | Composite | Data years | Health | Independence | Social Participation | Financial Security | Care Access | Digital Inclusion |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| CA | 42 | 2025-01-01 | 53 | 53 | 44 | 59 | 42 | 72 |
-| CA-NS | 54 | 2026-01-01 | 41 | 47 | 55 | 50 | 54 | 59 |
+| Canada (national) | 53 | 2022–2025 | 53 | 53 | 44 | 59 | 42 | 72 |
+| Nova Scotia | 50 | 2022–2026 | 41 | 47 | 55 | 50 | 54 | 59 |
 
-_HAPI v1 (v1); 0–100, higher is better. Each domain shows its latest available score (domains use different survey vintages); '—' = no data yet for that domain × jurisdiction. 'As of' = period of the latest composite._
+_HAPI v1 (v1); 0–100, higher is better. Each domain shows its latest available score; Composite = expert-weighted mean of that profile; Data years = the span of survey years it combines. '—' = no data for that domain × jurisdiction._
 
 ## §5.3 — Weighting sensitivity
 
@@ -40,17 +40,17 @@ _HAPI v1 (v1); 0–100, higher is better. Each domain shows its latest available
 
 | Jurisdiction | Domains | Vintages | equal | expert | empirical |
 |---|---:|---|---:|---:|---:|
-| CA | 6 | 2022–2025 | 53.9 | 52.7 | 53.8 |
-| CA-NS | 6 | 2022–2026 | 51.1 | 50.1 | 51.1 |
+| Canada (national) | 6 | 2022–2025 | 53.9 | 52.7 | 53.8 |
+| Nova Scotia | 6 | 2022–2026 | 51.1 | 50.1 | 51.1 |
 
-_Max composite spread across schemes: **1.2 points**. Ordering (high → low): equal: CA > CA-NS; expert: CA > CA-NS; empirical: CA > CA-NS — **invariant** across schemes. expert = v1 default; empirical = coefficient-of-variation, indicative while coverage is NS + federal._
+_Max composite spread across schemes: **1.2 points**. Ordering (high → low): equal: Canada (national) > Nova Scotia; expert: Canada (national) > Nova Scotia; empirical: Canada (national) > Nova Scotia — **invariant** across schemes. expert = v1 default; empirical = coefficient-of-variation, indicative while coverage is two jurisdictions._
 
 **Composite at the latest period alone (reference):**
 
 | Jurisdiction | Period | Domains | equal | expert | empirical |
 |---|---|---:|---:|---:|---:|
-| CA | 2025-01-01 | 1 | 42.2 | 42.2 | 42.2 |
-| CA-NS | 2026-01-01 | 1 | 54.4 | 54.4 | 54.4 |
+| Canada (national) | 2025-01-01 | 1 | 42.2 | 42.2 | 42.2 |
+| Nova Scotia | 2026-01-01 | 1 | 54.4 | 54.4 | 54.4 |
 
 _A single-domain period gives the same composite under any weights; it is not evidence of robustness._
 
