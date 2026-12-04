@@ -1,0 +1,197 @@
+INDICATOR,REF_DATE,GEO,VALUE,STATUS
+financial_security.low_income_rate_65plus,1976,Canada,30.6,
+financial_security.low_income_gap_65plus,1976,Canada,25.7,
+financial_security.low_income_rate_65plus,1976,Nova Scotia,31.7,
+financial_security.low_income_gap_65plus,1976,Nova Scotia,18.8,
+financial_security.low_income_rate_65plus,1977,Canada,33.1,
+financial_security.low_income_gap_65plus,1977,Canada,28.7,
+financial_security.low_income_rate_65plus,1977,Nova Scotia,36.1,
+financial_security.low_income_gap_65plus,1977,Nova Scotia,22.8,
+financial_security.low_income_rate_65plus,1978,Canada,32.0,
+financial_security.low_income_gap_65plus,1978,Canada,27.4,
+financial_security.low_income_rate_65plus,1978,Nova Scotia,29.5,
+financial_security.low_income_gap_65plus,1978,Nova Scotia,23.0,
+financial_security.low_income_rate_65plus,1979,Canada,28.3,
+financial_security.low_income_gap_65plus,1979,Canada,23.6,
+financial_security.low_income_rate_65plus,1979,Nova Scotia,33.1,
+financial_security.low_income_gap_65plus,1979,Nova Scotia,21.0,
+financial_security.low_income_rate_65plus,1980,Canada,24.1,
+financial_security.low_income_gap_65plus,1980,Canada,20.3,
+financial_security.low_income_rate_65plus,1980,Nova Scotia,27.8,
+financial_security.low_income_gap_65plus,1980,Nova Scotia,18.9,
+financial_security.low_income_rate_65plus,1981,Canada,20.4,
+financial_security.low_income_gap_65plus,1981,Canada,19.0,
+financial_security.low_income_rate_65plus,1981,Nova Scotia,22.8,
+financial_security.low_income_gap_65plus,1981,Nova Scotia,20.4,
+financial_security.low_income_rate_65plus,1982,Canada,15.4,
+financial_security.low_income_gap_65plus,1982,Canada,16.7,
+financial_security.low_income_rate_65plus,1982,Nova Scotia,18.8,
+financial_security.low_income_gap_65plus,1982,Nova Scotia,17.8,
+financial_security.low_income_rate_65plus,1983,Canada,15.7,
+financial_security.low_income_gap_65plus,1983,Canada,17.6,
+financial_security.low_income_rate_65plus,1983,Nova Scotia,17.8,
+financial_security.low_income_gap_65plus,1983,Nova Scotia,15.1,
+financial_security.low_income_rate_65plus,1984,Canada,14.3,
+financial_security.low_income_gap_65plus,1984,Canada,17.3,
+financial_security.low_income_rate_65plus,1984,Nova Scotia,16.7,
+financial_security.low_income_gap_65plus,1984,Nova Scotia,17.1,
+financial_security.low_income_rate_65plus,1985,Canada,11.9,
+financial_security.low_income_gap_65plus,1985,Canada,19.2,
+financial_security.low_income_rate_65plus,1985,Nova Scotia,17.1,
+financial_security.low_income_gap_65plus,1985,Nova Scotia,16.4,
+financial_security.low_income_rate_65plus,1986,Canada,11.1,
+financial_security.low_income_gap_65plus,1986,Canada,18.0,
+financial_security.low_income_rate_65plus,1986,Nova Scotia,17.4,
+financial_security.low_income_gap_65plus,1986,Nova Scotia,14.8,
+financial_security.low_income_rate_65plus,1987,Canada,10.3,
+financial_security.low_income_gap_65plus,1987,Canada,18.0,
+financial_security.low_income_rate_65plus,1987,Nova Scotia,12.6,
+financial_security.low_income_gap_65plus,1987,Nova Scotia,12.8,
+financial_security.low_income_rate_65plus,1988,Canada,13.1,
+financial_security.low_income_gap_65plus,1988,Canada,16.4,
+financial_security.low_income_rate_65plus,1988,Nova Scotia,19.1,
+financial_security.low_income_gap_65plus,1988,Nova Scotia,16.2,
+financial_security.low_income_rate_65plus,1989,Canada,10.7,
+financial_security.low_income_gap_65plus,1989,Canada,15.0,
+financial_security.low_income_rate_65plus,1989,Nova Scotia,17.9,
+financial_security.low_income_gap_65plus,1989,Nova Scotia,13.8,
+financial_security.low_income_rate_65plus,1990,Canada,7.5,
+financial_security.low_income_gap_65plus,1990,Canada,15.6,
+financial_security.low_income_rate_65plus,1990,Nova Scotia,11.4,
+financial_security.low_income_gap_65plus,1990,Nova Scotia,10.7,
+financial_security.low_income_rate_65plus,1991,Canada,5.4,
+financial_security.low_income_gap_65plus,1991,Canada,13.7,
+financial_security.low_income_rate_65plus,1991,Nova Scotia,9.2,
+financial_security.low_income_gap_65plus,1991,Nova Scotia,10.3,
+financial_security.low_income_rate_65plus,1992,Canada,5.2,
+financial_security.low_income_gap_65plus,1992,Canada,14.9,
+financial_security.low_income_rate_65plus,1992,Nova Scotia,9.6,
+financial_security.low_income_gap_65plus,1992,Nova Scotia,11.4,
+financial_security.low_income_rate_65plus,1993,Canada,5.5,C
+financial_security.low_income_gap_65plus,1993,Canada,17.5,C
+financial_security.low_income_rate_65plus,1993,Nova Scotia,8.1,D
+financial_security.low_income_gap_65plus,1993,Nova Scotia,9.6,D
+financial_security.low_income_rate_65plus,1994,Canada,4.1,C
+financial_security.low_income_gap_65plus,1994,Canada,16.4,C
+financial_security.low_income_rate_65plus,1994,Nova Scotia,6.0,D
+financial_security.low_income_gap_65plus,1994,Nova Scotia,11.7,D
+financial_security.low_income_rate_65plus,1995,Canada,3.9,C
+financial_security.low_income_gap_65plus,1995,Canada,13.8,C
+financial_security.low_income_rate_65plus,1995,Nova Scotia,6.6,D
+financial_security.low_income_gap_65plus,1995,Nova Scotia,12.5,D
+financial_security.low_income_rate_65plus,1996,Canada,4.6,C
+financial_security.low_income_gap_65plus,1996,Canada,17.3,C
+financial_security.low_income_rate_65plus,1996,Nova Scotia,7.4,D
+financial_security.low_income_gap_65plus,1996,Nova Scotia,11.3,D
+financial_security.low_income_rate_65plus,1997,Canada,4.9,C
+financial_security.low_income_gap_65plus,1997,Canada,17.1,C
+financial_security.low_income_rate_65plus,1997,Nova Scotia,7.1,D
+financial_security.low_income_gap_65plus,1997,Nova Scotia,13.1,D
+financial_security.low_income_rate_65plus,1998,Canada,5.9,C
+financial_security.low_income_gap_65plus,1998,Canada,16.1,D
+financial_security.low_income_rate_65plus,1998,Nova Scotia,10.0,D
+financial_security.low_income_gap_65plus,1998,Nova Scotia,12.7,E
+financial_security.low_income_rate_65plus,1999,Canada,6.3,C
+financial_security.low_income_gap_65plus,1999,Canada,13.3,C
+financial_security.low_income_rate_65plus,1999,Nova Scotia,14.9,D
+financial_security.low_income_gap_65plus,1999,Nova Scotia,12.2,D
+financial_security.low_income_rate_65plus,2000,Canada,7.6,C
+financial_security.low_income_gap_65plus,2000,Canada,14.6,C
+financial_security.low_income_rate_65plus,2000,Nova Scotia,17.0,D
+financial_security.low_income_gap_65plus,2000,Nova Scotia,14.9,D
+financial_security.low_income_rate_65plus,2001,Canada,8.0,C
+financial_security.low_income_gap_65plus,2001,Canada,15.3,C
+financial_security.low_income_rate_65plus,2001,Nova Scotia,13.7,D
+financial_security.low_income_gap_65plus,2001,Nova Scotia,14.1,D
+financial_security.low_income_rate_65plus,2002,Canada,9.7,C
+financial_security.low_income_gap_65plus,2002,Canada,14.6,C
+financial_security.low_income_rate_65plus,2002,Nova Scotia,14.3,D
+financial_security.low_income_gap_65plus,2002,Nova Scotia,13.0,D
+financial_security.low_income_rate_65plus,2003,Canada,9.1,C
+financial_security.low_income_gap_65plus,2003,Canada,16.2,C
+financial_security.low_income_rate_65plus,2003,Nova Scotia,14.8,D
+financial_security.low_income_gap_65plus,2003,Nova Scotia,11.7,D
+financial_security.low_income_rate_65plus,2004,Canada,8.7,C
+financial_security.low_income_gap_65plus,2004,Canada,15.0,C
+financial_security.low_income_rate_65plus,2004,Nova Scotia,13.0,D
+financial_security.low_income_gap_65plus,2004,Nova Scotia,12.9,D
+financial_security.low_income_rate_65plus,2005,Canada,10.2,C
+financial_security.low_income_gap_65plus,2005,Canada,13.7,C
+financial_security.low_income_rate_65plus,2005,Nova Scotia,14.3,D
+financial_security.low_income_gap_65plus,2005,Nova Scotia,13.2,C
+financial_security.low_income_rate_65plus,2006,Canada,10.2,C
+financial_security.low_income_gap_65plus,2006,Canada,15.0,C
+financial_security.low_income_rate_65plus,2006,Nova Scotia,13.6,D
+financial_security.low_income_gap_65plus,2006,Nova Scotia,16.4,D
+financial_security.low_income_rate_65plus,2007,Canada,11.0,C
+financial_security.low_income_gap_65plus,2007,Canada,14.8,C
+financial_security.low_income_rate_65plus,2007,Nova Scotia,15.7,D
+financial_security.low_income_gap_65plus,2007,Nova Scotia,13.9,C
+financial_security.low_income_rate_65plus,2008,Canada,12.9,C
+financial_security.low_income_gap_65plus,2008,Canada,15.2,C
+financial_security.low_income_rate_65plus,2008,Nova Scotia,20.9,D
+financial_security.low_income_gap_65plus,2008,Nova Scotia,13.6,D
+financial_security.low_income_rate_65plus,2009,Canada,12.6,C
+financial_security.low_income_gap_65plus,2009,Canada,17.0,C
+financial_security.low_income_rate_65plus,2009,Nova Scotia,20.0,D
+financial_security.low_income_gap_65plus,2009,Nova Scotia,15.6,D
+financial_security.low_income_rate_65plus,2010,Canada,13.2,C
+financial_security.low_income_gap_65plus,2010,Canada,16.2,C
+financial_security.low_income_rate_65plus,2010,Nova Scotia,17.8,D
+financial_security.low_income_gap_65plus,2010,Nova Scotia,13.1,D
+financial_security.low_income_rate_65plus,2011,Canada,13.4,C
+financial_security.low_income_gap_65plus,2011,Canada,16.6,C
+financial_security.low_income_rate_65plus,2011,Nova Scotia,17.0,D
+financial_security.low_income_gap_65plus,2011,Nova Scotia,11.2,D
+financial_security.low_income_rate_65plus,2012,Canada,12.3,C
+financial_security.low_income_gap_65plus,2012,Canada,15.1,C
+financial_security.low_income_rate_65plus,2012,Nova Scotia,15.6,D
+financial_security.low_income_gap_65plus,2012,Nova Scotia,14.6,D
+financial_security.low_income_rate_65plus,2013,Canada,11.6,C
+financial_security.low_income_gap_65plus,2013,Canada,14.3,C
+financial_security.low_income_rate_65plus,2013,Nova Scotia,17.4,D
+financial_security.low_income_gap_65plus,2013,Nova Scotia,16.4,D
+financial_security.low_income_rate_65plus,2014,Canada,12.6,C
+financial_security.low_income_gap_65plus,2014,Canada,15.5,C
+financial_security.low_income_rate_65plus,2014,Nova Scotia,19.5,D
+financial_security.low_income_gap_65plus,2014,Nova Scotia,13.8,C
+financial_security.low_income_rate_65plus,2015,Canada,14.6,B
+financial_security.low_income_gap_65plus,2015,Canada,15.6,B
+financial_security.low_income_rate_65plus,2015,Nova Scotia,20.8,D
+financial_security.low_income_gap_65plus,2015,Nova Scotia,14.5,C
+financial_security.low_income_rate_65plus,2016,Canada,14.6,B
+financial_security.low_income_gap_65plus,2016,Canada,15.7,C
+financial_security.low_income_rate_65plus,2016,Nova Scotia,15.9,D
+financial_security.low_income_gap_65plus,2016,Nova Scotia,14.8,D
+financial_security.low_income_rate_65plus,2017,Canada,15.4,B
+financial_security.low_income_gap_65plus,2017,Canada,15.4,B
+financial_security.low_income_rate_65plus,2017,Nova Scotia,17.8,D
+financial_security.low_income_gap_65plus,2017,Nova Scotia,12.8,D
+financial_security.low_income_rate_65plus,2018,Canada,14.9,B
+financial_security.low_income_gap_65plus,2018,Canada,15.3,B
+financial_security.low_income_rate_65plus,2018,Nova Scotia,20.6,C
+financial_security.low_income_gap_65plus,2018,Nova Scotia,14.9,C
+financial_security.low_income_rate_65plus,2019,Canada,15.7,B
+financial_security.low_income_gap_65plus,2019,Canada,15.5,B
+financial_security.low_income_rate_65plus,2019,Nova Scotia,20.2,D
+financial_security.low_income_gap_65plus,2019,Nova Scotia,15.6,D
+financial_security.low_income_rate_65plus,2020,Canada,14.4,B
+financial_security.low_income_gap_65plus,2020,Canada,14.5,B
+financial_security.low_income_rate_65plus,2020,Nova Scotia,20.1,C
+financial_security.low_income_gap_65plus,2020,Nova Scotia,14.1,C
+financial_security.low_income_rate_65plus,2021,Canada,17.1,B
+financial_security.low_income_gap_65plus,2021,Canada,18.1,B
+financial_security.low_income_rate_65plus,2021,Nova Scotia,22.4,C
+financial_security.low_income_gap_65plus,2021,Nova Scotia,20.2,C
+financial_security.low_income_rate_65plus,2022,Canada,15.8,A
+financial_security.low_income_gap_65plus,2022,Canada,18.2,A
+financial_security.low_income_rate_65plus,2022,Nova Scotia,25.0,C
+financial_security.low_income_gap_65plus,2022,Nova Scotia,18.1,B
+financial_security.low_income_rate_65plus,2023,Canada,14.2,A
+financial_security.low_income_gap_65plus,2023,Canada,17.5,A
+financial_security.low_income_rate_65plus,2023,Nova Scotia,22.6,C
+financial_security.low_income_gap_65plus,2023,Nova Scotia,17.2,B
+financial_security.low_income_rate_65plus,2024,Canada,14.4,A
+financial_security.low_income_gap_65plus,2024,Canada,18.0,A
+financial_security.low_income_rate_65plus,2024,Nova Scotia,21.1,C
+financial_security.low_income_gap_65plus,2024,Nova Scotia,15.9,B

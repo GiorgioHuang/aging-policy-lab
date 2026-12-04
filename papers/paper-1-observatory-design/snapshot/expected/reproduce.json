@@ -1,0 +1,92 @@
+{
+  "snapshot_manifest_sha256": "b403da48406e8f921adb269ec9893496a424d166ce9d55331f9888492dd7e5ae",
+  "code_commit": "441564967fd9a573228978fb0533882910026c38",
+  "paper_tables_sha256": "08159577cc22c73a85c4f4917aeb4dc92f51119dcb0cdf23e008948cf9cd838f",
+  "loads": [
+    {
+      "connector": "cihi_caregiver_distress",
+      "observations": 14,
+      "issues": []
+    },
+    {
+      "connector": "cihi_ccrs_ltc",
+      "observations": 3,
+      "issues": []
+    },
+    {
+      "connector": "cihi_ltc_beds",
+      "observations": 6,
+      "issues": []
+    },
+    {
+      "connector": "ns_ltc_facilities",
+      "observations": 2,
+      "issues": []
+    },
+    {
+      "connector": "ns_ltc_waitlist",
+      "observations": 16,
+      "issues": []
+    },
+    {
+      "connector": "ns_open_data",
+      "observations": 10,
+      "issues": []
+    },
+    {
+      "connector": "ns_virtual_care",
+      "observations": 6,
+      "issues": []
+    },
+    {
+      "connector": "statcan_adl",
+      "observations": 4,
+      "issues": []
+    },
+    {
+      "connector": "statcan_cchs",
+      "observations": 160,
+      "issues": []
+    },
+    {
+      "connector": "statcan_disability",
+      "observations": 4,
+      "issues": []
+    },
+    {
+      "connector": "statcan_functional_health",
+      "observations": 16,
+      "issues": []
+    },
+    {
+      "connector": "statcan_hale",
+      "observations": 6,
+      "issues": []
+    },
+    {
+      "connector": "statcan_internet_use",
+      "observations": 6,
+      "issues": []
+    },
+    {
+      "connector": "statcan_life_expectancy",
+      "observations": 2,
+      "issues": []
+    },
+    {
+      "connector": "statcan_low_income",
+      "observations": 24,
+      "issues": []
+    },
+    {
+      "connector": "statcan_ltc_employment",
+      "observations": 50,
+      "issues": []
+    },
+    {
+      "connector": "statcan_wds",
+      "observations": 52,
+      "issues": []
+    }
+  ]
+}
