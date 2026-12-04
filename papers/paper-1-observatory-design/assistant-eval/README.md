@@ -25,7 +25,7 @@ production request (`ai.assistant.draft_request`). Cost about US$4.40.
    claims are checked against the whole pack.
 5. Human check: a seeded 20% of judged cited sentences (146), labelled blind.
 
-## Results (LLM judge; human agreement pending)
+## Results (LLM judge; human check below)
 
 - 37 drafts generated, 1 empty pack (model not called); 0 unresolved tags.
 - 1,080 substantive sentences: 733 cited, 347 uncited.
@@ -54,11 +54,26 @@ disagreements are values only the full item shows (a peak year, a coefficient,
 R²). On the 92 sentences where both saw the same evidence: agreement 0.88,
 kappa 0.47. Round 2 re-labels the 54 finding sentences with the full item.
 
+Round 2 and final (`human_labels.csv`, `agreement.json`): with the full item
+shown, 13 of the 54 labels changed (12 towards supported). Final set = round 1
+for the 92 sentences without a finding + round 2 for the 54 with one:
+
+| Subset | n | Raw agreement | Cohen's kappa (3-class) | kappa (binary) |
+|---|---:|---:|---:|---:|
+| All | 146 | 0.918 | 0.589 | 0.582 |
+| Cite a finding (round 2) | 54 | 0.981 | 0.879 | 0.879 |
+| Other (round 1) | 92 | 0.880 | 0.473 | 0.461 |
+
+Gwet's AC1 (binary, robust to the skew towards "supported"): 0.898.
+**The judge is more lenient than the human**: of 12 disagreements, the human was
+stricter in 10. On the same 146 sentences the judge labels 92% supported, the
+human 86% (11% partially, 3% not). The judge's 93% on all 728 cited sentences
+should therefore be read as an upper estimate, reported beside the human rate.
+
 ## Limits
 
-- The judge is the same model as the generator; self-preference is possible.
-  The blind human sample is the check, and its agreement must be reported with
-  these numbers.
+- The judge is the same model as the generator, and the human check finds it
+  more lenient (above). One human labeller; no human-human agreement.
 - Support is judged against the pack, not against the world: a claim the pack
   supports can still be wrong if the pack is.
 - One run, one model, one prompt, 38 topics written by the authors; not a

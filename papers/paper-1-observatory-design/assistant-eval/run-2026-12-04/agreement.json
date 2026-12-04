@@ -1,0 +1,52 @@
+{
+  "n": 146,
+  "raw_agreement": 0.918,
+  "kappa_3class": 0.589,
+  "kappa_binary": 0.582,
+  "confusion": {
+    "human=supported|judge=supported": 124,
+    "human=not_supported|judge=not_supported": 2,
+    "human=supported|judge=partially_supported": 2,
+    "human=partially_supported|judge=supported": 8,
+    "human=partially_supported|judge=partially_supported": 8,
+    "human=not_supported|judge=supported": 2
+  },
+  "labels": "round 1 for the 92 sentences without a finding; round 2 (full finding evidence) for the 54 that cite one",
+  "gwet_ac1_binary": 0.898,
+  "by_subset": {
+    "finding_sentences_round2": {
+      "n": 54,
+      "raw_agreement": 0.981,
+      "kappa_3class": 0.879,
+      "kappa_binary": 0.879
+    },
+    "other_sentences_round1": {
+      "n": 92,
+      "raw_agreement": 0.88,
+      "kappa_3class": 0.473,
+      "kappa_binary": 0.461
+    }
+  },
+  "direction": {
+    "human_stricter": 10,
+    "judge_stricter": 2
+  },
+  "support_rate_on_sample": {
+    "human": {
+      "supported": 126,
+      "partially_supported": 16,
+      "not_supported": 4
+    },
+    "judge": {
+      "supported": 134,
+      "partially_supported": 10,
+      "not_supported": 2
+    }
+  },
+  "round2_changed_vs_round1": {
+    "n": 13,
+    "partially_supported->supported": 7,
+    "not_supported->supported": 5,
+    "supported->partially_supported": 1
+  }
+}

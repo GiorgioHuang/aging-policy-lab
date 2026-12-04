@@ -143,6 +143,20 @@ clean runner; a mutation check confirms the scenarios fail when the behaviour
 they guard is broken (4/4). The pipeline assistant now skips the model call for
 an empty evidence pack, as the web route already did (`2ec45f5`).
 
+### 4c. Assistant evaluation
+
+`assistant-eval/` holds topics, drafts, packs, labels and reports. 37 drafts on
+38 fixed topics (one empty pack, model not called); 0 citations outside the
+pack; 1,080 substantive sentences. LLM judge: of 728 cited sentences 93%
+supported, 6% partially, 1% not; of 113 uncited factual claims 109 supported,
+4 partially. Blind human check on a seeded 20% (146): agreement 0.92, kappa
+0.59; the judge is more lenient (human 86% supported where the judge says 92%
+on the same sentences). Errors found and corrected along the way: draft requests
+could truncate (max_tokens shared with thinking); evidence packs gave policies
+only a title and an absent AI summary (now the curated text, web and pipeline);
+the first labelling round showed findings without their series or coefficients
+(re-labelled in round 2).
+
 ### 5. Composite in the domain-profile table; "national", not "federal"
 
 The domain-profile table's "Overall" column was the composite of the latest
