@@ -9,6 +9,35 @@ from pathlib import Path
 from . import hapi_check, lineage, rederive, spec
 
 
+def coverage(conn, r: dict) -> dict:
+    """Every observation of the snapshot instance, by how the audit checked it."""
+    from ..indicators import hapi_v1
+    from ..ingest.registry import all_connectors
+
+    scored = {i["code"] for i in hapi_v1.INDICATORS}
+    owner = {ind.code: c.name for c in all_connectors() for ind in c.indicators}
+    rederived = {i["indicator"] for i in r.get("B_statcan", {}).get("indicators", [])
+                 if "checks" in i}
+    rederived |= {r["B_ns_waitlist"]["indicator"], r["B_ns_beds"]["indicator"]}
+    with conn.cursor() as cur:
+        cur.execute("""SELECT i.code, o.value IS NULL, count(*) FROM observation o
+                         JOIN indicator i ON i.id = o.indicator_id GROUP BY 1, 2""")
+        rows = cur.fetchall()
+    cats: Counter = Counter()
+    for code, is_null, n in rows:
+        if is_null:
+            cats["null (suppressed at source; lineage only)"] += n
+        elif code in rederived:
+            cats["re-derived from the source"] += n
+        elif owner.get(code) in spec.MANUAL:
+            cats["manual CIHI transcription (not re-fetched)"] += n
+        elif code not in scored:
+            cats["unscored Data Hub series (not re-derived)"] += n
+        else:
+            cats["scored, NOT re-derived"] += n
+    return dict(cats)
+
+
 def run(conn, *, network: bool = True) -> dict:
     out = {"run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "A_lineage": lineage.run(conn),
@@ -20,6 +49,7 @@ def run(conn, *, network: bool = True) -> dict:
         st = rederive.statcan(conn)
         out["B_statcan"] = st
         out["B_per_capita"] = rederive.per_capita(conn, st)
+    out["coverage"] = coverage(conn, out)
     return out
 
 
@@ -31,6 +61,10 @@ def render(r: dict) -> str:
              + ", ".join(f"{k} {v}" for k, v in sorted(a["counts"].items())) + "."]
     for f in a["failures"][:20]:
         lines.append(f"- ✗ {f}")
+
+    lines += ["", "## Coverage", "", "| Observations | Count |", "|---|---:|"]
+    lines += [f"| {k} | {v} |" for k, v in sorted(r["coverage"].items())]
+    lines += [f"| **total** | **{sum(r['coverage'].values())}** |"]
 
     lines += ["", "## B. Re-derivation from the original sources", ""]
     if "B_statcan" in r:
