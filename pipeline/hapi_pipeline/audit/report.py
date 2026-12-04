@@ -35,19 +35,20 @@ def render(r: dict) -> str:
     lines += ["", "## B. Re-derivation from the original sources", ""]
     if "B_statcan" in r:
         tot = Counter()
-        lines += ["| Indicator | Table | Values | Match | Revised | Filter suspect | Other |",
-                  "|---|---|---:|---:|---:|---:|---:|"]
+        lines += ["| Indicator | Table | National GEO | Values | Match | Revised | Filter suspect "
+                  "| Other |", "|---|---|---|---:|---:|---:|---:|---:|"]
         details = []
         for ind in r["B_statcan"]["indicators"]:
             if "spec_error" in ind:
-                lines.append(f"| `{ind['indicator']}` | {ind['pid']} | — | spec error | | | |")
+                lines.append(f"| `{ind['indicator']}` | {ind['pid']} | | — | spec error | | | |")
                 details += [f"- spec `{ind['indicator']}`: {p}" for p in ind["spec_error"]]
                 tot["spec_error"] += 1
                 continue
             n = Counter(ch["status"] for ch in ind["checks"])
             other = sum(v for k, v in n.items() if k not in ("match", "revised", "filter_suspect"))
             tot.update(n)
-            lines.append(f"| `{ind['indicator']}` | {ind['pid']} | {len(ind['checks'])} | "
+            lines.append(f"| `{ind['indicator']}` | {ind['pid']} | {ind['national_geo']} | "
+                         f"{len(ind['checks'])} | "
                          f"{n['match']} | {n['revised']} | {n['filter_suspect']} | {other} |")
             for ch in ind["checks"]:
                 if ch["status"] != "match":

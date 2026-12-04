@@ -13,6 +13,10 @@ A StatCan spec selects exactly one row per (GEO, REF_DATE) and records the unit
 from __future__ import annotations
 
 GEO = {"Canada": "CA", "Nova Scotia": "CA-NS"}
+# Survey tables (CCHS, CHSS, functional health) publish the national estimate as
+# "Canada (excluding territories)": their CA series exclude Yukon, NWT, Nunavut.
+GEO_EXCL_TERRITORIES = {"Canada (excluding territories)": "CA", "Nova Scotia": "CA-NS"}
+_SURVEY_TABLES = {"13100096", "13100789", "13100966"}
 
 # The CCHS characteristic table: 65+, both sexes, statistic Percent.
 _CCHS = {"Age group": "65 years and over", "Sex": "Both sexes", "Characteristics": "Percent"}
@@ -57,7 +61,8 @@ STATCAN: dict[str, dict] = {
     "independence.adl_difficulty_65plus": {
         "pid": "13100789", "uom": "Percent",
         "where": {"Age group": "65 years and over (total)", "Sex": "Both sexes",
-                  "Indicators": "Severe or total impairment, activities of daily living",
+                  "Indicators": "Instrumental and basic activities of daily living "
+                                "classification: Severe impairment or total impairment",
                   "Characteristics": "Percent"}},
     "independence.functional_health_65_74": {
         "pid": "13100966", "uom": "Percent",
@@ -117,3 +122,8 @@ MANUAL = {
     "cihi_ltc_beds": "CIHI Long-Term Care Beds in Canada data table (2021) — manual transcription",
     "cihi_ccrs_ltc": "CIHI CCRS/IRRS LTC Quick Stats 2024–2025 — manual transcription",
 }
+
+
+def geo_map(pid: str) -> dict[str, str]:
+    """GEO label -> jurisdiction for a table (national label differs for surveys)."""
+    return GEO_EXCL_TERRITORIES if pid in _SURVEY_TABLES else GEO

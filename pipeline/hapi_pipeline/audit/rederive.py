@@ -85,7 +85,8 @@ def statcan(conn, tables: dict[str, list[dict]] | None = None) -> dict:
         for code, s in spec.STATCAN.items():
             if s["pid"] not in tables:
                 tables[s["pid"]] = fetch_statcan(s["pid"])
-            rows = [r for r in tables[s["pid"]] if r.get("GEO") in spec.GEO]
+            geo = spec.geo_map(s["pid"])
+            rows = [r for r in tables[s["pid"]] if r.get("GEO") in geo]
             problems = _check_members(rows, s["where"])
             if problems:
                 results.append({"indicator": code, "pid": s["pid"], "spec_error": problems})
@@ -93,11 +94,11 @@ def statcan(conn, tables: dict[str, list[dict]] | None = None) -> dict:
             picked = defaultdict(list)
             for r in rows:
                 if all(r.get(c) == m for c, m in s["where"].items()):
-                    picked[(spec.GEO[r["GEO"]], int(r["REF_DATE"][:4]))].append(r)
+                    picked[(geo[r["GEO"]], int(r["REF_DATE"][:4]))].append(r)
             # every row of the same GEO/year, for classifying a mismatch
             same_cell = defaultdict(list)
             for r in rows:
-                same_cell[(spec.GEO[r["GEO"]], int(r["REF_DATE"][:4]))].append(r)
+                same_cell[(geo[r["GEO"]], int(r["REF_DATE"][:4]))].append(r)
             checks = []
             for key, stored in sorted(_stored(cur, code).items()):
                 cand = picked.get(key, [])
@@ -121,7 +122,9 @@ def statcan(conn, tables: dict[str, list[dict]] | None = None) -> dict:
                     if others:
                         item["matches_member"] = others[:3]
                 checks.append(item)
-            results.append({"indicator": code, "pid": s["pid"], "checks": checks})
+            national = next(k for k, v in geo.items() if v == "CA")
+            results.append({"indicator": code, "pid": s["pid"], "national_geo": national,
+                            "checks": checks})
     return {"indicators": results, "tables": sorted(tables)}
 
 
