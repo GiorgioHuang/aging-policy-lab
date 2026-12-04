@@ -1,0 +1,4379 @@
+{
+  "run_at": "2026-12-04T04:53:16+00:00",
+  "A_lineage": {
+    "observations": 381,
+    "counts": {
+      "ok": 381
+    },
+    "versions": 17,
+    "failures": []
+  },
+  "C_hapi": {
+    "scores_stored": 174,
+    "scores_recomputed": 174,
+    "agree": 174,
+    "mismatches": [],
+    "duplicate_year_observations": []
+  },
+  "B_ns_waitlist": {
+    "indicator": "care_access.ltc_waitlist_ns",
+    "fields": [
+      "date",
+      "total_waiting_for_initial_placement",
+      "waiting_for_inter_facility_transfer",
+      "waiting_in_hospital",
+      "waiting_in_the_community",
+      "year"
+    ],
+    "checks": [
+      {
+        "key": [
+          "CA-NS",
+          2011
+        ],
+        "stored": 1627.9,
+        "rederived": 1627.8718,
+        "n_reports": 39,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2012
+        ],
+        "stored": 2107.2,
+        "rederived": 2107.2453,
+        "n_reports": 53,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2013
+        ],
+        "stored": 2434.0,
+        "rederived": 2434.0,
+        "n_reports": 51,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2014
+        ],
+        "stored": 2429.9,
+        "rederived": 2429.902,
+        "n_reports": 51,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2015
+        ],
+        "stored": 2039.4,
+        "rederived": 2039.3585,
+        "n_reports": 53,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2016
+        ],
+        "stored": 1347.1,
+        "rederived": 1347.1346,
+        "n_reports": 52,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2017
+        ],
+        "stored": 1184.9,
+        "rederived": 1184.9038,
+        "n_reports": 52,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2018
+        ],
+        "stored": 1211.7,
+        "rederived": 1211.7115,
+        "n_reports": 52,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2019
+        ],
+        "stored": 1237.0,
+        "rederived": 1236.9808,
+        "n_reports": 52,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2020
+        ],
+        "stored": 1468.9,
+        "rederived": 1468.8654,
+        "n_reports": 52,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2021
+        ],
+        "stored": 1623.0,
+        "rederived": 1623.0392,
+        "n_reports": 51,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2022
+        ],
+        "stored": 1950.1,
+        "rederived": 1950.0588,
+        "n_reports": 51,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2023
+        ],
+        "stored": 2000.1,
+        "rederived": 2000.0588,
+        "n_reports": 51,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2024
+        ],
+        "stored": 1990.0,
+        "rederived": 1990.0,
+        "n_reports": 52,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2025
+        ],
+        "stored": 1973.9,
+        "rederived": 1973.9434,
+        "n_reports": 53,
+        "status": "match"
+      },
+      {
+        "key": [
+          "CA-NS",
+          2026
+        ],
+        "stored": 1939.6,
+        "rederived": 1939.5833,
+        "n_reports": 12,
+        "status": "match"
+      }
+    ]
+  },
+  "B_ns_beds": {
+    "indicator": "care_access.ltc_beds_per_1k_65plus",
+    "bed_fields": {
+      "nursing_homes_nh_no_of_beds": 8159.0,
+      "nursing_homes_nh_no_of_respite_beds": 40.0,
+      "rcf_respite_beds": 2.0,
+      "residential_care_facilities_rcf_no_of_beds": 738.0
+    },
+    "readings": {
+      "nursing-home permanent beds": 8159.0,
+      "all bed columns (NH + respite + RCF)": 8939.0
+    },
+    "checks": [
+      {
+        "key": [
+          "CA-NS",
+          2026
+        ],
+        "stored": 8159.0,
+        "matches_reading": [
+          "nursing-home permanent beds"
+        ]
+      }
+    ]
+  },
+  "B_manual_sources": {
+    "cihi_caregiver_distress": "CIHI Your Health System (web table) \u2014 manual transcription",
+    "cihi_ltc_beds": "CIHI Long-Term Care Beds in Canada data table (2021) \u2014 manual transcription",
+    "cihi_ccrs_ltc": "CIHI CCRS/IRRS LTC Quick Stats 2024\u20132025 \u2014 manual transcription"
+  },
+  "B_statcan": {
+    "indicators": [
+      {
+        "indicator": "demography.population_65plus",
+        "pid": "17100005",
+        "national_geo": "Canada",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2001
+            ],
+            "stored": 3921822.0,
+            "upstream": 3921822.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2002
+            ],
+            "stored": 3989198.0,
+            "upstream": 3989198.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2003
+            ],
+            "stored": 4060373.0,
+            "upstream": 4060373.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2004
+            ],
+            "stored": 4135804.0,
+            "upstream": 4135804.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2005
+            ],
+            "stored": 4213513.0,
+            "upstream": 4213513.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2006
+            ],
+            "stored": 4318854.0,
+            "upstream": 4318854.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2007
+            ],
+            "stored": 4420947.0,
+            "upstream": 4420947.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2008
+            ],
+            "stored": 4540412.0,
+            "upstream": 4540412.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2009
+            ],
+            "stored": 4668571.0,
+            "upstream": 4668571.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2010
+            ],
+            "stored": 4803498.0,
+            "upstream": 4803498.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2011
+            ],
+            "stored": 4955155.0,
+            "upstream": 4955155.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2012
+            ],
+            "stored": 5154731.0,
+            "upstream": 5154731.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2013
+            ],
+            "stored": 5352636.0,
+            "upstream": 5352636.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2014
+            ],
+            "stored": 5541888.0,
+            "upstream": 5541888.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 5721707.0,
+            "upstream": 5721707.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 5919685.0,
+            "upstream": 5919685.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 6125483.0,
+            "upstream": 6125483.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 6337440.0,
+            "upstream": 6337440.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 6573259.0,
+            "upstream": 6573259.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 6809521.0,
+            "upstream": 6809521.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 7045990.0,
+            "upstream": 7045990.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 7298490.0,
+            "upstream": 7298490.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2023
+            ],
+            "stored": 7561032.0,
+            "upstream": 7561032.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2024
+            ],
+            "stored": 7833746.0,
+            "upstream": 7833746.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2025
+            ],
+            "stored": 8108444.0,
+            "upstream": 8108444.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2026
+            ],
+            "stored": 8378381.0,
+            "upstream": 8378381.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2001
+            ],
+            "stored": 127500.0,
+            "upstream": 127500.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2002
+            ],
+            "stored": 129004.0,
+            "upstream": 129004.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2003
+            ],
+            "stored": 130834.0,
+            "upstream": 130834.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2004
+            ],
+            "stored": 132826.0,
+            "upstream": 132826.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2005
+            ],
+            "stored": 134647.0,
+            "upstream": 134647.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2006
+            ],
+            "stored": 137669.0,
+            "upstream": 137669.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2007
+            ],
+            "stored": 139975.0,
+            "upstream": 139975.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2008
+            ],
+            "stored": 143163.0,
+            "upstream": 143163.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2009
+            ],
+            "stored": 146601.0,
+            "upstream": 146601.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2010
+            ],
+            "stored": 149910.0,
+            "upstream": 149910.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2011
+            ],
+            "stored": 153979.0,
+            "upstream": 153979.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2012
+            ],
+            "stored": 160487.0,
+            "upstream": 160487.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2013
+            ],
+            "stored": 166674.0,
+            "upstream": 166674.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2014
+            ],
+            "stored": 172318.0,
+            "upstream": 172318.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 177402.0,
+            "upstream": 177402.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 183174.0,
+            "upstream": 183174.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 189342.0,
+            "upstream": 189342.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 195652.0,
+            "upstream": 195652.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 202688.0,
+            "upstream": 202688.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 210159.0,
+            "upstream": 210159.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 217785.0,
+            "upstream": 217785.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 225292.0,
+            "upstream": 225292.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2023
+            ],
+            "stored": 232667.0,
+            "upstream": 232667.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2024
+            ],
+            "stored": 239678.0,
+            "upstream": 239678.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2025
+            ],
+            "stored": 246600.0,
+            "upstream": 246600.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2026
+            ],
+            "stored": 253517.0,
+            "upstream": 253517.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "care_access.ltc_workforce_per_1k_65plus",
+        "pid": "14100202",
+        "national_geo": "Canada",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2001
+            ],
+            "stored": 274417.0,
+            "upstream": 274417.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2002
+            ],
+            "stored": 281120.0,
+            "upstream": 281120.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2003
+            ],
+            "stored": 282818.0,
+            "upstream": 282818.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2004
+            ],
+            "stored": 284450.0,
+            "upstream": 284450.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2005
+            ],
+            "stored": 285858.0,
+            "upstream": 285858.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2006
+            ],
+            "stored": 295201.0,
+            "upstream": 295201.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2007
+            ],
+            "stored": 305253.0,
+            "upstream": 305253.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2008
+            ],
+            "stored": 314216.0,
+            "upstream": 314216.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2009
+            ],
+            "stored": 333742.0,
+            "upstream": 333742.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2010
+            ],
+            "stored": 363939.0,
+            "upstream": 363939.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2011
+            ],
+            "stored": 372306.0,
+            "upstream": 372306.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2012
+            ],
+            "stored": 385361.0,
+            "upstream": 385361.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2013
+            ],
+            "stored": 392235.0,
+            "upstream": 392235.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2014
+            ],
+            "stored": 393671.0,
+            "upstream": 393671.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 403717.0,
+            "upstream": 403717.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 421950.0,
+            "upstream": 421950.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 435096.0,
+            "upstream": 435096.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 445547.0,
+            "upstream": 445547.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 458471.0,
+            "upstream": 458471.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 464989.0,
+            "upstream": 464989.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 472812.0,
+            "upstream": 472812.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 480045.0,
+            "upstream": 480045.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2023
+            ],
+            "stored": 500212.0,
+            "upstream": 500212.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2024
+            ],
+            "stored": 516898.0,
+            "upstream": 516898.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2025
+            ],
+            "stored": 529565.0,
+            "upstream": 529565.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2001
+            ],
+            "stored": 11037.0,
+            "upstream": 11037.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2002
+            ],
+            "stored": 11335.0,
+            "upstream": 11335.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2003
+            ],
+            "stored": 10984.0,
+            "upstream": 10984.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2004
+            ],
+            "stored": 11910.0,
+            "upstream": 11910.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2005
+            ],
+            "stored": 12531.0,
+            "upstream": 12531.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2006
+            ],
+            "stored": 13099.0,
+            "upstream": 13099.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2007
+            ],
+            "stored": 13594.0,
+            "upstream": 13594.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2008
+            ],
+            "stored": 14110.0,
+            "upstream": 14110.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2009
+            ],
+            "stored": 15048.0,
+            "upstream": 15048.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2010
+            ],
+            "stored": 16606.0,
+            "upstream": 16606.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2011
+            ],
+            "stored": 17270.0,
+            "upstream": 17270.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2012
+            ],
+            "stored": 17599.0,
+            "upstream": 17599.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2013
+            ],
+            "stored": 17159.0,
+            "upstream": 17159.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2014
+            ],
+            "stored": 17149.0,
+            "upstream": 17149.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 17776.0,
+            "upstream": 17776.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 18099.0,
+            "upstream": 18099.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 18202.0,
+            "upstream": 18202.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 18511.0,
+            "upstream": 18511.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 18671.0,
+            "upstream": 18671.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 19111.0,
+            "upstream": 19111.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 19400.0,
+            "upstream": 19400.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 19319.0,
+            "upstream": 19319.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2023
+            ],
+            "stored": 20276.0,
+            "upstream": 20276.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2024
+            ],
+            "stored": 20748.0,
+            "upstream": 20748.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2025
+            ],
+            "stored": 21325.0,
+            "upstream": 21325.0,
+            "uom": "Persons",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "financial_security.low_income_rate_65plus",
+        "pid": "11100135",
+        "national_geo": "Canada",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 15.7,
+            "upstream": 15.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 14.4,
+            "upstream": 14.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 17.1,
+            "upstream": 17.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 15.8,
+            "upstream": 15.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2023
+            ],
+            "stored": 14.2,
+            "upstream": 14.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2024
+            ],
+            "stored": 14.4,
+            "upstream": 14.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 20.2,
+            "upstream": 20.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 20.1,
+            "upstream": 20.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 22.4,
+            "upstream": 22.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 25.0,
+            "upstream": 25.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2023
+            ],
+            "stored": 22.6,
+            "upstream": 22.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2024
+            ],
+            "stored": 21.1,
+            "upstream": 21.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "financial_security.low_income_gap_65plus",
+        "pid": "11100135",
+        "national_geo": "Canada",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 15.5,
+            "upstream": 15.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 14.5,
+            "upstream": 14.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 18.1,
+            "upstream": 18.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 18.2,
+            "upstream": 18.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2023
+            ],
+            "stored": 17.5,
+            "upstream": 17.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2024
+            ],
+            "stored": 18.0,
+            "upstream": 18.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 15.6,
+            "upstream": 15.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 14.1,
+            "upstream": 14.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 20.2,
+            "upstream": 20.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 18.1,
+            "upstream": 18.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2023
+            ],
+            "stored": 17.2,
+            "upstream": 17.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2024
+            ],
+            "stored": 15.9,
+            "upstream": 15.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "digital_inclusion.internet_use_65plus",
+        "pid": "22100135",
+        "national_geo": "Canada",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 71.2,
+            "upstream": 71.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 76.3,
+            "upstream": 76.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 82.6,
+            "upstream": 82.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 68.2,
+            "upstream": 68.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 76.9,
+            "upstream": 76.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 76.5,
+            "upstream": 76.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "health.life_expectancy_65",
+        "pid": "13100389",
+        "national_geo": "Canada",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 21.0,
+            "upstream": 21.0,
+            "uom": "Years",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 19.5,
+            "upstream": 19.5,
+            "uom": "Years",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "health.hale_65",
+        "pid": "13100971",
+        "national_geo": "Canada",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 15.2,
+            "upstream": 15.2,
+            "uom": "Years",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 15.1,
+            "upstream": 15.1,
+            "uom": "Years",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2023
+            ],
+            "stored": 15.3,
+            "upstream": 15.3,
+            "uom": "Years",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 14.2,
+            "upstream": 14.2,
+            "uom": "Years",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 14.3,
+            "upstream": 14.3,
+            "uom": "Years",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2023
+            ],
+            "stored": 14.1,
+            "upstream": 14.1,
+            "uom": "Years",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "independence.disability_rate_65plus",
+        "pid": "13100374",
+        "national_geo": "Canada",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 37.8,
+            "upstream": 37.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 40.4,
+            "upstream": 40.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 41.3,
+            "upstream": 41.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 49.2,
+            "upstream": 49.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "independence.adl_difficulty_65plus",
+        "pid": "13100789",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 2.6,
+            "upstream": 2.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 2.3,
+            "upstream": 2.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 1.7,
+            "upstream": 1.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 3.4,
+            "upstream": 3.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "independence.functional_health_65_74",
+        "pid": "13100966",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 63.2,
+            "upstream": 63.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 62.6,
+            "upstream": 62.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2023
+            ],
+            "stored": 54.7,
+            "upstream": 54.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2024
+            ],
+            "stored": 53.1,
+            "upstream": 53.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 58.1,
+            "upstream": 58.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 58.6,
+            "upstream": 58.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2023
+            ],
+            "stored": 46.8,
+            "upstream": 46.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2024
+            ],
+            "stored": 44.3,
+            "upstream": 44.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "independence.functional_health_75plus",
+        "pid": "13100966",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 44.6,
+            "upstream": 44.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 47.3,
+            "upstream": 47.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2023
+            ],
+            "stored": 43.4,
+            "upstream": 43.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2024
+            ],
+            "stored": 42.7,
+            "upstream": 42.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 50.8,
+            "upstream": 50.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 42.9,
+            "upstream": 42.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2023
+            ],
+            "stored": 41.6,
+            "upstream": 41.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2024
+            ],
+            "stored": 33.2,
+            "upstream": 33.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "health.perceived_health_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 47.0,
+            "upstream": 47.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 45.8,
+            "upstream": 45.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 46.8,
+            "upstream": 46.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 47.3,
+            "upstream": 47.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 48.4,
+            "upstream": 48.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 50.0,
+            "upstream": 50.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 49.9,
+            "upstream": 49.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 42.3,
+            "upstream": 42.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 46.9,
+            "upstream": 46.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 45.8,
+            "upstream": 45.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 46.8,
+            "upstream": 46.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 45.8,
+            "upstream": 45.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 46.1,
+            "upstream": 46.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 50.3,
+            "upstream": 50.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 44.1,
+            "upstream": 44.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 38.9,
+            "upstream": 38.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "health.mood_disorder_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 6.1,
+            "upstream": 6.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 6.2,
+            "upstream": 6.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 7.3,
+            "upstream": 7.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 6.3,
+            "upstream": 6.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 6.4,
+            "upstream": 6.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 6.6,
+            "upstream": 6.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 6.8,
+            "upstream": 6.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 8.1,
+            "upstream": 8.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 9.4,
+            "upstream": 9.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 6.8,
+            "upstream": 6.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 7.9,
+            "upstream": 7.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 8.0,
+            "upstream": 8.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 7.8,
+            "upstream": 7.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 9.0,
+            "upstream": 9.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 7.9,
+            "upstream": 7.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 8.5,
+            "upstream": 8.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "health.high_blood_pressure_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 44.7,
+            "upstream": 44.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 44.4,
+            "upstream": 44.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 43.7,
+            "upstream": 43.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 43.2,
+            "upstream": 43.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 43.5,
+            "upstream": 43.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 43.0,
+            "upstream": 43.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 44.0,
+            "upstream": 44.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 44.9,
+            "upstream": 44.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 47.8,
+            "upstream": 47.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 44.6,
+            "upstream": 44.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 47.3,
+            "upstream": 47.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 48.7,
+            "upstream": 48.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 49.1,
+            "upstream": 49.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 45.6,
+            "upstream": 45.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 50.1,
+            "upstream": 50.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 44.9,
+            "upstream": 44.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "health.diabetes_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 17.7,
+            "upstream": 17.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 17.7,
+            "upstream": 17.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 17.9,
+            "upstream": 17.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 17.9,
+            "upstream": 17.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 19.2,
+            "upstream": 19.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 18.1,
+            "upstream": 18.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 17.6,
+            "upstream": 17.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 18.4,
+            "upstream": 18.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 19.4,
+            "upstream": 19.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 15.3,
+            "upstream": 15.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 16.2,
+            "upstream": 16.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 18.1,
+            "upstream": 18.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 19.1,
+            "upstream": 19.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 19.5,
+            "upstream": 19.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 17.1,
+            "upstream": 17.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 18.7,
+            "upstream": 18.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "health.fruit_veg_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 31.5,
+            "upstream": 31.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 29.5,
+            "upstream": 29.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 30.6,
+            "upstream": 30.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 29.0,
+            "upstream": 29.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 25.6,
+            "upstream": 25.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 24.4,
+            "upstream": 24.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 22.4,
+            "upstream": 22.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 24.3,
+            "upstream": 24.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 26.0,
+            "upstream": 26.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 21.0,
+            "upstream": 21.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 18.1,
+            "upstream": 18.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "care_access.flu_immunization_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 61.8,
+            "upstream": 61.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 59.8,
+            "upstream": 59.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 61.1,
+            "upstream": 61.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 59.0,
+            "upstream": 59.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 60.2,
+            "upstream": 60.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 64.7,
+            "upstream": 64.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 62.1,
+            "upstream": 62.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 68.6,
+            "upstream": 68.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 68.9,
+            "upstream": 68.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 68.2,
+            "upstream": 68.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 73.6,
+            "upstream": 73.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 71.7,
+            "upstream": 71.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 75.1,
+            "upstream": 75.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 75.2,
+            "upstream": 75.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "independence.arthritis_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 48.2,
+            "upstream": 48.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 46.8,
+            "upstream": 46.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 46.9,
+            "upstream": 46.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 45.0,
+            "upstream": 45.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 46.5,
+            "upstream": 46.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 45.8,
+            "upstream": 45.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 46.6,
+            "upstream": 46.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 45.1,
+            "upstream": 45.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 59.1,
+            "upstream": 59.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 54.1,
+            "upstream": 54.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 56.8,
+            "upstream": 56.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 51.9,
+            "upstream": 51.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 57.1,
+            "upstream": 57.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 50.9,
+            "upstream": 50.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 54.4,
+            "upstream": 54.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 54.6,
+            "upstream": 54.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "social_participation.community_belonging_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 74.3,
+            "upstream": 74.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 74.5,
+            "upstream": 74.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 76.3,
+            "upstream": 76.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 75.5,
+            "upstream": 75.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 75.8,
+            "upstream": 75.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 75.8,
+            "upstream": 75.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 74.6,
+            "upstream": 74.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 69.8,
+            "upstream": 69.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 82.3,
+            "upstream": 82.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 78.4,
+            "upstream": 78.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 80.8,
+            "upstream": 80.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 83.6,
+            "upstream": 83.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 79.5,
+            "upstream": 79.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 82.2,
+            "upstream": 82.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 82.4,
+            "upstream": 82.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 77.5,
+            "upstream": 77.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "social_participation.life_satisfaction_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 89.7,
+            "upstream": 89.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 89.9,
+            "upstream": 89.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 90.2,
+            "upstream": 90.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 91.3,
+            "upstream": 91.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 91.1,
+            "upstream": 91.1,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 91.2,
+            "upstream": 91.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 90.9,
+            "upstream": 90.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 87.6,
+            "upstream": 87.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 88.4,
+            "upstream": 88.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 89.5,
+            "upstream": 89.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 90.0,
+            "upstream": 90.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 88.4,
+            "upstream": 88.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 89.7,
+            "upstream": 89.7,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 90.8,
+            "upstream": 90.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 91.2,
+            "upstream": 91.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 88.4,
+            "upstream": 88.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      },
+      {
+        "indicator": "care_access.regular_provider_65plus",
+        "pid": "13100096",
+        "national_geo": "Canada (excluding territories)",
+        "checks": [
+          {
+            "key": [
+              "CA",
+              2015
+            ],
+            "stored": 94.0,
+            "upstream": 94.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2016
+            ],
+            "stored": 94.2,
+            "upstream": 94.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2017
+            ],
+            "stored": 94.3,
+            "upstream": 94.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2018
+            ],
+            "stored": 93.9,
+            "upstream": 93.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2019
+            ],
+            "stored": 94.3,
+            "upstream": 94.3,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2020
+            ],
+            "stored": 93.9,
+            "upstream": 93.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2021
+            ],
+            "stored": 93.6,
+            "upstream": 93.6,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA",
+              2022
+            ],
+            "stored": 92.8,
+            "upstream": 92.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2015
+            ],
+            "stored": 95.5,
+            "upstream": 95.5,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2016
+            ],
+            "stored": 96.2,
+            "upstream": 96.2,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2017
+            ],
+            "stored": 94.0,
+            "upstream": 94.0,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2018
+            ],
+            "stored": 94.9,
+            "upstream": 94.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2019
+            ],
+            "stored": 92.4,
+            "upstream": 92.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2020
+            ],
+            "stored": 93.9,
+            "upstream": 93.9,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2021
+            ],
+            "stored": 91.8,
+            "upstream": 91.8,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          },
+          {
+            "key": [
+              "CA-NS",
+              2022
+            ],
+            "stored": 90.4,
+            "upstream": 90.4,
+            "uom": "Percent",
+            "scalar": "units",
+            "status": "match"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      "11100135",
+      "13100096",
+      "13100374",
+      "13100389",
+      "13100789",
+      "13100966",
+      "13100971",
+      "14100202",
+      "17100005",
+      "22100135"
+    ]
+  },
+  "B_per_capita": [
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2001
+      ],
+      "scored": 69.972,
+      "rederived": 69.972,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2002
+      ],
+      "scored": 70.47,
+      "rederived": 70.47,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2003
+      ],
+      "scored": 69.653,
+      "rederived": 69.653,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2004
+      ],
+      "scored": 68.777,
+      "rederived": 68.777,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2005
+      ],
+      "scored": 67.843,
+      "rederived": 67.843,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2006
+      ],
+      "scored": 68.352,
+      "rederived": 68.352,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2007
+      ],
+      "scored": 69.047,
+      "rederived": 69.047,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2008
+      ],
+      "scored": 69.204,
+      "rederived": 69.204,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2009
+      ],
+      "scored": 71.487,
+      "rederived": 71.487,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2010
+      ],
+      "scored": 75.765,
+      "rederived": 75.765,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2011
+      ],
+      "scored": 75.135,
+      "rederived": 75.135,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2012
+      ],
+      "scored": 74.759,
+      "rederived": 74.759,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2013
+      ],
+      "scored": 73.279,
+      "rederived": 73.279,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2014
+      ],
+      "scored": 71.036,
+      "rederived": 71.036,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2015
+      ],
+      "scored": 70.559,
+      "rederived": 70.559,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2016
+      ],
+      "scored": 71.279,
+      "rederived": 71.279,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2017
+      ],
+      "scored": 71.03,
+      "rederived": 71.03,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2018
+      ],
+      "scored": 70.304,
+      "rederived": 70.304,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2019
+      ],
+      "scored": 69.748,
+      "rederived": 69.748,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2020
+      ],
+      "scored": 68.285,
+      "rederived": 68.285,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2021
+      ],
+      "scored": 67.104,
+      "rederived": 67.104,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2022
+      ],
+      "scored": 65.773,
+      "rederived": 65.773,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2023
+      ],
+      "scored": 66.157,
+      "rederived": 66.157,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2024
+      ],
+      "scored": 65.984,
+      "rederived": 65.984,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA",
+        2025
+      ],
+      "scored": 65.31,
+      "rederived": 65.31,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2001
+      ],
+      "scored": 86.565,
+      "rederived": 86.565,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2002
+      ],
+      "scored": 87.865,
+      "rederived": 87.865,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2003
+      ],
+      "scored": 83.954,
+      "rederived": 83.954,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2004
+      ],
+      "scored": 89.666,
+      "rederived": 89.666,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2005
+      ],
+      "scored": 93.066,
+      "rederived": 93.066,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2006
+      ],
+      "scored": 95.149,
+      "rederived": 95.149,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2007
+      ],
+      "scored": 97.117,
+      "rederived": 97.117,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2008
+      ],
+      "scored": 98.559,
+      "rederived": 98.559,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2009
+      ],
+      "scored": 102.646,
+      "rederived": 102.646,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2010
+      ],
+      "scored": 110.773,
+      "rederived": 110.773,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2011
+      ],
+      "scored": 112.158,
+      "rederived": 112.158,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2012
+      ],
+      "scored": 109.66,
+      "rederived": 109.66,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2013
+      ],
+      "scored": 102.949,
+      "rederived": 102.949,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2014
+      ],
+      "scored": 99.519,
+      "rederived": 99.519,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2015
+      ],
+      "scored": 100.202,
+      "rederived": 100.202,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2016
+      ],
+      "scored": 98.808,
+      "rederived": 98.808,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2017
+      ],
+      "scored": 96.133,
+      "rederived": 96.133,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2018
+      ],
+      "scored": 94.612,
+      "rederived": 94.612,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2019
+      ],
+      "scored": 92.117,
+      "rederived": 92.117,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2025
+      ],
+      "scored": 86.476,
+      "rederived": 86.476,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2020
+      ],
+      "scored": 90.936,
+      "rederived": 90.936,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2021
+      ],
+      "scored": 89.079,
+      "rederived": 89.079,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2022
+      ],
+      "scored": 85.751,
+      "rederived": 85.751,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2023
+      ],
+      "scored": 87.146,
+      "rederived": 87.146,
+      "status": "match"
+    },
+    {
+      "indicator": "care_access.ltc_workforce_per_1k_65plus",
+      "key": [
+        "CA-NS",
+        2024
+      ],
+      "scored": 86.566,
+      "rederived": 86.566,
+      "status": "match"
+    }
+  ],
+  "coverage": {
+    "re-derived from the source": 334,
+    "manual CIHI transcription (not re-fetched)": 23,
+    "unscored Data Hub series (not re-derived)": 17,
+    "null (suppressed at source; lineage only)": 7
+  }
+}

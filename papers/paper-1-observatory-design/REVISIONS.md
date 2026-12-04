@@ -119,6 +119,19 @@ tables in an empty database from the snapshot alone, verifying every checksum
 and parser version; CI requires the rebuilt tables to match the committed ones
 byte for byte (`a7ae0b6`). The manuscript's tables are generated this way.
 
+### 4a. Provenance audit (layers A–C) — results and findings
+
+`audit/` holds the full report. On the snapshot instance (381 observations):
+lineage verified for 381/381; 334 values re-derived from the sources by
+independent code, all matching (StatCan 317/317, re-downloaded and filtered by
+exact member names; NS waitlist 16/16; NS beds 1/1); per-capita values 50/50;
+HAPI scores 174/174 recomputed independently. Not re-derived: 23 CIHI values
+(manual transcription, no API), 17 values of unscored Data Hub series, 7
+suppressed nulls. Findings: the NS beds definition said LTC/residential-care beds
+while the value is nursing-home permanent beds (definition corrected,
+`d66b9a0`); the survey series' "Canada" excludes the territories (to be stated in
+the manuscript).
+
 ### 5. Composite in the domain-profile table; "national", not "federal"
 
 The domain-profile table's "Overall" column was the composite of the latest
