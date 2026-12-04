@@ -125,3 +125,15 @@ class Connector(ABC):
             source_version=f"fixture:{self.fixture_name}",
             content_type="",
         )
+
+
+# Upstream portals increasingly refuse the default "Python-urllib/x.y" agent
+# (StatCan WDS started answering 403 to it in Nov 2026). Identify honestly.
+USER_AGENT = "Mozilla/5.0 (compatible; hapi-data-hub/1.0; +https://acp.icareu.cc)"
+
+
+def open_url(url: str, timeout: int):
+    """urlopen with an honest User-Agent; use for every connector fetch."""
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+    return urllib.request.urlopen(req, timeout=timeout)  # noqa: S310

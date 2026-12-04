@@ -21,10 +21,9 @@ from __future__ import annotations
 import csv
 import io
 import json
-import urllib.request
 import zipfile
 
-from .base import Connector, DataSourceSpec, IndicatorSpec, ObservationRecord, RawPayload
+from .base import Connector, DataSourceSpec, IndicatorSpec, ObservationRecord, RawPayload, open_url
 
 PRODUCT_ID = "17100005"
 WDS_FULL_CSV = (
@@ -84,11 +83,11 @@ class StatCanWDSConnector(Connector):
 
     def fetch_live(self) -> RawPayload:
         # 1) ask WDS for the CSV zip URL
-        with urllib.request.urlopen(WDS_FULL_CSV, timeout=60) as resp:  # noqa: S310
+        with open_url(WDS_FULL_CSV, timeout=60) as resp:
             meta = json.loads(resp.read().decode("utf-8"))
         zip_url = meta["object"]
         # 2) download + unzip the cube CSV
-        with urllib.request.urlopen(zip_url, timeout=180) as resp:  # noqa: S310
+        with open_url(zip_url, timeout=180) as resp:
             zbytes = resp.read()
         with zipfile.ZipFile(io.BytesIO(zbytes)) as zf:
             data_name = next(
@@ -125,9 +124,9 @@ class StatCanWDSConnector(Connector):
         return out.getvalue()
 
     def _raw_csv(self) -> str:
-        with urllib.request.urlopen(WDS_FULL_CSV, timeout=60) as resp:  # noqa: S310
+        with open_url(WDS_FULL_CSV, timeout=60) as resp:
             meta = json.loads(resp.read().decode("utf-8"))
-        with urllib.request.urlopen(meta["object"], timeout=180) as resp:  # noqa: S310
+        with open_url(meta["object"], timeout=180) as resp:
             zbytes = resp.read()
         with zipfile.ZipFile(io.BytesIO(zbytes)) as zf:
             data_name = next(

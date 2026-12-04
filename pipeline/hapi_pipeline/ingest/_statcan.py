@@ -14,6 +14,8 @@ import json
 import time
 import urllib.error
 import urllib.request
+
+from .base import open_url
 import zipfile
 
 # Transient upstream statuses worth retrying (StatCan WDS occasionally 503s under
@@ -36,7 +38,7 @@ def _urlopen_retry(url: str, timeout: int, retries: int = 2, backoff: float = 2.
     last: Exception | None = None
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(url, timeout=timeout) as resp:  # noqa: S310
+            with open_url(url, timeout=timeout) as resp:
                 return resp.read()
         except urllib.error.HTTPError as e:  # noqa: PERF203
             last = e

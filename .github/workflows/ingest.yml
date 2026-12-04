@@ -57,7 +57,12 @@ jobs:
         run: bash db/migrate.sh --seed
 
       - name: Ingest (live)
-        run: python -m hapi_pipeline.cli ingest --live
+        id: ingest_live
+        # --strict exits 2 if any source fell back to its fixture. The remaining
+        # steps still run (last-known-good data stays authoritative), and the
+        # last step fails the job so the fallback is not mistaken for success.
+        continue-on-error: true
+        run: python -m hapi_pipeline.cli ingest --live --strict
         working-directory: pipeline
 
       - name: Seed Policy Library + compute HAPI + analytics
@@ -80,6 +85,12 @@ jobs:
       - name: Show analysis findings (ITS coefficients)
         run: python -m hapi_pipeline.cli findings
         working-directory: pipeline
+
+      - name: Fail if live ingest fell back or errored
+        if: steps.ingest_live.outcome == 'failure'
+        run: |
+          echo "::error::Live ingest did not fetch every source (see the Ingest (live) step): those sources are on last-known-good data."
+          exit 1
 
   findings:
     # Read-only: print the stored analytic findings (ITS coefficients) once the

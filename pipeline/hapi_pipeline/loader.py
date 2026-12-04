@@ -32,6 +32,8 @@ class IngestResult:
     records_parsed: int
     observations_loaded: int
     issues: list[str]
+    #: a live fetch was requested but failed, so the vendored fixture was used
+    fell_back: bool = False
 
     @property
     def no_op(self) -> bool:
@@ -207,4 +209,5 @@ def ingest(connector: Connector, *, live: bool = False) -> IngestResult:
         records_parsed=len(records),
         observations_loaded=loaded,
         issues=issues,
+        fell_back=fallback_issue is not None,
     )

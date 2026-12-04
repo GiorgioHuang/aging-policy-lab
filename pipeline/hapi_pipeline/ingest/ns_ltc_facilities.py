@@ -33,7 +33,7 @@ import json
 import urllib.parse
 import urllib.request
 
-from .base import Connector, DataSourceSpec, IndicatorSpec, ObservationRecord, RawPayload
+from .base import Connector, DataSourceSpec, IndicatorSpec, ObservationRecord, RawPayload, open_url
 
 NS_DOMAIN = "data.novascotia.ca"
 NS_RESOURCE = "x76a-axw2"  # Long-Term Care and Residential Care Facilities
@@ -125,7 +125,7 @@ class NSLTCFacilitiesConnector(Connector):
     def fetch_live(self) -> RawPayload:
         query = urllib.parse.urlencode({"$limit": 50000})
         url = f"https://{NS_DOMAIN}/resource/{NS_RESOURCE}.json?{query}"
-        with urllib.request.urlopen(url, timeout=60) as resp:  # noqa: S310
+        with open_url(url, timeout=60) as resp:
             content = resp.read()
         return RawPayload(content=content, source_version=f"SODA:{NS_RESOURCE}",
                           content_type="application/json")

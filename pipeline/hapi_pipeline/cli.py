@@ -80,6 +80,7 @@ def _cmd_ingest(args: argparse.Namespace) -> int:
     # (after its network fetch), so one slow source can't hold a connection idle
     # long enough for a serverless pooler to drop it and break later writes.
     rc = 0
+    fell_back: list[str] = []
     for c in connectors:
         try:
             res = ingest(c, live=args.live)
@@ -103,6 +104,17 @@ def _cmd_ingest(args: argparse.Namespace) -> int:
             )
         for issue in res.issues:
             print(f"    ⚠ {issue}")
+        if res.fell_back:
+            fell_back.append(c.name)
+    if fell_back:
+        # Loud, not silent: a fallback keeps the run going on last-known-good data,
+        # but nothing new arrived from these sources.
+        print(f"\n⚠ {len(fell_back)} live source(s) fell back to vendored fixtures: "
+              + ", ".join(fell_back))
+        if args.strict:
+            print("✗ --strict: failing because live data could not be fetched.",
+                  file=sys.stderr)
+            rc = rc or 2
     return rc
 
 
@@ -653,6 +665,9 @@ def main(argv: list[str] | None = None) -> int:
                        help="fetch from the real upstream and refresh fixtures")
     p_ing.add_argument("--dry-run", action="store_true",
                        help="fetch + parse + validate and print a sample; no DB writes")
+    p_ing.add_argument("--strict", action="store_true",
+                       help="with --live: load everything, then exit 2 if any source "
+                            "fell back to its fixture")
     p_ing.set_defaults(func=_cmd_ingest)
 
     p_obs = sub.add_parser("observations", help="print loaded values with lineage")
