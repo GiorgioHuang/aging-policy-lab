@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict MLrk16augksj1v1a1xoOzysJTJEgOOzF6sKtBYzSu87ZBdYXhvv3JCoruW5jO2D
+\restrict sITF1RpufgFrUDEihLkC9bHXctFN7tFMixaTVX1ZIpaQypswzuznX0pqwSkwk7M
 
 -- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 -- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
@@ -286,8 +286,16 @@ CREATE TABLE public.dataset_version (
     retrieved_at timestamp with time zone DEFAULT now() NOT NULL,
     source_version text,
     checksum text,
-    row_count integer
+    row_count integer,
+    parser_version text DEFAULT '1'::text NOT NULL
 );
+
+
+--
+-- Name: COLUMN dataset_version.parser_version; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.dataset_version.parser_version IS 'Connector parser version that produced this version''s observations from the payload.';
 
 
 --
@@ -711,6 +719,27 @@ ALTER TABLE public.policy_version ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTI
 
 
 --
+-- Name: raw_payload; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.raw_payload (
+    checksum text NOT NULL,
+    content bytea NOT NULL,
+    content_type text,
+    size_bytes integer NOT NULL,
+    first_seen_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT raw_payload_check CHECK ((size_bytes = octet_length(content)))
+);
+
+
+--
+-- Name: TABLE raw_payload; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON TABLE public.raw_payload IS 'Exact retrieved payload bytes, content-addressed by SHA-256 (dataset_version.checksum).';
+
+
+--
 -- Name: schema_migrations; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -753,19 +782,19 @@ ALTER TABLE ONLY public.contact_message
 
 
 --
--- Name: dataset_version dataset_version_datasource_id_checksum_key; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.dataset_version
-    ADD CONSTRAINT dataset_version_datasource_id_checksum_key UNIQUE (datasource_id, checksum);
-
-
---
 -- Name: dataset_version dataset_version_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.dataset_version
     ADD CONSTRAINT dataset_version_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: dataset_version dataset_version_source_checksum_parser_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.dataset_version
+    ADD CONSTRAINT dataset_version_source_checksum_parser_key UNIQUE (datasource_id, checksum, parser_version);
 
 
 --
@@ -910,6 +939,14 @@ ALTER TABLE ONLY public.policy_version
 
 ALTER TABLE ONLY public.policy_version
     ADD CONSTRAINT policy_version_policy_id_version_no_key UNIQUE (policy_id, version_no);
+
+
+--
+-- Name: raw_payload raw_payload_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.raw_payload
+    ADD CONSTRAINT raw_payload_pkey PRIMARY KEY (checksum);
 
 
 --
@@ -1260,5 +1297,5 @@ ALTER TABLE ONLY public.policy_version
 -- PostgreSQL database dump complete
 --
 
-\unrestrict MLrk16augksj1v1a1xoOzysJTJEgOOzF6sKtBYzSu87ZBdYXhvv3JCoruW5jO2D
+\unrestrict sITF1RpufgFrUDEihLkC9bHXctFN7tFMixaTVX1ZIpaQypswzuznX0pqwSkwk7M
 

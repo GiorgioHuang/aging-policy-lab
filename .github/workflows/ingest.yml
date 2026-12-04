@@ -82,10 +82,10 @@ jobs:
         working-directory: pipeline
 
   findings:
-    # Read-only: print the stored analytic findings (ITS coefficients) without
-    # re-running the slow live ingest. Useful to confirm the policy-impact
-    # analytics landed in Neon after a prior ingest.
-    needs: check
+    # Read-only: print the stored analytic findings (ITS coefficients) once the
+    # ingest job has migrated, loaded and analysed — running it in parallel let
+    # it query a schema the ingest job had not migrated yet.
+    needs: [check, ingest]
     if: needs.check.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10

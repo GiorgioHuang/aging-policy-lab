@@ -88,24 +88,37 @@ def _link_indicator_source(cur, indicator_id: int, datasource_id: int) -> None:
     )
 
 
+def _archive_payload(cur, payload: RawPayload) -> None:
+    """Keep the exact bytes behind a checksum (migration 0012), once per content."""
+    cur.execute(
+        """INSERT INTO raw_payload (checksum, content, content_type, size_bytes)
+           VALUES (%s,%s,%s,%s) ON CONFLICT (checksum) DO NOTHING""",
+        (payload.checksum, payload.content, payload.content_type or None,
+         len(payload.content)),
+    )
+
+
 def _find_or_create_dataset_version(
-    cur, datasource_id: int, payload: RawPayload, row_count: int
+    cur, datasource_id: int, payload: RawPayload, row_count: int, parser_version: str = "1"
 ) -> tuple[int, bool]:
-    """Return (dataset_version_id, created)."""
+    """Return (dataset_version_id, created). A version is the payload bytes AND the
+    parser that read them: the same payload under a new parser_version is new."""
+    _archive_payload(cur, payload)
     cur.execute(
         """INSERT INTO dataset_version
-               (datasource_id, source_version, checksum, row_count)
-           VALUES (%s,%s,%s,%s)
-           ON CONFLICT (datasource_id, checksum) DO NOTHING
+               (datasource_id, source_version, checksum, row_count, parser_version)
+           VALUES (%s,%s,%s,%s,%s)
+           ON CONFLICT (datasource_id, checksum, parser_version) DO NOTHING
            RETURNING id""",
-        (datasource_id, payload.source_version, payload.checksum, row_count),
+        (datasource_id, payload.source_version, payload.checksum, row_count, parser_version),
     )
     row = cur.fetchone()
     if row:
         return int(row[0]), True
     cur.execute(
-        "SELECT id FROM dataset_version WHERE datasource_id=%s AND checksum=%s",
-        (datasource_id, payload.checksum),
+        """SELECT id FROM dataset_version
+            WHERE datasource_id=%s AND checksum=%s AND parser_version=%s""",
+        (datasource_id, payload.checksum, parser_version),
     )
     return int(cur.fetchone()[0]), False
 
@@ -177,7 +190,8 @@ def ingest(connector: Connector, *, live: bool = False) -> IngestResult:
         for iid in ind_ids.values():
             _link_indicator_source(cur, iid, ds_id)
 
-        dv_id, created = _find_or_create_dataset_version(cur, ds_id, payload, len(records))
+        dv_id, created = _find_or_create_dataset_version(
+            cur, ds_id, payload, len(records), connector.parser_version)
 
         loaded = 0
         if created:

@@ -56,6 +56,8 @@ def _col(row: dict, *candidates: str) -> str:
 class StatCanWDSConnector(Connector):
     name = "statcan_wds"
     fixture_name = "statcan_population_65plus.csv"
+    # 2: years from 2001 (was 2019) — per-capita rates need their own year's population.
+    parser_version = "2"
 
     source = DataSourceSpec(
         name="Statistics Canada — Population estimates by age (Table 17-10-0005)",

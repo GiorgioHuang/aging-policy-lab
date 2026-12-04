@@ -83,6 +83,10 @@ class Connector(ABC):
     fixture_name: str
     source: DataSourceSpec
     indicators: list[IndicatorSpec]
+    #: bump whenever parse() would turn the same payload into different
+    #: observations (filters, mappings, units): a dataset version is
+    #: (payload bytes, parser_version), so the change is re-loaded and traceable.
+    parser_version: str = "1"
 
     @property
     def fixture_path(self) -> Path:
