@@ -254,6 +254,8 @@ def _snapshot_copy(tmp: Path) -> Path:
         "connector": "statcan_wds", "file": "statcan_wds.csv",
         "sha256": hashlib.sha256(data).hexdigest(), "parser_version": c.parser_version,
         "source_version": f"fixture:{c.fixture_name}"}]}))
+    from .snapshot import export_curated
+    export_curated(tmp)
     return tmp
 
 

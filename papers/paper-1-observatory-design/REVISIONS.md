@@ -22,7 +22,7 @@ Appendix A instead); "Causal" labels; the claim that an ungrounded citation is "
 representable" (replaced by measured validity and support); "federal" (now
 "Canada (national)"); reliance on Papers 2–4 for any conclusion. Added: the
 platform comparison (§2.1), the provenance audit, fault tests and assistant
-evaluation as results, and a table of the defects the evaluation found (Table 4).
+evaluation as results, and a table of the defects the evaluation found (Table 4, now 12 rows; see 0a).
 
 **Weighting result changed.** The 2026-10-11 version reported the Canada–Nova
 Scotia ordering reversing under the empirical scheme (51.6 vs 51.7) and called the
@@ -33,6 +33,24 @@ jurisdiction-years, including the historical Care Access scores that the
 per-capita correction (1 below) changed. The manuscript reports the ordering as
 holding under the three schemes and explains why it is still not read as a
 ranking.
+
+### 0a. Snapshot did not freeze the curated inputs
+
+**What was wrong.** `hapi reproduce` loaded the policy library and the literature
+from the repository's seed files, not from the snapshot. After two Nova Scotia
+bills were added to the library (PR #12), reproduction gave 28 policies instead of
+the paper's 26, and the CI check would have failed.
+
+**Fix.** The snapshot now holds `curated/policies.json` and
+`curated/literature.json` with their SHA-256 in `curated.json`; reproduce verifies
+them and loads only them, and refuses a snapshot without them. For the existing
+snapshot the files were taken from commit `4415649`, which produced the expected
+tables (identical to the snapshot's `code_commit` `a7ae0b6`). The payload manifest
+is unchanged.
+
+**Verification.** Reproduction on `main` after PR #12 again gives tables SHA-256
+`08159577…`, byte-identical to `expected/`; a new test checks that a missing or
+changed curated file is refused; fault tests 14/14.
 
 ### 1. Unit error: analytics reported raw counts under per-capita names
 

@@ -3,6 +3,9 @@
 A snapshot is the exact payload bytes each connector's authoritative dataset
 version was loaded from (the latest live version, else the vendored fixture),
 plus a manifest: source, licence, retrieval time, SHA-256, parser version.
+The curated inputs (policy library, literature) are frozen with it
+(`curated/`, listed with their SHA-256 in `curated.json`), so a later change to
+the repository's seed files cannot change a reproduction.
 
     hapi snapshot export --out DIR      # from a populated DB (raw_payload, 0012)
     hapi reproduce --snapshot DIR --out OUT
@@ -26,6 +29,49 @@ from .ingest.base import RawPayload
 from .ingest.registry import all_connectors
 
 MANIFEST = "manifest.json"
+CURATED = "curated.json"
+
+
+def _curated_sources() -> dict[str, Path]:
+    from .literature.loader import SEED_PATH as LITERATURE
+    from .policies.loader import SEED_PATH as POLICIES
+    return {"policies": POLICIES, "literature": LITERATURE}
+
+
+def export_curated(out_dir: Path) -> dict:
+    """Freeze the curated inputs (as loaded by this code) next to the payloads."""
+    (out_dir / "curated").mkdir(parents=True, exist_ok=True)
+    entries = {}
+    for name, src in _curated_sources().items():
+        data = src.read_bytes()
+        rel = f"curated/{name}.json"
+        (out_dir / rel).write_bytes(data)
+        entries[name] = {"file": rel, "sha256": _sha256(data), "bytes": len(data)}
+    (out_dir / CURATED).write_text(json.dumps(entries, indent=2) + "\n")
+    return entries
+
+
+def verify_curated(snapshot_dir: Path) -> dict[str, Path]:
+    """The frozen curated inputs, checked against curated.json."""
+    path = snapshot_dir / CURATED
+    if not path.exists():
+        raise ReproduceError(f"{CURATED} missing: the snapshot does not freeze the policy "
+                             "library and literature")
+    entries = json.loads(path.read_text())
+    out, problems = {}, []
+    for name in _curated_sources():
+        e = entries.get(name)
+        if e is None:
+            problems.append(f"curated {name}: not in snapshot")
+            continue
+        f = snapshot_dir / e["file"]
+        if not f.exists() or _sha256(f.read_bytes()) != e["sha256"]:
+            problems.append(f"curated {name}: SHA-256 mismatch for {e['file']}")
+            continue
+        out[name] = f
+    if problems:
+        raise ReproduceError("; ".join(problems))
+    return out
 
 
 def _sha256(data: bytes) -> str:
@@ -86,6 +132,7 @@ def export(conn, out_dir: Path) -> dict:
         "payloads": entries,
     }
     (out_dir / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n")
+    export_curated(out_dir)
     return manifest
 
 
@@ -139,6 +186,7 @@ def reproduce(snapshot_dir: Path, out_dir: Path, *, allow_parser_drift: bool = F
     from .policies.loader import load_policies
 
     entries = verify(snapshot_dir, allow_parser_drift=allow_parser_drift)
+    curated = verify_curated(snapshot_dir)
     with connect() as conn, conn.cursor() as cur:
         cur.execute("SELECT (SELECT count(*) FROM observation) + (SELECT count(*) FROM policy)")
         if cur.fetchone()[0]:
@@ -153,8 +201,8 @@ def reproduce(snapshot_dir: Path, out_dir: Path, *, allow_parser_drift: bool = F
         loads.append({"connector": e["connector"], "observations": res.observations_loaded,
                       "issues": res.issues})
     with connect() as conn:
-        load_literature(conn)
-        load_policies(conn)
+        load_literature(conn, path=curated["literature"])
+        load_policies(conn, path=curated["policies"])
         compute_hapi(conn)
         run_analyses(conn)
         tables = render(conn)
@@ -163,6 +211,7 @@ def reproduce(snapshot_dir: Path, out_dir: Path, *, allow_parser_drift: bool = F
     (out_dir / "paper-tables.md").write_text(tables)
     report = {
         "snapshot_manifest_sha256": _sha256((snapshot_dir / MANIFEST).read_bytes()),
+        "curated_sha256": _sha256((snapshot_dir / CURATED).read_bytes()),
         "code_commit": _git_commit(),
         "paper_tables_sha256": _sha256(tables.encode("utf-8")),
         "loads": loads,

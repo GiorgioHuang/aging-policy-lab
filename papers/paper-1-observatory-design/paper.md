@@ -334,7 +334,8 @@ and verdict is logged.
 
 All numbers in §5 come from a frozen snapshot of the production instance, taken on
 4 December 2026 (02:46 UTC): the 17 current source payloads, their checksums and
-parser versions, and a manifest. The production database also keeps superseded
+parser versions, a manifest, and the curated inputs (policy library and literature)
+with their checksums. The production database also keeps superseded
 dataset versions; the snapshot holds the version each source currently serves.
 
 **Table 2.** The evaluated instance.
@@ -371,7 +372,8 @@ dropped.
 
 **RQ2 — reproduction.** `hapi reproduce` loads the snapshot into an empty database,
 verifying each payload's checksum and parser version, runs scoring and analytics,
-and writes the paper's tables. A continuous-integration workflow does this on a clean
+and writes the paper's tables, loading the policy library and literature from the
+snapshot rather than from the repository. A continuous-integration workflow does this on a clean
 runner with no network access to the sources and no secrets, on every change to the
 pipeline or migrations, and fails unless the output equals the committed expected
 tables byte for byte.
@@ -478,6 +480,7 @@ revision history.
 | 9 | Draft requests could be cut off by the output limit | AI evaluation setup | truncated drafts | larger limit; truncation reported as a status |
 | 10 | Pipeline assistant called the model for an empty evidence pack | fault F12 | an uncited draft could be produced | model not called; matches the web route |
 | 11 | Labelling page omitted analytic findings' series (our evaluation error) | human check, round 1 | human and judge saw different evidence | round 2 with the full item |
+| 12 | Reproduction read the policy library and literature from the repository, not the snapshot | reproduction after two policies were added to the library | the rebuilt policy count changed (26 → 28) | curated inputs frozen in the snapshot and checksum-verified |
 
 ### 5.4 RQ4 — AI drafting: citation validity and support
 

@@ -38,3 +38,14 @@ def test_parser_drift_is_refused_unless_allowed(tmp_path):
 def test_missing_source_is_refused(tmp_path):
     with pytest.raises(ReproduceError, match="statcan_hale: not in snapshot"):
         verify(_snapshot(tmp_path, missing=True))
+
+
+def test_curated_inputs_are_frozen_and_checked(tmp_path):
+    from hapi_pipeline.snapshot import export_curated, verify_curated
+    with pytest.raises(ReproduceError, match="curated.json missing"):
+        verify_curated(tmp_path)
+    export_curated(tmp_path)
+    assert set(verify_curated(tmp_path)) == {"policies", "literature"}
+    (tmp_path / "curated" / "policies.json").write_text("[]")  # seed changed after freezing
+    with pytest.raises(ReproduceError, match="curated policies: SHA-256 mismatch"):
+        verify_curated(tmp_path)

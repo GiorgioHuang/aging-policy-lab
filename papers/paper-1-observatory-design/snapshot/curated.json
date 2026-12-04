@@ -1,0 +1,13 @@
+{
+  "policies": {
+    "file": "curated/policies.json",
+    "sha256": "e5e7cfb22169de3bdaaac6945d766258b082e00e1ce555970ea210ce135403f0",
+    "bytes": 33736
+  },
+  "literature": {
+    "file": "curated/literature.json",
+    "sha256": "443dc4b915feb5728f4de81071e604ed5aa77b1a086e63cea9f6d5833a100229",
+    "bytes": 3967
+  },
+  "_note": "Added 2026-12-04 after the payload snapshot: the curated inputs at the commit that produced expected/ (4415649); unchanged since the snapshot's code_commit (a7ae0b6)."
+}
