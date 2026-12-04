@@ -99,9 +99,14 @@ class NSLTCFacilitiesConnector(Connector):
             code="care_access.ltc_beds_per_1k_65plus",
             domain="care_access",
             name="Long-term care beds, Nova Scotia",
-            definition="Total licensed long-term-care / residential-care beds in Nova "
-                       "Scotia (capacity measure); reported per 1,000 population aged 65+.",
-            formula="NS Open Data x76a-axw2: sum of bed counts ÷ "
+            # Wording corrected by the provenance audit (2026-12-04): the value was
+            # always nursing-home permanent beds only; the old definition said
+            # "long-term-care / residential-care beds", which would add RCF beds.
+            definition="Licensed nursing-home (long-term care) permanent beds in Nova "
+                       "Scotia — excluding respite beds and residential care facility "
+                       "beds, comparable with CIHI's LTC beds; reported per 1,000 "
+                       "population aged 65+.",
+            formula="NS Open Data x76a-axw2: sum of nursing_homes_nh_no_of_beds ÷ "
                     "demography.population_65plus × 1,000.",
             # Stored as the summed bed count; reported per 1,000 pop 65+ by HAPI and
             # analytics (hapi_v1 per_capita rule, indicators/percapita.py).
