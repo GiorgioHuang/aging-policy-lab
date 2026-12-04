@@ -53,43 +53,42 @@ def corpus_counts(conn) -> str:
     return "\n".join(lines)
 
 
-def hapi_scores_table(conn) -> str:
-    """Markdown domain-profile table: each domain's *latest available* score per
-    jurisdiction (matching the platform's radar), plus the latest composite and the
-    period it is from. Using latest-per-domain (rather than a single latest period)
-    reflects that domains are measured on different survey vintages."""
-    # code -> domain -> (period, score), keeping the latest period per domain.
-    latest_by_domain: dict[str, dict[str, tuple[str, float]]] = {}
-    with conn.cursor() as cur:
-        cur.execute(
-            """SELECT j.code, h.domain, h.period::text, h.score
-                 FROM hapi_score h JOIN jurisdiction j ON j.id = h.jurisdiction_id
-                WHERE h.method_version = %s
-                ORDER BY h.period ASC""",  # ascending → last write wins = latest
-            (hapi_v1.METHOD_VERSION,),
-        )
-        for code, domain, period, score in cur.fetchall():
-            latest_by_domain.setdefault(code, {})[domain] = (period, float(score))
+JURISDICTION_LABEL = {
+    # National statistics describe Canada's population; they are not a measure of
+    # federal policy performance.
+    "CA": "Canada (national)",
+    "CA-NS": "Nova Scotia",
+}
 
-    if not latest_by_domain:
+
+def hapi_scores_table(conn) -> str:
+    """Markdown domain-profile table: each domain's latest available score per
+    jurisdiction (domains are measured in different survey years), and the
+    expert-weighted composite of that full profile with its data years. The
+    composite of the latest period alone is not shown: it often covers a single
+    domain (see weighting_table)."""
+    from .indicators.weighting import EXPERT, _composite, latest_profile, load_domain_scores
+
+    by_jur = load_domain_scores(conn)
+    if not by_jur:
         return "_No HAPI scores in the database — run `hapi score` first._"
 
-    header = ["Jurisdiction", "Overall", "As of"] + [DOMAIN_LABEL[d] for d in DOMAINS]
+    header = ["Jurisdiction", "Composite", "Data years"] + [DOMAIN_LABEL[d] for d in DOMAINS]
     lines = ["| " + " | ".join(header) + " |",
-             "|" + "|".join(["---"] + ["---:"] + ["---"] + ["---:"] * len(DOMAINS)) + "|"]
-    for code in sorted(latest_by_domain):
-        by_domain = latest_by_domain[code]
-        overall = by_domain.get("overall")
-        row = [code,
-               _fmt(overall[1], 0) if overall else "—",
-               overall[0] if overall else "—"]
-        row += [_fmt(by_domain[d][1], 0) if d in by_domain else "—" for d in DOMAINS]
+             "|" + "|".join(["---", "---:", "---"] + ["---:"] * len(DOMAINS)) + "|"]
+    for code in sorted(by_jur):
+        profile, as_of = latest_profile(by_jur[code])
+        comp = _composite(profile, EXPERT)
+        years = sorted({p[:4] for p in as_of.values()})
+        span = years[0] if len(years) == 1 else f"{years[0]}–{years[-1]}"
+        row = [JURISDICTION_LABEL.get(code, code), _fmt(comp, 0), span]
+        row += [_fmt(profile[d], 0) if d in profile else "—" for d in DOMAINS]
         lines.append("| " + " | ".join(row) + " |")
     lines.append("")
     lines.append(f"_HAPI v1 ({hapi_v1.METHOD_VERSION}); 0–100, higher is better. Each domain "
-                 "shows its latest available score (domains use different survey vintages); "
-                 "'—' = no data yet for that domain × jurisdiction. 'As of' = period of the "
-                 "latest composite._")
+                 "shows its latest available score; Composite = expert-weighted mean of that "
+                 "profile; Data years = the span of survey years it combines. '—' = no data "
+                 "for that domain × jurisdiction._")
     return "\n".join(lines)
 
 
@@ -125,25 +124,28 @@ def weighting_table(conn) -> str:
             max_spread = max(max_spread, max(vals) - min(vals))
         years = sorted({p[:4] for p in r["as_of"].values()})
         vint = years[0] if len(years) == 1 else f"{years[0]}–{years[-1]}"
-        clines.append(f"| {r['jurisdiction']} | {r['n_domains']} | {vint} | "
+        clines.append(f"| {JURISDICTION_LABEL.get(r['jurisdiction'], r['jurisdiction'])} | "
+                      f"{r['n_domains']} | {vint} | "
                       + " | ".join(_fmt(comp[n]) for n in names) + " |")
     order = out["ordering"]
     invariant = len({tuple(v) for v in order.values()}) == 1
     clines.append("")
     clines.append(f"_Max composite spread across schemes: **{max_spread:.1f} points**. "
                   "Ordering (high → low): "
-                  + "; ".join(f"{n}: {' > '.join(order[n])}" for n in names)
+                  + "; ".join(f"{n}: {' > '.join(JURISDICTION_LABEL.get(j, j) for j in order[n])}"
+                              for n in names)
                   + (" — **invariant** across schemes." if invariant
                      else " — **changes with the weighting scheme.**")
                   + " expert = v1 default; empirical = coefficient-of-variation, "
-                  "indicative while coverage is NS + federal._")
+                  "indicative while coverage is two jurisdictions._")
 
     # Latest period alone, for reference: often a single (newest) domain.
     llines = ["", "**Composite at the latest period alone (reference):**", "",
               "| Jurisdiction | Period | Domains | " + " | ".join(names) + " |",
               "|" + "|".join(["---", "---", "---:"] + ["---:"] * len(names)) + "|"]
     for r in out["rows"]:
-        llines.append(f"| {r['jurisdiction']} | {r['period']} | {r['n_domains']} | "
+        llines.append(f"| {JURISDICTION_LABEL.get(r['jurisdiction'], r['jurisdiction'])} | "
+                      f"{r['period']} | {r['n_domains']} | "
                       + " | ".join(_fmt(r["composite"][n]) for n in names) + " |")
     if any(r["n_domains"] < 2 for r in out["rows"]):
         llines.append("")
