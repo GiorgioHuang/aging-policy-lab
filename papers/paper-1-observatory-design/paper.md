@@ -647,10 +647,34 @@ verification). The tables reproduce with `hapi reproduce --snapshot snapshot/`.
 
 ## Use of AI tools
 
-The AI research assistant evaluated in §5.4 uses a Claude model (Anthropic) for
-drafting, and the same model served as judge. AI coding and writing assistance was
-used in developing the software and preparing this manuscript; the author reviewed
-the results and is responsible for the content.
+**AI as part of the system studied.** The research assistant (§3.7) drafts reviews
+with a Claude model (Anthropic), and the same model served as the judge in the
+evaluation (§5.4). The model identifier, prompts, request parameters and all
+outputs are archived in `assistant-eval/`. The policy-monitoring feed also uses a
+language model to triage candidate policies for human review; it was not
+evaluated here (§7).
+
+**AI assistance in the research and writing.** The author used Claude Code
+(Anthropic; model [version], [period of use]) as an assistant for: writing and
+testing the software (pipeline, web application, audit, fault-test and
+evaluation code); running the reproduction, audit, fault tests and evaluation;
+searching and reading public documentation for the platform comparison, with
+every quotation recorded with its URL and its verification status (§2.1); and
+drafting and revising the manuscript, tables and figures. The figures are drawn
+from code; no image-generation model was used. All data given to the tools were
+public aggregate statistics and public documents.
+
+**Human contribution and responsibility.** The author set the research questions
+and scope, made the methodological decisions, reviewed the code, results and
+text, and performed the blind human labelling (§5.4). The AI tools are not
+authors. The author takes full responsibility for the content.
+
+**Independence.** Models from the same family built much of the system, ran the
+evaluation, judged the drafts and helped write this paper. The evaluation
+therefore does not rest on any model's account of itself: the claims are backed
+by the archived evidence (§ Data and code availability), the reproduction and
+fault tests run in public continuous integration, and the human check found the
+model judge more lenient than the human (§5.4).
 
 ## Acknowledgements
 
